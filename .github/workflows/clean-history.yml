@@ -1,0 +1,27 @@
+name: Clean Accidental Image History
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  wipe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Remove image from all git history
+        run: |
+          git config user.name "ig-bot"
+          git config user.email "ig-bot@users.noreply.github.com"
+          FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --force --index-filter \
+            "git rm --cached --ignore-unmatch 'images/IMG_20240228_185437.jpg'" \
+            --prune-empty --tag-name-filter cat -- --all
+          rm -rf .git/refs/original/
+          git reflog expire --expire=now --all
+          git gc --prune=now --aggressive
+          git push origin --force --all
