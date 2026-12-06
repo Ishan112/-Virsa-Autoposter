@@ -1,5 +1,10 @@
-"""Instagram daily auto-poster: picks unposted images from /images,
-writes a caption with Gemini (vision), publishes via Instagram Graph API."""
+"""Instagram daily auto-poster (Virsacart AI Edition):
+- Scans /images for unposted JPEGs (flat folder, no subfolders needed)
+- Uses Gemini Vision to detect all angles/shots of the SAME product (up to 10)
+- Publishes a Multi-Photo Carousel (2-10 photos) or Single Post (1 photo) via Meta Graph API
+- Generates high-converting Virsacart captions + dynamic hashtags from all product angles
+- Logs every posted image in posted.json so nothing ever repeats
+"""
 import os, sys, json, base64, time, datetime, urllib.parse
 import requests
 
@@ -8,33 +13,35 @@ IG_TOKEN = os.environ["IG_ACCESS_TOKEN"]
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 GRAPH = os.environ.get("GRAPH_VERSION", "v21.0")
-HOST = os.environ.get("IG_API_HOST", "graph.facebook.com")  # Unified/Facebook login token host
-BRAND_NOTE = os.environ.get("BRAND_NOTE", "")  # e.g. "Brand: XYZ. Tone: friendly. Shop link in bio."
+HOST = os.environ.get("IG_API_HOST", "graph.facebook.com")
+BRAND_NOTE = os.environ.get(
+    "BRAND_NOTE",
+    "Brand: Virsacart (virsacart.com) — Indian heritage store for silk sarees, ethnic wear, "
+    "oxidised jewellery, traditional art & handcrafted decor. Tone: warm, aesthetic, trustworthy. "
+    "CTA: Shop this piece at virsacart.com (link in bio)."
+)
 REPO = os.environ["GITHUB_REPOSITORY"]
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
 IMG_DIR, STATE = "images", "posted.json"
-EXT = (".jpg", ".jpeg")  # Instagram API only reliably accepts JPEG
+EXT = (".jpg", ".jpeg")
+MAX_CAROUSEL_ITEMS = 10
+LOOKAHEAD_CANDIDATES = 15  # Inspect up to 15 pending photos to find all angles of the same product
 
 
 def load_state():
     if os.path.exists(STATE):
-        return json.load(open(STATE))
+        with open(STATE, "r", encoding="utf-8") as fp:
+            return json.load(fp)
     return {"posted": []}
 
 
 def save_state(s):
-    json.dump(s, open(STATE, "w"), indent=2)
+    with open(STATE, "w", encoding="utf-8") as fp:
+        json.dump(s, fp, indent=2, ensure_ascii=False)
 
 
-def make_caption(path):
-    data = base64.b64encode(open(path, "rb").read()).decode()
-    prompt = (
-        "You write Instagram captions for a product page. Look at this product image and write: "
-        "a catchy first line, 2-3 short sentences describing the product (look, material, use, benefits) "
-        "without inventing specs or prices you can't see, a call to action, and 8-12 relevant hashtags. "
-        "Use a few emojis. Output only the caption. " + BRAND_NOTE
-    )
+def get_gemini_models():
     base = "https://generativelanguage.googleapis.com/v1beta"
     cands = [GEMINI_MODEL]
     try:
@@ -46,21 +53,25 @@ def make_caption(path):
                     and n.startswith(("gemini", "gemma")) and not any(x in n for x in bad)):
                 cands.append(n)
     except Exception as e:
-        print("model list failed:", e)
+        print("Model list fetch warning:", e)
     rank = lambda n: 0 if (n.startswith("gemini") and "flash" in n) else (1 if n.startswith("gemini") else 2)
-    cands = sorted(dict.fromkeys(cands), key=rank)
+    return sorted(dict.fromkeys(cands), key=rank)
+
+
+def call_gemini_multimodal(parts, timeout=120):
+    base = "https://generativelanguage.googleapis.com/v1beta"
     last = None
-    for model in cands:
+    for model in get_gemini_models():
         r = requests.post(
-            f"{base}/models/{model}:generateContent", params={"key": GEMINI_KEY}, timeout=120,
-            json={"contents": [{"parts": [
-                {"inline_data": {"mime_type": "image/jpeg", "data": data}},
-                {"text": prompt}]}]},
+            f"{base}/models/{model}:generateContent",
+            params={"key": GEMINI_KEY},
+            timeout=timeout,
+            json={"contents": [{"parts": parts}]},
         )
         if r.ok:
             try:
                 text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-                print("Caption model:", model)
+                print("Gemini model used:", model)
                 return text
             except Exception as e:
                 last = f"{model}: bad response {e}"
@@ -70,22 +81,156 @@ def make_caption(path):
     raise RuntimeError(f"No Gemini model worked. Last error: {last}")
 
 
-def publish(image_url, caption):
+def group_same_product_images(pending_files):
+    """Uses Gemini Vision to group all photos belonging to the same product as pending_files[0]."""
+    candidates = pending_files[:LOOKAHEAD_CANDIDATES]
+    if len(candidates) <= 1:
+        return candidates
+
+    parts = [
+        {
+            "text": (
+                "You are a visual catalog assistant for an Indian ethnic & heritage e-commerce store. "
+                "Image #0 is our anchor product photo. Inspect all numbered images below and identify "
+                "which images show the EXACT SAME physical product (e.g., different angles, full view, "
+                "border/pallu close-up, back view, or worn vs flat-lay of the exact same saree, jewellery set, "
+                "garment, or decor item). Do NOT include different colors, different designs, or unrelated products. "
+                f"Select at most {MAX_CAROUSEL_ITEMS} indices total, always starting with 0.\n"
+                "Return ONLY valid JSON in this exact format, with no markdown fences:\n"
+                '{"selected_indices": [0], "product_label": "short name"}'
+            )
+        }
+    ]
+
+    for idx, fname in enumerate(candidates):
+        path = os.path.join(IMG_DIR, fname)
+        with open(path, "rb") as fp:
+            b64 = base64.b64encode(fp.read()).decode()
+        parts.append({"text": f"Image #{idx} (filename: {fname}):"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64}})
+
+    try:
+        raw = call_gemini_multimodal(parts, timeout=150)
+        cleaned = raw.replace("```json", "").replace("```", "").strip()
+        parsed = json.loads(cleaned)
+        indices = parsed.get("selected_indices", [0])
+        label = parsed.get("product_label", "product")
+
+        valid_indices = []
+        for i in indices:
+            if isinstance(i, int) and 0 <= i < len(candidates) and i not in valid_indices:
+                valid_indices.append(i)
+        if 0 not in valid_indices:
+            valid_indices.insert(0, 0)
+
+        grouped = [candidates[i] for i in valid_indices[:MAX_CAROUSEL_ITEMS]]
+        print(f"AI Product Group ({label}): {len(grouped)} photo(s) -> {grouped}")
+        return grouped
+    except Exception as e:
+        print("AI grouping fallback to single photo due to error:", e)
+        return [candidates[0]]
+
+
+def make_caption(image_paths):
+    """Generates a single cohesive caption analyzing all grouped product angles together."""
+    is_carousel = len(image_paths) > 1
+    carousel_hint = (
+        f"These {len(image_paths)} images show different angles/details of the SAME product for an Instagram Carousel post. "
+        "Invite the viewer to swipe to see the intricate details/angles. "
+        if is_carousel else ""
+    )
+    prompt = (
+        "You write high-converting Instagram captions for an Indian heritage & ethnic e-commerce brand. "
+        + carousel_hint +
+        "Look carefully at the product image(s) and write:\n"
+        "1. A scroll-stopping first line (hook) with 1-2 tasteful emojis.\n"
+        "2. 2-3 crisp, appealing sentences highlighting visible craftsmanship, color, texture, styling/occasion, "
+        "and beauty without inventing unseen specs, dimensions, or prices.\n"
+        "3. A clear, warm Call-To-Action.\n"
+        "4. 10-14 well-balanced, non-repetitive relevant hashtags (mix of Indian ethnic/craft niche + buyer-intent tags).\n"
+        "Output ONLY the final Instagram caption text.\n"
+        + BRAND_NOTE
+    )
+
+    parts = [{"text": prompt}]
+    for path in image_paths:
+        with open(path, "rb") as fp:
+            b64 = base64.b64encode(fp.read()).decode()
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64}})
+
+    return call_gemini_multimodal(parts, timeout=120)
+
+
+def wait_for_container(cid):
+    for _ in range(18):  # up to 90s for Meta servers to fetch & process media
+        s = requests.get(
+            f"https://{HOST}/{GRAPH}/{cid}",
+            params={"fields": "status_code", "access_token": IG_TOKEN},
+            timeout=30
+        ).json()
+        status = s.get("status_code")
+        if status == "FINISHED":
+            return
+        if status == "ERROR":
+            raise RuntimeError(f"Container {cid} error: {s}")
+        time.sleep(5)
+    raise RuntimeError(f"Container {cid} timed out waiting for FINISHED status.")
+
+
+def publish_single(image_url, caption):
     base = f"https://{HOST}/{GRAPH}/{IG_USER_ID}"
-    r = requests.post(f"{base}/media", data={
-        "image_url": image_url, "caption": caption, "access_token": IG_TOKEN}, timeout=60)
+    r = requests.post(
+        f"{base}/media",
+        data={"image_url": image_url, "caption": caption, "access_token": IG_TOKEN},
+        timeout=60
+    )
     r.raise_for_status()
     cid = r.json()["id"]
-    for _ in range(12):  # wait until container is ready
-        s = requests.get(f"https://{HOST}/{GRAPH}/{cid}", params={
-            "fields": "status_code", "access_token": IG_TOKEN}, timeout=30).json()
-        if s.get("status_code") == "FINISHED":
-            break
-        if s.get("status_code") == "ERROR":
-            raise RuntimeError(f"Container error: {s}")
-        time.sleep(5)
-    r = requests.post(f"{base}/media_publish", data={
-        "creation_id": cid, "access_token": IG_TOKEN}, timeout=60)
+    wait_for_container(cid)
+
+    r = requests.post(
+        f"{base}/media_publish",
+        data={"creation_id": cid, "access_token": IG_TOKEN},
+        timeout=60
+    )
+    r.raise_for_status()
+    return r.json()["id"]
+
+
+def publish_carousel(image_urls, caption):
+    base = f"https://{HOST}/{GRAPH}/{IG_USER_ID}"
+    child_ids = []
+
+    for url in image_urls:
+        r = requests.post(
+            f"{base}/media",
+            data={"image_url": url, "is_carousel_item": "true", "access_token": IG_TOKEN},
+            timeout=60
+        )
+        r.raise_for_status()
+        child_cid = r.json()["id"]
+        wait_for_container(child_cid)
+        child_ids.append(child_cid)
+
+    r = requests.post(
+        f"{base}/media",
+        data={
+            "media_type": "CAROUSEL",
+            "children": ",".join(child_ids),
+            "caption": caption,
+            "access_token": IG_TOKEN
+        },
+        timeout=60
+    )
+    r.raise_for_status()
+    parent_cid = r.json()["id"]
+    wait_for_container(parent_cid)
+
+    r = requests.post(
+        f"{base}/media_publish",
+        data={"creation_id": parent_cid, "access_token": IG_TOKEN},
+        timeout=60
+    )
     r.raise_for_status()
     return r.json()["id"]
 
@@ -94,28 +239,52 @@ def main():
     state = load_state()
     today = datetime.date.today()
     target = 2 + (today.toordinal() % 2)  # alternates 2 and 3 posts per day
-    done_today = sum(1 for p in state["posted"] if p["date"] == today.isoformat())
-    if done_today >= target:
-        print(f"Daily target {target} reached."); return
+
+    # Count unique posts published today (grouped carousel counts as 1 post)
+    todays_entries = [p for p in state["posted"] if p.get("date") == today.isoformat()]
+    unique_posts_today = len({p.get("media_id", p.get("file")) for p in todays_entries})
+    if unique_posts_today >= target:
+        print(f"Daily target {target} posts reached ({unique_posts_today} posted today).")
+        return
 
     used = {p["file"] for p in state["posted"]}
     pending = sorted(f for f in os.listdir(IMG_DIR) if f.lower().endswith(EXT) and f not in used)
     if not pending:
-        print("No new images left in /images. Add more!"); return
+        print("No new images left in /images. Add more!")
+        return
 
-    f = pending[0]
-    path = os.path.join(IMG_DIR, f)
-    caption = make_caption(path)
-    image_url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMG_DIR}/{urllib.parse.quote(f)}"
-    print("Posting", f, "\n", caption)
-    media_id = publish(image_url, caption)
-    state["posted"].append({"file": f, "date": today.isoformat(), "media_id": media_id})
+    grouped_files = group_same_product_images(pending)
+    grouped_paths = [os.path.join(IMG_DIR, f) for f in grouped_files]
+    image_urls = [
+        f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMG_DIR}/{urllib.parse.quote(f)}"
+        for f in grouped_files
+    ]
+
+    caption = make_caption(grouped_paths)
+    print(f"Publishing {'CAROUSEL' if len(grouped_files) > 1 else 'SINGLE'} ({len(grouped_files)} photos):")
+    print("Files:", grouped_files)
+    print("Caption:\n", caption)
+
+    if len(image_urls) > 1:
+        media_id = publish_carousel(image_urls, caption)
+    else:
+        media_id = publish_single(image_urls[0], caption)
+
+    for idx, fname in enumerate(grouped_files):
+        state["posted"].append({
+            "file": fname,
+            "date": today.isoformat(),
+            "media_id": media_id,
+            "post_type": "carousel" if len(grouped_files) > 1 else "single",
+            "carousel_index": idx
+        })
     save_state(state)
-    print("Done:", media_id)
+    print("Done! Published Media ID:", media_id)
 
 
 if __name__ == "__main__":
     try:
         main()
     except requests.HTTPError as e:
-        print("HTTP error:", e.response.text); sys.exit(1)
+        print("HTTP error:", e.response.text)
+        sys.exit(1)
