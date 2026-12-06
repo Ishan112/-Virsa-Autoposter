@@ -1,29 +1,63 @@
 name: Instagram Auto Post
+
 on:
   schedule:
+    # 10:00 AM IST (04:30 UTC), 3:00 PM IST (09:30 UTC), 8:00 PM IST (14:30 UTC)
     - cron: "30 4 * * *"
     - cron: "30 9 * * *"
     - cron: "30 14 * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: instagram-autopost-lock
+  cancel-in-progress: false
+
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Human-like random posting delay (schedule runs only)
+        if: github.event_name == 'schedule'
+        run: |
+          DELAY=$((RANDOM % 720 + 60))
+          echo "Sleeping ${DELAY}s for natural posting cadence..."
+          sleep $DELAY
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
-      - run: python post.py
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install --quiet requests
+
+      - name: Run Virsacart AI Instagram Autoposter
+        run: python post.py
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - name: Save posted list
+          BRAND_NOTE: ${{ vars.BRAND_NOTE || 'Brand: Virsacart (virsacart.com) — Indian heritage store for silk sarees, ethnic wear, oxidised jewellery, traditional art & handcrafted decor. Tone: warm, aesthetic, trustworthy. CTA: Shop this piece at virsacart.com (link in bio).' }}
+
+      - name: Save posted list (with rebase retry)
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
           git add posted.json || true
-          git diff --cached --quiet || (git commit -m "update posted list" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update posted list [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          else
+            echo "No changes to posted.json"
+          fi
