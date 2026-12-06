@@ -35,15 +35,39 @@ def make_caption(path):
         "without inventing specs or prices you can't see, a call to action, and 8-12 relevant hashtags. "
         "Use a few emojis. Output only the caption. " + BRAND_NOTE
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-    r = requests.post(
-        url, params={"key": GEMINI_KEY}, timeout=120,
-        json={"contents": [{"parts": [
-            {"inline_data": {"mime_type": "image/jpeg", "data": data}},
-            {"text": prompt}]}]},
-    )
-    r.raise_for_status()
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+    base = "https://generativelanguage.googleapis.com/v1beta"
+    cands = [GEMINI_MODEL]
+    try:
+        r = requests.get(f"{base}/models", params={"key": GEMINI_KEY, "pageSize": 200}, timeout=60)
+        for m in r.json().get("models", []):
+            n = m["name"].split("/")[-1]
+            bad = ("tts", "image", "live", "embedding", "audio", "robotics", "computer")
+            if ("generateContent" in m.get("supportedGenerationMethods", [])
+                    and n.startswith(("gemini", "gemma")) and not any(x in n for x in bad)):
+                cands.append(n)
+    except Exception as e:
+        print("model list failed:", e)
+    rank = lambda n: 0 if (n.startswith("gemini") and "flash" in n) else (1 if n.startswith("gemini") else 2)
+    cands = sorted(dict.fromkeys(cands), key=rank)
+    last = None
+    for model in cands:
+        r = requests.post(
+            f"{base}/models/{model}:generateContent", params={"key": GEMINI_KEY}, timeout=120,
+            json={"contents": [{"parts": [
+                {"inline_data": {"mime_type": "image/jpeg", "data": data}},
+                {"text": prompt}]}]},
+        )
+        if r.ok:
+            try:
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                print("Caption model:", model)
+                return text
+            except Exception as e:
+                last = f"{model}: bad response {e}"
+        else:
+            last = f"{model}: {r.status_code} {r.text[:300]}"
+            print("Model failed ->", last)
+    raise RuntimeError(f"No Gemini model worked. Last error: {last}")
 
 
 def publish(image_url, caption):
