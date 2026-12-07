@@ -4,9 +4,14 @@
 - Publishes a Multi-Photo Carousel (2-10 photos) or Single Post (1 photo) via Meta Graph API
 - Generates high-converting Virsacart captions + dynamic hashtags from all product angles
 - Logs every posted image in posted.json so nothing ever repeats
+
+v2 fixes: photos are shrunk before being sent to Gemini (full-size 2 MB photos made the
+request too big, grouping failed and every product fell back to a single photo), and the
+lookahead is larger because photo filenames are not in product order.
 """
-import os, sys, json, base64, time, datetime, urllib.parse
+import os, sys, io, json, base64, time, datetime, urllib.parse
 import requests
+from PIL import Image, ImageOps
 
 IG_USER_ID = os.environ["IG_USER_ID"]
 IG_TOKEN = os.environ["IG_ACCESS_TOKEN"]
@@ -26,7 +31,16 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 IMG_DIR, STATE = "images", "posted.json"
 EXT = (".jpg", ".jpeg")
 MAX_CAROUSEL_ITEMS = 10
-LOOKAHEAD_CANDIDATES = 15  # Inspect up to 15 pending photos to find all angles of the same product
+LOOKAHEAD_CANDIDATES = 40  # Inspect up to 40 pending photos to find all angles of the same product
+
+
+def b64_small(path, px):
+    """Shrink a photo to px pixels and return base64 JPEG (keeps Gemini requests small)."""
+    img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    img.thumbnail((px, px))
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=75)
+    return base64.b64encode(buf.getvalue()).decode()
 
 
 def load_state():
@@ -41,7 +55,13 @@ def save_state(s):
         json.dump(s, fp, indent=2, ensure_ascii=False)
 
 
+_models_cache = None
+
+
 def get_gemini_models():
+    global _models_cache
+    if _models_cache is not None:
+        return _models_cache
     base = "https://generativelanguage.googleapis.com/v1beta"
     cands = [GEMINI_MODEL]
     try:
@@ -55,7 +75,8 @@ def get_gemini_models():
     except Exception as e:
         print("Model list fetch warning:", e)
     rank = lambda n: 0 if (n.startswith("gemini") and "flash" in n) else (1 if n.startswith("gemini") else 2)
-    return sorted(dict.fromkeys(cands), key=rank)
+    _models_cache = sorted(dict.fromkeys(cands), key=rank)
+    return _models_cache
 
 
 def call_gemini_multimodal(parts, timeout=120):
@@ -95,6 +116,7 @@ def group_same_product_images(pending_files):
                 "which images show the EXACT SAME physical product (e.g., different angles, full view, "
                 "border/pallu close-up, back view, or worn vs flat-lay of the exact same saree, jewellery set, "
                 "garment, or decor item). Do NOT include different colors, different designs, or unrelated products. "
+                "The images are in random order, so matching photos can be anywhere in the list - check all of them. "
                 f"Select at most {MAX_CAROUSEL_ITEMS} indices total, always starting with 0.\n"
                 "Return ONLY valid JSON in this exact format, with no markdown fences:\n"
                 '{"selected_indices": [0], "product_label": "short name"}'
@@ -104,10 +126,8 @@ def group_same_product_images(pending_files):
 
     for idx, fname in enumerate(candidates):
         path = os.path.join(IMG_DIR, fname)
-        with open(path, "rb") as fp:
-            b64 = base64.b64encode(fp.read()).decode()
         parts.append({"text": f"Image #{idx} (filename: {fname}):"})
-        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64}})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 384)}})
 
     try:
         raw = call_gemini_multimodal(parts, timeout=150)
@@ -153,10 +173,8 @@ def make_caption(image_paths):
     )
 
     parts = [{"text": prompt}]
-    for path in image_paths:
-        with open(path, "rb") as fp:
-            b64 = base64.b64encode(fp.read()).decode()
-        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64}})
+    for path in image_paths[:5]:
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 768)}})
 
     return call_gemini_multimodal(parts, timeout=120)
 
@@ -247,7 +265,7 @@ def main():
         print(f"Daily target {target} posts reached ({unique_posts_today} posted today).")
         return
 
-    used = {p["file"] for p in state["posted"]}
+    used = {p["file"] for p in state["posted"] if "file" in p}
     pending = sorted(f for f in os.listdir(IMG_DIR) if f.lower().endswith(EXT) and f not in used)
     if not pending:
         print("No new images left in /images. Add more!")
@@ -287,4 +305,7 @@ if __name__ == "__main__":
         main()
     except requests.HTTPError as e:
         print("HTTP error:", e.response.text)
+        sys.exit(1)
+    except Exception as e:
+        print("ERROR:", e)
         sys.exit(1)
