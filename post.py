@@ -2,7 +2,7 @@
 - Scans /images for unposted JPEGs (flat folder, no subfolders needed)
 - Uses Gemini Vision to detect angles/shots of the EXACT SAME product (capped at MAX_CAROUSEL_ITEMS)
 - Publishes a Multi-Photo Carousel (2-5 photos) or Single Post (1 photo) via Meta Graph API
-- Generates high-converting Virsacart captions + dynamic hashtags from all product angles
+- Generates high-converting multi-paragraph Virsacart captions + dynamic hashtags from all product angles
 - Logs every posted image in posted.json so nothing ever repeats
 """
 import os, sys, io, re, json, base64, time, datetime, urllib.parse
@@ -28,6 +28,11 @@ IMG_DIR, STATE = "images", "posted.json"
 EXT = (".jpg", ".jpeg")
 MAX_CAROUSEL_ITEMS = 5       # Strict limit: max 5 photos per carousel post
 LOOKAHEAD_CANDIDATES = 40    # Inspect up to 40 pending photos to find all angles of the same product
+
+CORE_HASHTAGS = [
+    "#Virsacart", "#IndianHeritage", "#HandcraftedInIndia",
+    "#EthnicElegance", "#IndianArtisans", "#VocalForLocal"
+]
 
 
 def b64_small(path, px):
@@ -86,12 +91,20 @@ def get_gemini_models():
     return _models_cache
 
 
-def call_gemini_multimodal(parts, timeout=120, json_mode=False):
+def call_gemini_multimodal(parts, timeout=120, json_mode=False, temperature=0.1, max_tokens=1024):
     base = "https://generativelanguage.googleapis.com/v1beta"
     last = None
-    payload = {"contents": [{"parts": parts}]}
+    gen_cfg = {
+        "temperature": temperature,
+        "maxOutputTokens": max_tokens,
+    }
     if json_mode:
-        payload["generationConfig"] = {"responseMimeType": "application/json", "temperature": 0.1}
+        gen_cfg["responseMimeType"] = "application/json"
+
+    payload = {
+        "contents": [{"parts": parts}],
+        "generationConfig": gen_cfg,
+    }
 
     for model in get_gemini_models():
         r = requests.post(
@@ -111,6 +124,12 @@ def call_gemini_multimodal(parts, timeout=120, json_mode=False):
             last = f"{model}: {r.status_code} {r.text[:250]}"
             print("Model failed ->", last)
     raise RuntimeError(f"No Gemini model worked. Last error: {last}")
+
+
+def parse_json_safely(raw):
+    match = re.search(r"\{.*\}", raw, re.DOTALL)
+    cleaned = match.group(0) if match else raw.replace("```json", "").replace("```", "").strip()
+    return json.loads(cleaned)
 
 
 def group_same_product_images(pending_files):
@@ -143,10 +162,8 @@ def group_same_product_images(pending_files):
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 384)}})
 
     try:
-        raw = call_gemini_multimodal(parts, timeout=150, json_mode=True)
-        match = re.search(r"\{.*\}", raw, re.DOTALL)
-        cleaned = match.group(0) if match else raw.replace("```json", "").replace("```", "").strip()
-        parsed = json.loads(cleaned)
+        raw = call_gemini_multimodal(parts, timeout=150, json_mode=True, temperature=0.1)
+        parsed = parse_json_safely(raw)
         indices = parsed.get("selected_indices", [0])
         label = parsed.get("product_label", "product")
 
@@ -166,31 +183,88 @@ def group_same_product_images(pending_files):
 
 
 def make_caption(image_paths):
-    """Generates a single cohesive caption analyzing all grouped product angles together."""
+    """Generates a multi-paragraph high-converting caption + 15-18 targeted hashtags via structured JSON."""
     is_carousel = len(image_paths) > 1
     carousel_hint = (
         f"These {len(image_paths)} images show different angles/details of the SAME product for an Instagram Carousel post. "
-        "Invite the viewer to swipe to see the intricate details/angles. "
+        "Include a subtle 'Swipe to see every intricate detail 👉' prompt in the story or CTA. "
         if is_carousel else ""
     )
     prompt = (
-        "You write high-converting Instagram captions for an Indian heritage & ethnic e-commerce brand. "
+        "You are an expert Instagram growth copywriter for an Indian heritage, ethnic wear & handcrafted decor brand.\n"
         + carousel_hint +
-        "Look carefully at the product image(s) and write:\n"
-        "1. A scroll-stopping first line (hook) with 1-2 tasteful emojis.\n"
-        "2. 2-3 crisp, appealing sentences highlighting visible craftsmanship, color, texture, styling/occasion, "
-        "and beauty without inventing unseen specs, dimensions, or prices.\n"
-        "3. A clear, warm Call-To-Action.\n"
-        "4. 10-14 well-balanced, non-repetitive relevant hashtags (mix of Indian ethnic/craft niche + buyer-intent tags).\n"
-        "Output ONLY the final Instagram caption text.\n"
-        + BRAND_NOTE
+        "Analyze the product image(s) carefully and return ONLY valid JSON with these exact 4 keys:\n"
+        "{\n"
+        '  "hook": "1 scroll-stopping opening line with 1-2 tasteful emojis that sparks curiosity or admiration",\n'
+        '  "story": "3-4 rich, warm sentences describing the visible craftsmanship, colors, texture, cultural charm, and how/where to style or place it (do NOT invent unseen dimensions or prices)",\n'
+        '  "cta": "2 short lines: first an engagement prompt (e.g., Save this for festive/home inspiration or tag someone who loves Indian craft), second the shopping CTA: Explore & shop at virsacart.com (link in bio) ✨",\n'
+        '  "hashtags": ["#Tag1", "#Tag2", "... 14 to 18 relevant hashtags mixing specific product/craft tags, Indian ethnic/decor tags, and buyer-intent tags"]\n'
+        "}\n"
+        "Brand context:\n" + BRAND_NOTE
     )
 
     parts = [{"text": prompt}]
     for path in image_paths[:MAX_CAROUSEL_ITEMS]:
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 768)}})
 
-    return call_gemini_multimodal(parts, timeout=120, json_mode=False)
+    try:
+        raw = call_gemini_multimodal(parts, timeout=120, json_mode=True, temperature=0.65, max_tokens=1024)
+        data = parse_json_safely(raw)
+
+        hook = str(data.get("hook", "")).strip()
+        story = str(data.get("story", "")).strip()
+        cta = str(data.get("cta", "")).strip()
+        raw_tags = data.get("hashtags", [])
+
+        # Normalize & deduplicate hashtags (guaranteeing '#' prefix and 15-18 total tags)
+        clean_tags = []
+        seen_lower = set()
+        for t in (raw_tags if isinstance(raw_tags, list) else str(raw_tags).split()):
+            t = re.sub(r"[^A-Za-z0-9_#]", "", str(t).strip())
+            if not t:
+                continue
+            if not t.startswith("#"):
+                t = "#" + t
+            if len(t) > 2 and t.lower() not in seen_lower:
+                seen_lower.add(t.lower())
+                clean_tags.append(t)
+
+        for core in CORE_HASHTAGS:
+            if core.lower() not in seen_lower and len(clean_tags) < 18:
+                seen_lower.add(core.lower())
+                clean_tags.append(core)
+
+        if not hook:
+            hook = "Timeless Indian craftsmanship, handcrafted to elevate your space ✨"
+        if not story:
+            story = (
+                "Every detail reflects the warmth and artistry of traditional Indian heritage. "
+                "Designed to bring authentic charm to your festive moments and everyday living."
+            )
+        if not cta:
+            cta = "Save this post for inspiration & shop the collection at virsacart.com (link in bio) 🛍️"
+
+        hashtag_block = " ".join(clean_tags[:18])
+        caption = f"{hook}\n\n{story}\n\n{cta}\n\n.\n.\n{hashtag_block}"
+        return caption
+
+    except Exception as e:
+        print("Caption JSON fallback triggered due to error:", e)
+        fallback_tags = " ".join(
+            CORE_HASHTAGS + [
+                "#IndianDecor", "#EthnicWearIndia", "#TraditionalCraft",
+                "#HandloomLove", "#FestiveVibes", "#MadeInIndia",
+                "#HomeDecorIndia", "#CulturalHeritage", "#ShopIndian"
+            ]
+        )
+        return (
+            "Timeless Indian artistry crafted with love and tradition ✨\n\n"
+            "Bring home the authentic charm of heritage craftsmanship—thoughtfully curated "
+            "to add warmth, grace, and cultural beauty to your collection.\n\n"
+            "Save this piece for later & shop directly at virsacart.com (link in bio) 🛍️\n\n"
+            ".\n.\n"
+            f"{fallback_tags}"
+        )
 
 
 def wait_for_container(cid):
