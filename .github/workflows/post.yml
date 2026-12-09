@@ -2,10 +2,10 @@ name: Instagram Auto Post
 
 on:
   schedule:
-    # 10:00 AM IST (04:30 UTC), 3:00 PM IST (09:30 UTC), 8:00 PM IST (14:30 UTC)
-    - cron: "30 4 * * *"
-    - cron: "30 9 * * *"
-    - cron: "30 14 * * *"
+    # ~10:00 AM IST (04:17 UTC), ~3:00 PM IST (09:17 UTC), ~8:00 PM IST (14:17 UTC)
+    - cron: "17 4 * * *"
+    - cron: "17 9 * * *"
+    - cron: "17 14 * * *"
   workflow_dispatch:
 
 permissions:
