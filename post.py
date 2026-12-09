@@ -1,22 +1,18 @@
 """Instagram daily auto-poster (Virsacart AI Edition):
 - Scans /images for unposted JPEGs (flat folder, no subfolders needed)
-- Uses Gemini Vision to detect all angles/shots of the SAME product (up to 10)
-- Publishes a Multi-Photo Carousel (2-10 photos) or Single Post (1 photo) via Meta Graph API
+- Uses Gemini Vision to detect angles/shots of the EXACT SAME product (capped at MAX_CAROUSEL_ITEMS)
+- Publishes a Multi-Photo Carousel (2-5 photos) or Single Post (1 photo) via Meta Graph API
 - Generates high-converting Virsacart captions + dynamic hashtags from all product angles
 - Logs every posted image in posted.json so nothing ever repeats
-
-v2 fixes: photos are shrunk before being sent to Gemini (full-size 2 MB photos made the
-request too big, grouping failed and every product fell back to a single photo), and the
-lookahead is larger because photo filenames are not in product order.
 """
-import os, sys, io, json, base64, time, datetime, urllib.parse
+import os, sys, io, re, json, base64, time, datetime, urllib.parse
 import requests
 from PIL import Image, ImageOps
 
 IG_USER_ID = os.environ["IG_USER_ID"]
 IG_TOKEN = os.environ["IG_ACCESS_TOKEN"]
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GRAPH = os.environ.get("GRAPH_VERSION", "v21.0")
 HOST = os.environ.get("IG_API_HOST", "graph.facebook.com")
 BRAND_NOTE = os.environ.get(
@@ -30,8 +26,8 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
 IMG_DIR, STATE = "images", "posted.json"
 EXT = (".jpg", ".jpeg")
-MAX_CAROUSEL_ITEMS = 10
-LOOKAHEAD_CANDIDATES = 40  # Inspect up to 40 pending photos to find all angles of the same product
+MAX_CAROUSEL_ITEMS = 5       # Strict limit: max 5 photos per carousel post
+LOOKAHEAD_CANDIDATES = 40    # Inspect up to 40 pending photos to find all angles of the same product
 
 
 def b64_small(path, px):
@@ -63,31 +59,46 @@ def get_gemini_models():
     if _models_cache is not None:
         return _models_cache
     base = "https://generativelanguage.googleapis.com/v1beta"
-    cands = [GEMINI_MODEL]
+    cands = [GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3-flash-preview"]
     try:
         r = requests.get(f"{base}/models", params={"key": GEMINI_KEY, "pageSize": 200}, timeout=60)
         for m in r.json().get("models", []):
             n = m["name"].split("/")[-1]
-            bad = ("tts", "image", "live", "embedding", "audio", "robotics", "computer")
+            bad = ("tts", "image", "live", "embedding", "audio", "robotics", "computer", "2.5")
             if ("generateContent" in m.get("supportedGenerationMethods", [])
-                    and n.startswith(("gemini", "gemma")) and not any(x in n for x in bad)):
+                    and n.startswith("gemini") and not any(x in n for x in bad)):
                 cands.append(n)
     except Exception as e:
         print("Model list fetch warning:", e)
-    rank = lambda n: 0 if (n.startswith("gemini") and "flash" in n) else (1 if n.startswith("gemini") else 2)
+
+    def rank(n):
+        if n == GEMINI_MODEL:
+            return 0
+        if "3.5" in n and "flash" in n:
+            return 1
+        if "flash-lite" in n:
+            return 2
+        if "flash" in n:
+            return 3
+        return 4
+
     _models_cache = sorted(dict.fromkeys(cands), key=rank)
     return _models_cache
 
 
-def call_gemini_multimodal(parts, timeout=120):
+def call_gemini_multimodal(parts, timeout=120, json_mode=False):
     base = "https://generativelanguage.googleapis.com/v1beta"
     last = None
+    payload = {"contents": [{"parts": parts}]}
+    if json_mode:
+        payload["generationConfig"] = {"responseMimeType": "application/json", "temperature": 0.1}
+
     for model in get_gemini_models():
         r = requests.post(
             f"{base}/models/{model}:generateContent",
             params={"key": GEMINI_KEY},
             timeout=timeout,
-            json={"contents": [{"parts": parts}]},
+            json=payload,
         )
         if r.ok:
             try:
@@ -97,13 +108,13 @@ def call_gemini_multimodal(parts, timeout=120):
             except Exception as e:
                 last = f"{model}: bad response {e}"
         else:
-            last = f"{model}: {r.status_code} {r.text[:300]}"
+            last = f"{model}: {r.status_code} {r.text[:250]}"
             print("Model failed ->", last)
     raise RuntimeError(f"No Gemini model worked. Last error: {last}")
 
 
 def group_same_product_images(pending_files):
-    """Uses Gemini Vision to group all photos belonging to the same product as pending_files[0]."""
+    """Uses Gemini Vision to group photos belonging strictly to the EXACT SAME product as pending_files[0]."""
     candidates = pending_files[:LOOKAHEAD_CANDIDATES]
     if len(candidates) <= 1:
         return candidates
@@ -111,15 +122,17 @@ def group_same_product_images(pending_files):
     parts = [
         {
             "text": (
-                "You are a visual catalog assistant for an Indian ethnic & heritage e-commerce store. "
-                "Image #0 is our anchor product photo. Inspect all numbered images below and identify "
-                "which images show the EXACT SAME physical product (e.g., different angles, full view, "
-                "border/pallu close-up, back view, or worn vs flat-lay of the exact same saree, jewellery set, "
-                "garment, or decor item). Do NOT include different colors, different designs, or unrelated products. "
-                "The images are in random order, so matching photos can be anywhere in the list - check all of them. "
-                f"Select at most {MAX_CAROUSEL_ITEMS} indices total, always starting with 0.\n"
-                "Return ONLY valid JSON in this exact format, with no markdown fences:\n"
-                '{"selected_indices": [0], "product_label": "short name"}'
+                "You are a strict visual catalog auditor for an Indian ethnic & heritage e-commerce store. "
+                "Image #0 is our anchor product photo. Inspect all numbered images below and identify ONLY "
+                "the images that show the EXACT SAME physical product unit/SKU as Image #0 (such as front view, "
+                "side angle, back view, close-up detail, or packaging of that exact same item).\n"
+                "STRICT EXCLUSION RULES:\n"
+                "- NEVER include a different product, different idol/design, or different color/material variant.\n"
+                "- If only 2 or 3 images match Image #0, return ONLY those 2 or 3 indices—never pad with other items.\n"
+                "- If NO other image matches Image #0, return ONLY [0].\n"
+                f"- Cap the list at maximum {MAX_CAROUSEL_ITEMS} indices total, always starting with 0.\n"
+                "Return ONLY valid JSON in this exact schema:\n"
+                '{"selected_indices": [0], "product_label": "short product name"}'
             )
         }
     ]
@@ -130,8 +143,9 @@ def group_same_product_images(pending_files):
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 384)}})
 
     try:
-        raw = call_gemini_multimodal(parts, timeout=150)
-        cleaned = raw.replace("```json", "").replace("```", "").strip()
+        raw = call_gemini_multimodal(parts, timeout=150, json_mode=True)
+        match = re.search(r"\{.*\}", raw, re.DOTALL)
+        cleaned = match.group(0) if match else raw.replace("```json", "").replace("```", "").strip()
         parsed = json.loads(cleaned)
         indices = parsed.get("selected_indices", [0])
         label = parsed.get("product_label", "product")
@@ -173,10 +187,10 @@ def make_caption(image_paths):
     )
 
     parts = [{"text": prompt}]
-    for path in image_paths[:5]:
+    for path in image_paths[:MAX_CAROUSEL_ITEMS]:
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 768)}})
 
-    return call_gemini_multimodal(parts, timeout=120)
+    return call_gemini_multimodal(parts, timeout=120, json_mode=False)
 
 
 def wait_for_container(cid):
