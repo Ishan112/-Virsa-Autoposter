@@ -32,7 +32,7 @@ IMG_DIR, STATE = "images", "posted.json"
 EXT = (".jpg", ".jpeg")
 MAX_CAROUSEL_ITEMS = 5
 LOOKAHEAD_CANDIDATES = 40
-DUPLICATE_HAMMING_MAX = 3
+DUPLICATE_HAMMING_MAX = 2
 
 CORE_HASHTAGS = [
     "#Virsacart", "#IndianHeritage", "#HandcraftedInIndia",
