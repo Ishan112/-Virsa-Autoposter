@@ -46,17 +46,22 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           BRAND_NOTE: "${{ vars.BRAND_NOTE || 'Brand: Virsacart (virsacart.com) - Indian heritage store for silk sarees, ethnic wear, oxidised jewellery, traditional art and handcrafted decor. Tone: warm, aesthetic, trustworthy. CTA: Shop this piece at virsacart.com (link in bio).' }}"
 
-      - name: Save posted list (with rebase retry)
+      - name: Save posted list (conflict-proof)
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
-          git add posted.json || true
+          cp posted.json /tmp/posted_latest.json
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+          cp /tmp/posted_latest.json posted.json
+          git add posted.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update posted list [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
-            git push
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No changes to posted.json"
           fi
