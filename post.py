@@ -1,9 +1,10 @@
-"""Instagram daily auto-poster (Virsacart AI Edition):
-- Scans /images for unposted JPEGs (flat folder, no subfolders needed)
-- Uses Gemini Vision to detect angles/shots of the EXACT SAME product (capped at MAX_CAROUSEL_ITEMS)
-- Publishes a Multi-Photo Carousel (2-5 photos) or Single Post (1 photo) via Meta Graph API
-- Generates high-converting multi-paragraph Virsacart captions + dynamic hashtags from all product angles
-- Logs every posted image in posted.json so nothing ever repeats
+"""Instagram + Optional Facebook Page daily auto-poster (Virsacart AI Edition):
+- Computes & stores a persistent 64-bit visual fingerprint (dhash) for every image in posted.json
+- Automatically blocks exact/renamed/re-uploaded duplicate photos across all past & current runs
+- Uses Gemini Vision to detect DISTINCT angles/shots of the EXACT SAME product (capped at MAX_CAROUSEL_ITEMS)
+- Publishes a Multi-Photo Carousel (2-5 photos) or Single Post (1 photo) to Instagram via Meta Graph API
+- Optionally cross-posts the exact same post/carousel to Facebook Page if FB_PAGE_ID & FB_PAGE_TOKEN are set
+- Generates high-converting multi-paragraph Virsacart captions + 15-18 targeted hashtags
 """
 import os, sys, io, re, json, base64, time, datetime, urllib.parse
 import requests
@@ -12,6 +13,9 @@ from PIL import Image, ImageOps
 IG_USER_ID = os.environ["IG_USER_ID"]
 IG_TOKEN = os.environ["IG_ACCESS_TOKEN"]
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
+FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
+FB_PAGE_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
+
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GRAPH = os.environ.get("GRAPH_VERSION", "v21.0")
 HOST = os.environ.get("IG_API_HOST", "graph.facebook.com")
@@ -26,8 +30,9 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
 IMG_DIR, STATE = "images", "posted.json"
 EXT = (".jpg", ".jpeg")
-MAX_CAROUSEL_ITEMS = 5       # Strict limit: max 5 photos per carousel post
-LOOKAHEAD_CANDIDATES = 40    # Inspect up to 40 pending photos to find all angles of the same product
+MAX_CAROUSEL_ITEMS = 5
+LOOKAHEAD_CANDIDATES = 40
+DUPLICATE_HAMMING_MAX = 4
 
 CORE_HASHTAGS = [
     "#Virsacart", "#IndianHeritage", "#HandcraftedInIndia",
@@ -35,8 +40,24 @@ CORE_HASHTAGS = [
 ]
 
 
+def compute_dhash(path, hash_size=8):
+    """Compute a 64-bit difference hash (dHash) as a 16-char hex Image Identifier."""
+    img = ImageOps.exif_transpose(Image.open(path)).convert("L")
+    img = img.resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
+    pixels = list(img.getdata())
+    bits = 0
+    for row in range(hash_size):
+        offset = row * (hash_size + 1)
+        for col in range(hash_size):
+            bits = (bits << 1) | (1 if pixels[offset + col] > pixels[offset + col + 1] else 0)
+    return f"{bits:016x}"
+
+
+def hamming_distance(hex1, hex2):
+    return (int(hex1, 16) ^ int(hex2, 16)).bit_count()
+
+
 def b64_small(path, px):
-    """Shrink a photo to px pixels and return base64 JPEG (keeps Gemini requests small)."""
     img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     img.thumbnail((px, px))
     buf = io.BytesIO()
@@ -54,6 +75,64 @@ def load_state():
 def save_state(s):
     with open(STATE, "w", encoding="utf-8") as fp:
         json.dump(s, fp, indent=2, ensure_ascii=False)
+
+
+def filter_visual_duplicates(pending_files, state, today_iso):
+    known_hashes = []
+    state_updated = False
+
+    for entry in state.get("posted", []):
+        f = entry.get("file")
+        saved_hash = entry.get("dhash")
+        if saved_hash:
+            known_hashes.append((f or "unknown", saved_hash))
+        elif f:
+            p = os.path.join(IMG_DIR, f)
+            if os.path.exists(p):
+                try:
+                    h = compute_dhash(p)
+                    entry["dhash"] = h
+                    known_hashes.append((f, h))
+                    state_updated = True
+                except Exception:
+                    pass
+
+    unique_pending = []
+    pending_hashes = {}
+
+    for fname in pending_files:
+        path = os.path.join(IMG_DIR, fname)
+        try:
+            h = compute_dhash(path)
+        except Exception as e:
+            print(f"Skipping unreadable image {fname}: {e}")
+            continue
+
+        dup_of = None
+        for existing_name, existing_hash in known_hashes:
+            if hamming_distance(h, existing_hash) <= DUPLICATE_HAMMING_MAX:
+                dup_of = existing_name
+                break
+
+        if dup_of:
+            print(f"Duplicate blocked: '{fname}' matches '{dup_of}' (dhash={h})")
+            state["posted"].append({
+                "file": fname,
+                "dhash": h,
+                "date": today_iso,
+                "post_type": "skipped_duplicate",
+                "duplicate_of": dup_of
+            })
+            state_updated = True
+        else:
+            known_hashes.append((fname, h))
+            pending_hashes[fname] = h
+            unique_pending.append(fname)
+
+    if state_updated:
+        save_state(state)
+
+    return unique_pending, pending_hashes
 
 
 _models_cache = None
@@ -133,7 +212,6 @@ def parse_json_safely(raw):
 
 
 def group_same_product_images(pending_files):
-    """Uses Gemini Vision to group photos belonging strictly to the EXACT SAME product as pending_files[0]."""
     candidates = pending_files[:LOOKAHEAD_CANDIDATES]
     if len(candidates) <= 1:
         return candidates
@@ -143,12 +221,13 @@ def group_same_product_images(pending_files):
             "text": (
                 "You are a strict visual catalog auditor for an Indian ethnic & heritage e-commerce store. "
                 "Image #0 is our anchor product photo. Inspect all numbered images below and identify ONLY "
-                "the images that show the EXACT SAME physical product unit/SKU as Image #0 (such as front view, "
-                "side angle, back view, close-up detail, or packaging of that exact same item).\n"
+                "the images that show DISTINCT angles/views of the EXACT SAME physical product unit/SKU as Image #0 "
+                "(such as front view, side angle, back view, close-up detail, or packaging of that exact same item).\n"
                 "STRICT EXCLUSION RULES:\n"
+                "- NEVER select two identical or near-identical shots/angles of the product in the same carousel.\n"
                 "- NEVER include a different product, different idol/design, or different color/material variant.\n"
-                "- If only 2 or 3 images match Image #0, return ONLY those 2 or 3 indices—never pad with other items.\n"
-                "- If NO other image matches Image #0, return ONLY [0].\n"
+                "- If only 2 or 3 distinct angles match Image #0, return ONLY those 2 or 3 indices—never pad with other items.\n"
+                "- If NO other distinct angle matches Image #0, return ONLY [0].\n"
                 f"- Cap the list at maximum {MAX_CAROUSEL_ITEMS} indices total, always starting with 0.\n"
                 "Return ONLY valid JSON in this exact schema:\n"
                 '{"selected_indices": [0], "product_label": "short product name"}'
@@ -175,7 +254,7 @@ def group_same_product_images(pending_files):
             valid_indices.insert(0, 0)
 
         grouped = [candidates[i] for i in valid_indices[:MAX_CAROUSEL_ITEMS]]
-        print(f"AI Product Group ({label}): {len(grouped)} photo(s) -> {grouped}")
+        print(f"AI Product Group ({label}): {len(grouped)} distinct photo(s) -> {grouped}")
         return grouped
     except Exception as e:
         print("AI grouping fallback to single photo due to error:", e)
@@ -183,7 +262,6 @@ def group_same_product_images(pending_files):
 
 
 def make_caption(image_paths):
-    """Generates a multi-paragraph high-converting caption + 15-18 targeted hashtags via structured JSON."""
     is_carousel = len(image_paths) > 1
     carousel_hint = (
         f"These {len(image_paths)} images show different angles/details of the SAME product for an Instagram Carousel post. "
@@ -216,7 +294,6 @@ def make_caption(image_paths):
         cta = str(data.get("cta", "")).strip()
         raw_tags = data.get("hashtags", [])
 
-        # Normalize & deduplicate hashtags (guaranteeing '#' prefix and 15-18 total tags)
         clean_tags = []
         seen_lower = set()
         for t in (raw_tags if isinstance(raw_tags, list) else str(raw_tags).split()):
@@ -245,8 +322,7 @@ def make_caption(image_paths):
             cta = "Save this post for inspiration & shop the collection at virsacart.com (link in bio) 🛍️"
 
         hashtag_block = " ".join(clean_tags[:18])
-        caption = f"{hook}\n\n{story}\n\n{cta}\n\n.\n.\n{hashtag_block}"
-        return caption
+        return f"{hook}\n\n{story}\n\n{cta}\n\n.\n.\n{hashtag_block}"
 
     except Exception as e:
         print("Caption JSON fallback triggered due to error:", e)
@@ -268,7 +344,7 @@ def make_caption(image_paths):
 
 
 def wait_for_container(cid):
-    for _ in range(18):  # up to 90s for Meta servers to fetch & process media
+    for _ in range(18):
         s = requests.get(
             f"https://{HOST}/{GRAPH}/{cid}",
             params={"fields": "status_code", "access_token": IG_TOKEN},
@@ -341,22 +417,69 @@ def publish_carousel(image_urls, caption):
     return r.json()["id"]
 
 
+def publish_to_facebook_page(image_urls, caption):
+    """Optionally publishes single or multi-photo post directly to Virsacart Facebook Page."""
+    if not (FB_PAGE_ID and FB_PAGE_TOKEN):
+        return None
+    base = f"https://{HOST}/{GRAPH}/{FB_PAGE_ID}"
+    try:
+        if len(image_urls) == 1:
+            r = requests.post(
+                f"{base}/photos",
+                data={"url": image_urls[0], "message": caption, "access_token": FB_PAGE_TOKEN},
+                timeout=60
+            )
+            r.raise_for_status()
+            return r.json().get("post_id") or r.json().get("id")
+        else:
+            attached = []
+            for url in image_urls:
+                r = requests.post(
+                    f"{base}/photos",
+                    data={"url": url, "published": "false", "access_token": FB_PAGE_TOKEN},
+                    timeout=60
+                )
+                r.raise_for_status()
+                attached.append({"media_fbid": r.json()["id"]})
+            r = requests.post(
+                f"{base}/feed",
+                data={
+                    "message": caption,
+                    "attached_media": json.dumps(attached),
+                    "access_token": FB_PAGE_TOKEN
+                },
+                timeout=60
+            )
+            r.raise_for_status()
+            return r.json().get("id")
+    except Exception as e:
+        print("Facebook Page cross-post warning (Instagram already succeeded):", e)
+        return None
+
+
 def main():
     state = load_state()
     today = datetime.date.today()
-    target = 2 + (today.toordinal() % 2)  # alternates 2 and 3 posts per day
+    target = 2 + (today.toordinal() % 2)
 
-    # Count unique posts published today (grouped carousel counts as 1 post)
-    todays_entries = [p for p in state["posted"] if p.get("date") == today.isoformat()]
+    todays_entries = [
+        p for p in state["posted"]
+        if p.get("date") == today.isoformat() and p.get("post_type") != "skipped_duplicate"
+    ]
     unique_posts_today = len({p.get("media_id", p.get("file")) for p in todays_entries})
     if unique_posts_today >= target:
         print(f"Daily target {target} posts reached ({unique_posts_today} posted today).")
         return
 
     used = {p["file"] for p in state["posted"] if "file" in p}
-    pending = sorted(f for f in os.listdir(IMG_DIR) if f.lower().endswith(EXT) and f not in used)
-    if not pending:
+    raw_pending = sorted(f for f in os.listdir(IMG_DIR) if f.lower().endswith(EXT) and f not in used)
+    if not raw_pending:
         print("No new images left in /images. Add more!")
+        return
+
+    pending, pending_hashes = filter_visual_duplicates(raw_pending, state, today.isoformat())
+    if not pending:
+        print("Only duplicate images were left; all skipped cleanly.")
         return
 
     grouped_files = group_same_product_images(pending)
@@ -376,14 +499,22 @@ def main():
     else:
         media_id = publish_single(image_urls[0], caption)
 
+    fb_post_id = publish_to_facebook_page(image_urls, caption)
+    if fb_post_id:
+        print("Facebook Page post published:", fb_post_id)
+
     for idx, fname in enumerate(grouped_files):
-        state["posted"].append({
+        entry = {
             "file": fname,
+            "dhash": pending_hashes.get(fname) or compute_dhash(os.path.join(IMG_DIR, fname)),
             "date": today.isoformat(),
             "media_id": media_id,
             "post_type": "carousel" if len(grouped_files) > 1 else "single",
             "carousel_index": idx
-        })
+        }
+        if fb_post_id:
+            entry["fb_post_id"] = fb_post_id
+        state["posted"].append(entry)
     save_state(state)
     print("Done! Published Media ID:", media_id)
 
