@@ -50,18 +50,22 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           BRAND_NOTE: "${{ vars.BRAND_NOTE || 'Brand: Virsacart (virsacart.com) - Indian heritage store for silk sarees, ethnic wear, oxidised jewellery, traditional art and handcrafted decor. Tone: warm, aesthetic, trustworthy. CTA: Shop this piece at virsacart.com (link in bio).' }}"
 
-      - name: Save posted list (conflict-proof)
+      - name: Save posted list & clean deleted images (conflict-proof)
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
           cp posted.json /tmp/posted_latest.json
+          git status --short images/ | awk '/^ D/ {print $2}' > /tmp/deleted_imgs.txt || true
           git fetch origin "${GITHUB_REF_NAME}"
           git reset --hard "origin/${GITHUB_REF_NAME}"
           cp /tmp/posted_latest.json posted.json
-          git add posted.json
+          while IFS= read -r f; do
+            [ -n "$f" ] && rm -f "$f"
+          done < /tmp/deleted_imgs.txt
+          git add posted.json images/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update posted list [skip ci]"
+            git commit -m "chore: update posted list & remove processed images [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
-            echo "No changes to posted.json"
+            echo "No changes to commit"
           fi
