@@ -1,10 +1,9 @@
 """Instagram + Optional Facebook Page daily auto-poster (Virsacart AI Edition):
 - Computes & stores a persistent 64-bit visual fingerprint (dhash) for every image in posted.json
 - Automatically blocks exact/renamed/re-uploaded duplicate photos across all past & current runs
-- Uses Gemini Vision to detect DISTINCT angles/shots of the EXACT SAME product (capped at MAX_CAROUSEL_ITEMS)
-- Publishes a Multi-Photo Carousel (2-5 photos) or Single Post (1 photo) to Instagram via Meta Graph API
-- Optionally cross-posts the exact same post/carousel to Facebook Page if FB_PAGE_ID & FB_PAGE_TOKEN are set
-- Generates high-converting multi-paragraph Virsacart captions + 15-18 targeted hashtags
+- Uses Gemini Vision to detect ALL shots of the EXACT SAME product: posts best 5 as Carousel and
+  marks leftover extra angles of that same product as skipped so the same item NEVER posts twice
+- Automatically deletes posted & rejected images from /images while keeping their dhash in posted.json
 """
 import os, sys, io, re, json, base64, time, datetime, urllib.parse
 import requests
@@ -41,8 +40,10 @@ CORE_HASHTAGS = [
 
 
 def compute_dhash(path, hash_size=8):
-    """Compute a 64-bit difference hash (dHash) as a 16-char hex Image Identifier."""
+    """Compute a 64-bit dHash on the center 60% product region."""
     img = ImageOps.exif_transpose(Image.open(path)).convert("L")
+    w, h = img.size
+    img = img.crop((int(w * 0.2), int(h * 0.2), int(w * 0.8), int(h * 0.8)))
     img = img.resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
     pixels = list(img.getdata())
     bits = 0
@@ -75,6 +76,39 @@ def load_state():
 def save_state(s):
     with open(STATE, "w", encoding="utf-8") as fp:
         json.dump(s, fp, indent=2, ensure_ascii=False)
+
+
+def delete_image_file(fname, reason="processed"):
+    """Safely deletes an image from /images once its dhash is recorded in posted.json."""
+    path = os.path.join(IMG_DIR, fname)
+    if os.path.exists(path):
+        try:
+            os.remove(path)
+            print(f"Deleted from /{IMG_DIR} ({reason}): {fname}")
+            return True
+        except Exception as e:
+            print(f"Warning: could not delete {fname}: {e}")
+    return False
+
+
+def cleanup_already_logged_files(state):
+    """Ensures any file already recorded in posted.json (posted or rejected) is removed from /images."""
+    state_updated = False
+    for entry in state.get("posted", []):
+        f = entry.get("file")
+        if not f:
+            continue
+        p = os.path.join(IMG_DIR, f)
+        if os.path.exists(p):
+            if not entry.get("dhash"):
+                try:
+                    entry["dhash"] = compute_dhash(p)
+                    state_updated = True
+                except Exception:
+                    pass
+            delete_image_file(f, reason=entry.get("post_type", "already_logged"))
+    if state_updated:
+        save_state(state)
 
 
 def filter_visual_duplicates(pending_files, state, today_iso):
@@ -115,7 +149,7 @@ def filter_visual_duplicates(pending_files, state, today_iso):
                 break
 
         if dup_of:
-            print(f"Duplicate blocked: '{fname}' matches '{dup_of}' (dhash={h})")
+            print(f"Duplicate rejected: '{fname}' matches '{dup_of}' (dhash={h})")
             state["posted"].append({
                 "file": fname,
                 "dhash": h,
@@ -124,6 +158,7 @@ def filter_visual_duplicates(pending_files, state, today_iso):
                 "duplicate_of": dup_of
             })
             state_updated = True
+            delete_image_file(fname, reason="rejected_duplicate")
         else:
             known_hashes.append((fname, h))
             pending_hashes[fname] = h
@@ -212,23 +247,23 @@ def parse_json_safely(raw):
 
 
 def group_same_product_images(pending_files):
+    """Finds ALL photos of the EXACT SAME product as pending_files[0]."""
     candidates = pending_files[:LOOKAHEAD_CANDIDATES]
     if len(candidates) <= 1:
-        return candidates
+        return candidates, []
 
     parts = [
         {
             "text": (
                 "You are a strict visual catalog auditor for an Indian ethnic & heritage e-commerce store. "
-                "Image #0 is our anchor product photo. Inspect all numbered images below and identify ONLY "
-                "the images that show DISTINCT angles/views of the EXACT SAME physical product unit/SKU as Image #0 "
-                "(such as front view, side angle, back view, close-up detail, or packaging of that exact same item).\n"
-                "STRICT EXCLUSION RULES:\n"
-                "- NEVER select two identical or near-identical shots/angles of the product in the same carousel.\n"
+                "Image #0 is our anchor product photo. Inspect all numbered images below and identify ALL "
+                "images that show the EXACT SAME physical product unit/SKU as Image #0 "
+                "(front view, side angle, back view, close-up detail, or different pose holding that exact same item).\n"
+                "STRICT RULES:\n"
+                "- Put the most DISTINCT, best angles first in 'selected_indices' (up to 5 best shots).\n"
+                "- If there are more than 5 photos of this exact same product, include ALL of their indices so extra angles get cleaned up.\n"
                 "- NEVER include a different product, different idol/design, or different color/material variant.\n"
-                "- If only 2 or 3 distinct angles match Image #0, return ONLY those 2 or 3 indices—never pad with other items.\n"
-                "- If NO other distinct angle matches Image #0, return ONLY [0].\n"
-                f"- Cap the list at maximum {MAX_CAROUSEL_ITEMS} indices total, always starting with 0.\n"
+                "- Always start 'selected_indices' with 0.\n"
                 "Return ONLY valid JSON in this exact schema:\n"
                 '{"selected_indices": [0], "product_label": "short product name"}'
             )
@@ -253,12 +288,14 @@ def group_same_product_images(pending_files):
         if 0 not in valid_indices:
             valid_indices.insert(0, 0)
 
-        grouped = [candidates[i] for i in valid_indices[:MAX_CAROUSEL_ITEMS]]
-        print(f"AI Product Group ({label}): {len(grouped)} distinct photo(s) -> {grouped}")
-        return grouped
+        all_matching = [candidates[i] for i in valid_indices]
+        grouped = all_matching[:MAX_CAROUSEL_ITEMS]
+        overflow = all_matching[MAX_CAROUSEL_ITEMS:]
+        print(f"AI Product Group ({label}): posting {len(grouped)} -> {grouped} | retiring {len(overflow)} extra angles -> {overflow}")
+        return grouped, overflow
     except Exception as e:
         print("AI grouping fallback to single photo due to error:", e)
-        return [candidates[0]]
+        return [candidates[0]], []
 
 
 def make_caption(image_paths):
@@ -418,7 +455,6 @@ def publish_carousel(image_urls, caption):
 
 
 def publish_to_facebook_page(image_urls, caption):
-    """Optionally publishes single or multi-photo post directly to Virsacart Facebook Page."""
     if not (FB_PAGE_ID and FB_PAGE_TOKEN):
         return None
     base = f"https://{HOST}/{GRAPH}/{FB_PAGE_ID}"
@@ -460,11 +496,15 @@ def publish_to_facebook_page(image_urls, caption):
 def main():
     state = load_state()
     today = datetime.date.today()
-    target = 2 + (today.toordinal() % 2)
 
+    # Delete any previously posted or rejected files still sitting in /images
+    cleanup_already_logged_files(state)
+
+    target = 2 + (today.toordinal() % 2)
     todays_entries = [
         p for p in state["posted"]
-        if p.get("date") == today.isoformat() and p.get("post_type") != "skipped_duplicate"
+        if p.get("date") == today.isoformat()
+        and p.get("post_type") not in ("skipped_duplicate", "skipped_extra_angle")
     ]
     unique_posts_today = len({p.get("media_id", p.get("file")) for p in todays_entries})
     if unique_posts_today >= target:
@@ -479,10 +519,10 @@ def main():
 
     pending, pending_hashes = filter_visual_duplicates(raw_pending, state, today.isoformat())
     if not pending:
-        print("Only duplicate images were left; all skipped cleanly.")
+        print("Only duplicate images were left; all rejected & deleted cleanly.")
         return
 
-    grouped_files = group_same_product_images(pending)
+    grouped_files, overflow_files = group_same_product_images(pending)
     grouped_paths = [os.path.join(IMG_DIR, f) for f in grouped_files]
     image_urls = [
         f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMG_DIR}/{urllib.parse.quote(f)}"
@@ -504,9 +544,10 @@ def main():
         print("Facebook Page post published:", fb_post_id)
 
     for idx, fname in enumerate(grouped_files):
+        img_hash = pending_hashes.get(fname) or compute_dhash(os.path.join(IMG_DIR, fname))
         entry = {
             "file": fname,
-            "dhash": pending_hashes.get(fname) or compute_dhash(os.path.join(IMG_DIR, fname)),
+            "dhash": img_hash,
             "date": today.isoformat(),
             "media_id": media_id,
             "post_type": "carousel" if len(grouped_files) > 1 else "single",
@@ -515,6 +556,19 @@ def main():
         if fb_post_id:
             entry["fb_post_id"] = fb_post_id
         state["posted"].append(entry)
+        delete_image_file(fname, reason="posted")
+
+    for fname in overflow_files:
+        img_hash = pending_hashes.get(fname) or compute_dhash(os.path.join(IMG_DIR, fname))
+        state["posted"].append({
+            "file": fname,
+            "dhash": img_hash,
+            "date": today.isoformat(),
+            "media_id": media_id,
+            "post_type": "skipped_extra_angle"
+        })
+        delete_image_file(fname, reason="rejected_extra_angle")
+
     save_state(state)
     print("Done! Published Media ID:", media_id)
 
