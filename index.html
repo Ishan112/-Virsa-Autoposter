@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virsacart AI Autoposter — Live Studio Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --border: #2a2f3d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .brand h1 { font-size: 1.35rem; color: var(--gold); }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .controls { display: flex; gap: 8px; align-items: center; }
+    button, a.btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    button:hover, a.btn:hover { border-color: var(--gold); }
+    .btn-primary { background: var(--gold); color: #000; border-color: var(--gold); }
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-card .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-card .value { font-size: 1.75rem; font-weight: 700; margin-top: 4px; }
+    .c-gold { color: var(--gold); }
+    .c-green { color: var(--green); }
+    .c-blue { color: var(--blue); }
+    .c-red { color: var(--red); }
+    .c-purple { color: var(--purple); }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .tab.active { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 700; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb-strip {
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      background: #090b10;
+      height: 190px;
+      padding: 4px;
+    }
+    .thumb-strip img {
+      height: 100%;
+      width: auto;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .no-img {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0d14;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 12px;
+      text-align: center;
+    }
+    .item-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .b-carousel { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .b-single { background: rgba(16,185,129,0.2); color: #34d399; }
+    .b-dup { background: rgba(239,68,68,0.2); color: #f87171; }
+    .b-extra { background: rgba(168,85,247,0.2); color: #c084fc; }
+    .b-queue { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .meta { font-size: 0.78rem; color: var(--muted); word-break: break-all; }
+    .status-bar { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>✨ Virsacart AI Autoposter Dashboard</h1>
+        <p id="repoLabel">Syncing live pipeline status...</p>
+      </div>
+      <div class="controls">
+        <button onclick="loadDashboard()">↻ Refresh</button>
+        <a class="btn btn-primary" href="https://github.com/Ishan112/-Virsa-Autoposter/actions" target="_blank">▶ Run / Logs</a>
+      </div>
+    </header>
+
+    <div class="grid-stats">
+      <div class="stat-card">
+        <div class="label">Published Posts</div>
+        <div class="value c-green" id="statPublished">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">In Queue (/images)</div>
+        <div class="value c-gold" id="statQueue">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Today's Posts</div>
+        <div class="value c-blue" id="statToday">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Extra Angles Retired</div>
+        <div class="value c-purple" id="statExtra">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Duplicates Blocked</div>
+        <div class="value c-red" id="statDup">—</div>
+      </div>
+    </div>
+
+    <div class="status-bar" id="lastSync">Loading data from GitHub...</div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('published', this)">Published Posts</div>
+      <div class="tab" onclick="switchTab('queue', this)">Upcoming Queue (/images)</div>
+      <div class="tab" onclick="switchTab('retired', this)">Retired & Rejected</div>
+    </div>
+
+    <div class="cards" id="cardsContainer"></div>
+  </div>
+
+  <script>
+    const OWNER = "Ishan112";
+    const REPO = "-Virsa-Autoposter";
+    const BRANCH = "main";
+
+    let stateData = { posted: [] };
+    let queueFiles = [];
+    let currentTab = "published";
+
+    function switchTab(tab, el) {
+      currentTab = tab;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      render();
+    }
+
+    async function loadDashboard() {
+      document.getElementById("repoLabel").textContent = `${OWNER}/${REPO} (${BRANCH})`;
+      document.getElementById("lastSync").textContent = "Fetching posted.json & /images folder...";
+
+      try {
+        const ts = Date.now();
+        const [postedRes, treeRes] = await Promise.all([
+          fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/posted.json?t=${ts}`),
+          fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/images?ref=${BRANCH}`)
+        ]);
+
+        if (postedRes.ok) {
+          stateData = await postedRes.json();
+        }
+        if (treeRes.ok) {
+          const items = await treeRes.json();
+          queueFiles = Array.isArray(items)
+            ? items.filter(f => /\.(jpg|jpeg)$/i.test(f.name)).map(f => f.name).sort()
+            : [];
+        } else {
+          queueFiles = [];
+        }
+
+        updateStats();
+        render();
+        document.getElementById("lastSync").textContent =
+          `Last synced: ${new Date().toLocaleTimeString()} • Auto-refreshes every 60s`;
+      } catch (err) {
+        document.getElementById("lastSync").textContent = "Error loading data: " + err.message;
+      }
+    }
+
+    function updateStats() {
+      const entries = stateData.posted || [];
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      const pubEntries = entries.filter(e => !["skipped_duplicate", "skipped_extra_angle"].includes(e.post_type));
+      const uniqueMediaIds = new Set(pubEntries.map(e => e.media_id || e.file));
+      const todayMediaIds = new Set(
+        pubEntries.filter(e => e.date === todayIso).map(e => e.media_id || e.file)
+      );
+      const extraCount = entries.filter(e => e.post_type === "skipped_extra_angle").length;
+      const dupCount = entries.filter(e => e.post_type === "skipped_duplicate").length;
+
+      document.getElementById("statPublished").textContent = uniqueMediaIds.size;
+      document.getElementById("statQueue").textContent = queueFiles.length;
+      document.getElementById("statToday").textContent = todayMediaIds.size;
+      document.getElementById("statExtra").textContent = extraCount;
+      document.getElementById("statDup").textContent = dupCount;
+    }
+
+    function render() {
+      const container = document.getElementById("cardsContainer");
+      container.innerHTML = "";
+      const entries = stateData.posted || [];
+
+      if (currentTab === "published") {
+        const pubEntries = entries.filter(e => !["skipped_duplicate", "skipped_extra_angle"].includes(e.post_type));
+        const grouped = new Map();
+        pubEntries.forEach(e => {
+          const key = e.media_id || e.file;
+          if (!grouped.has(key)) grouped.set(key, []);
+          grouped.get(key).push(e);
+        });
+
+        const posts = Array.from(grouped.values()).reverse();
+        if (!posts.length) {
+          container.innerHTML = `<div class="meta">No published posts logged yet.</div>`;
+          return;
+        }
+
+        posts.forEach(items => {
+          const first = items[0];
+          const isCarousel = items.length > 1 || first.post_type === "carousel";
+          const thumbs = items
+            .filter(i => queueFiles.includes(i.file))
+            .map(i => `<img src="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/images/${encodeURIComponent(i.file)}" loading="lazy" />`)
+            .join("");
+
+          const mediaHtml = thumbs
+            ? `<div class="thumb-strip">${thumbs}</div>`
+            : `<div class="no-img">Cleaned from /images after publish ✓<br/>(${items.length} photo${items.length > 1 ? "s" : ""})</div>`;
+
+          container.innerHTML += `
+            <div class="item-card">
+              ${mediaHtml}
+              <div class="item-body">
+                <div class="badge-row">
+                  <span class="badge ${isCarousel ? "b-carousel" : "b-single"}">${isCarousel ? `Carousel (${items.length})` : "Single"}</span>
+                  <span class="meta">${first.date || ""}</span>
+                </div>
+                <div class="meta"><strong>Media ID:</strong> ${first.media_id || "N/A"}</div>
+                <div class="meta"><strong>Files:</strong> ${items.map(i => i.file).join(", ")}</div>
+              </div>
+            </div>`;
+        });
+      } else if (currentTab === "queue") {
+        if (!queueFiles.length) {
+          container.innerHTML = `<div class="meta">Queue is empty! Upload new product photos to /images.</div>`;
+          return;
+        }
+        queueFiles.slice(0, 60).forEach((fname, idx) => {
+          const imgUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/images/${encodeURIComponent(fname)}`;
+          container.innerHTML += `
+            <div class="item-card">
+              <div class="thumb-strip"><img src="${imgUrl}" loading="lazy" /></div>
+              <div class="item-body">
+                <div class="badge-row">
+                  <span class="badge b-queue">Pending #${idx + 1}</span>
+                </div>
+                <div class="meta">${fname}</div>
+              </div>
+            </div>`;
+        });
+      } else {
+        const retired = entries.filter(e => ["skipped_duplicate", "skipped_extra_angle"].includes(e.post_type)).reverse();
+        if (!retired.length) {
+          container.innerHTML = `<div class="meta">No retired or duplicate images yet.</div>`;
+          return;
+        }
+        retired.slice(0, 80).forEach(e => {
+          const isDup = e.post_type === "skipped_duplicate";
+          container.innerHTML += `
+            <div class="item-card">
+              <div class="item-body">
+                <div class="badge-row">
+                  <span class="badge ${isDup ? "b-dup" : "b-extra"}">${isDup ? "Duplicate Blocked" : "Extra Angle Retired"}</span>
+                  <span class="meta">${e.date || ""}</span>
+                </div>
+                <div class="meta"><strong>File:</strong> ${e.file}</div>
+                <div class="meta"><strong>dHash:</strong> ${e.dhash || "N/A"}</div>
+                ${e.duplicate_of ? `<div class="meta"><strong>Matched:</strong> ${e.duplicate_of}</div>` : ""}
+              </div>
+            </div>`;
+        });
+      }
+    }
+
+    loadDashboard();
+    setInterval(loadDashboard, 60000);
+  </script>
+</body>
+</html>
