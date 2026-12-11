@@ -38,7 +38,7 @@
     }
     .brand h1 { font-size: 1.35rem; color: var(--gold); }
     .brand p { font-size: 0.85rem; color: var(--muted); }
-    .controls { display: flex; gap: 8px; align-items: center; }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     button, a.btn {
       background: var(--card);
       color: var(--text);
@@ -52,6 +52,8 @@
     }
     button:hover, a.btn:hover { border-color: var(--gold); }
     .btn-primary { background: var(--gold); color: #000; border-color: var(--gold); }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #f87171; border-color: #ef4444; }
+    .btn-danger:hover { background: #ef4444; color: #fff; }
     .grid-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -150,6 +152,7 @@
       </div>
       <div class="controls">
         <button onclick="loadDashboard()">↻ Refresh</button>
+        <button class="btn-danger" onclick="resetPostedJson()">🗑️ Reset posted.json</button>
         <a class="btn btn-primary" href="https://github.com/Ishan112/-Virsa-Autoposter/actions" target="_blank">▶ Run / Logs</a>
       </div>
     </header>
@@ -202,6 +205,73 @@
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
       render();
+    }
+
+    async function resetPostedJson() {
+      const ok = confirm(
+        "Kya aap sure hain ki posted.json ko reset karke {'posted': []} karna hai?\n\n" +
+        "(Sirf tab karein jab aapne Instagram se duplicate posts delete kar di hon.)"
+      );
+      if (!ok) return;
+
+      let token = localStorage.getItem("virsa_gh_token");
+      if (!token) {
+        token = prompt(
+          "Apna GitHub Personal Access Token (repo write permission ke saath) paste karein:\n" +
+          "(Yeh sirf aapke browser mein save hoga)"
+        );
+        if (!token) return;
+        token = token.trim();
+        localStorage.setItem("virsa_gh_token", token);
+      }
+
+      const statusEl = document.getElementById("lastSync");
+      statusEl.textContent = "Resetting posted.json on GitHub...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/posted.json`;
+        const getRes = await fetch(`${apiUrl}?ref=${BRANCH}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+
+        let sha = null;
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        } else if (getRes.status === 401 || getRes.status === 403) {
+          localStorage.removeItem("virsa_gh_token");
+          throw new Error("Invalid ya expired GitHub token. Dobara button dabakar valid token dalein.");
+        }
+
+        const cleanContent = btoa('{\n  "posted": []\n}\n');
+        const body = {
+          message: "chore: reset posted.json from dashboard [skip ci]",
+          content: cleanContent,
+          branch: BRANCH
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errTxt = await putRes.text();
+          throw new Error(`GitHub API error (${putRes.status}): ${errTxt}`);
+        }
+
+        alert("✅ posted.json successfully reset ho gayi hai!");
+        setTimeout(loadDashboard, 1500);
+      } catch (err) {
+        alert("❌ Reset fail hua: " + err.message);
+        statusEl.textContent = "Reset failed: " + err.message;
+      }
     }
 
     async function loadDashboard() {
