@@ -100,6 +100,186 @@
       "media_id": "17920883868495325",
       "post_type": "carousel",
       "carousel_index": 2
+    },
+    {
+      "file": "CPP01392_ig_4x5.jpg",
+      "dhash": "3c98124be3677333",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01393_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01400_ig_4x5.jpg",
+      "dhash": "868f6574bcd998b9",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01401_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01437_ig_4x5.jpg",
+      "dhash": "dcb5659b9e8de09e",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01438_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01443_ig_4x5.jpg",
+      "dhash": "9236d40f264e648c",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01444_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01450_ig_4x5.jpg",
+      "dhash": "6979e9939ecd609c",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01451_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01453_ig_4x5.jpg",
+      "dhash": "fdf5cd979ecd609c",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01454_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01461_ig_4x5.jpg",
+      "dhash": "d9b58d979ecd609c",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01462_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01465_ig_4x5.jpg",
+      "dhash": "ddd5cd9b9ecd609c",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01466_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01467_ig_4x5.jpg",
+      "dhash": "9434ad0b16ccec9c",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01468_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01477_ig_4x5.jpg",
+      "dhash": "e97949178ec9609c",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01478_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01480_ig_4x5.jpg",
+      "dhash": "1739382ae9f1f0e2",
+      "date": "2026-12-12",
+      "post_type": "skipped_duplicate",
+      "duplicate_of": "CPP01481_ig_4x5.jpg"
+    },
+    {
+      "file": "CPP01377_ig_4x5.jpg",
+      "dhash": "49496966ce8d1e2d",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "file": "CPP01378_ig_4x5.jpg",
+      "dhash": "c9696966e68f4f4f",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "file": "CPP01379_ig_4x5.jpg",
+      "dhash": "d42c2d64e6a74fcf",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "file": "CPP01380_ig_4x5.jpg",
+      "dhash": "6969648e4e4c4ecf",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "file": "CPP01381_ig_4x5.jpg",
+      "dhash": "496968ce4e4cdccf",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "file": "CPP01382_ig_4x5.jpg",
+      "dhash": "796969ce4e4edccf",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01383_ig_4x5.jpg",
+      "dhash": "0373c3e3e5ed4b4c",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01384_ig_4x5.jpg",
+      "dhash": "a6c6868fceccce99",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01385_ig_4x5.jpg",
+      "dhash": "e3c2c2cacadcdddb",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01386_ig_4x5.jpg",
+      "dhash": "87c584868e84b9b9",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01387_ig_4x5.jpg",
+      "dhash": "0a0b0d0c180d737b",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01388_ig_4x5.jpg",
+      "dhash": "8d85a68e8c84b2f9",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01389_ig_4x5.jpg",
+      "dhash": "8d8d270e0c0c7279",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01391_ig_4x5.jpg",
+      "dhash": "696ce6ce8cc98fc6",
+      "date": "2026-12-12",
+      "media_id": "17895144183687453",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }
