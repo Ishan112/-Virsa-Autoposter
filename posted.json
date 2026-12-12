@@ -280,6 +280,30 @@
       "date": "2026-12-12",
       "media_id": "17895144183687453",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "file": "CPP01390_ig_4x5.jpg",
+      "dhash": "c4c69a8ec6c785e4",
+      "date": "2026-12-12",
+      "media_id": "17980404405176781",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "file": "CPP01415_ig_4x5.jpg",
+      "dhash": "1f676d6571e4cef8",
+      "date": "2026-12-12",
+      "media_id": "17980404405176781",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "file": "CPP01416_ig_4x5.jpg",
+      "dhash": "1f2725653164cef8",
+      "date": "2026-12-12",
+      "media_id": "17980404405176781",
+      "post_type": "carousel",
+      "carousel_index": 2
     }
   ]
 }
