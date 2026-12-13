@@ -1,9 +1,10 @@
-"""Instagram + Optional Facebook Page daily auto-poster (Virsacart AI Edition):
-- Computes & stores a persistent 64-bit visual fingerprint (dhash) for every image in posted.json
-- Automatically blocks exact/renamed/re-uploaded duplicate photos across all past & current runs
-- Uses Gemini Vision to detect ALL shots of the EXACT SAME product: posts best 5 as Carousel and
-  marks leftover extra angles of that same product as skipped so the same item NEVER posts twice
-- Automatically deletes posted & rejected images from /images while keeping their dhash in posted.json
+"""Virsacart AI Autoposter — Full-Folder Product Indexer, Renamer & Deduplicator:
+1. Scans ALL un-indexed images in /images (in safe 60-image chunks until 100% of the folder is indexed).
+2. Identifies exact same products, assigns each product a unique SKU ID (p001, p002, ...),
+   renames every file cleanly (e.g. p001_white_krishna_idol_01.jpg), and records full mapping in catalog_index.json.
+3. Blocks exact/near-duplicate dHash photos immediately and deletes them.
+4. Publishes ONE post per Product ID (up to 5 best angles as Carousel), deletes all posted + extra angles
+   from /images, and logs everything in posted.json.
 """
 import os, sys, io, re, json, base64, time, datetime, urllib.parse
 import requests
@@ -27,11 +28,15 @@ BRAND_NOTE = os.environ.get(
 REPO = os.environ["GITHUB_REPOSITORY"]
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
-IMG_DIR, STATE = "images", "posted.json"
+IMG_DIR = "images"
+STATE = "posted.json"
+INDEX_FILE = "catalog_index.json"
 EXT = (".jpg", ".jpeg")
+
 MAX_CAROUSEL_ITEMS = 5
-LOOKAHEAD_CANDIDATES = 40
-DUPLICATE_HAMMING_MAX = 2
+INDEX_BATCH_SIZE = 60          # Safe max images per Gemini call; loops until ENTIRE folder is indexed
+DUPLICATE_HAMMING_MAX = 3
+SKU_PREFIX_RE = re.compile(r"^p(\d{3,})_([a-z0-9_]+)_(\d{2,})\.(jpg|jpeg)$", re.IGNORECASE)
 
 CORE_HASHTAGS = [
     "#Virsacart", "#IndianHeritage", "#HandcraftedInIndia",
@@ -40,7 +45,6 @@ CORE_HASHTAGS = [
 
 
 def compute_dhash(path, hash_size=8):
-    """Compute a 64-bit dHash on the center 60% product region."""
     img = ImageOps.exif_transpose(Image.open(path)).convert("L")
     w, h = img.size
     img = img.crop((int(w * 0.2), int(h * 0.2), int(w * 0.8), int(h * 0.8)))
@@ -62,24 +66,28 @@ def b64_small(path, px):
     img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     img.thumbnail((px, px))
     buf = io.BytesIO()
-    img.save(buf, "JPEG", quality=75)
+    img.save(buf, "JPEG", quality=70)
     return base64.b64encode(buf.getvalue()).decode()
 
 
-def load_state():
-    if os.path.exists(STATE):
-        with open(STATE, "r", encoding="utf-8") as fp:
+def slugify(text):
+    s = re.sub(r"[^a-z0-9]+", "_", str(text).lower()).strip("_")
+    return (s[:32].strip("_") or "heritage_item")
+
+
+def load_json(path, default):
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as fp:
             return json.load(fp)
-    return {"posted": []}
+    return default
 
 
-def save_state(s):
-    with open(STATE, "w", encoding="utf-8") as fp:
-        json.dump(s, fp, indent=2, ensure_ascii=False)
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as fp:
+        json.dump(data, fp, indent=2, ensure_ascii=False)
 
 
 def delete_image_file(fname, reason="processed"):
-    """Safely deletes an image from /images once its dhash is recorded in posted.json."""
     path = os.path.join(IMG_DIR, fname)
     if os.path.exists(path):
         try:
@@ -89,85 +97,6 @@ def delete_image_file(fname, reason="processed"):
         except Exception as e:
             print(f"Warning: could not delete {fname}: {e}")
     return False
-
-
-def cleanup_already_logged_files(state):
-    """Ensures any file already recorded in posted.json (posted or rejected) is removed from /images."""
-    state_updated = False
-    for entry in state.get("posted", []):
-        f = entry.get("file")
-        if not f:
-            continue
-        p = os.path.join(IMG_DIR, f)
-        if os.path.exists(p):
-            if not entry.get("dhash"):
-                try:
-                    entry["dhash"] = compute_dhash(p)
-                    state_updated = True
-                except Exception:
-                    pass
-            delete_image_file(f, reason=entry.get("post_type", "already_logged"))
-    if state_updated:
-        save_state(state)
-
-
-def filter_visual_duplicates(pending_files, state, today_iso):
-    known_hashes = []
-    state_updated = False
-
-    for entry in state.get("posted", []):
-        f = entry.get("file")
-        saved_hash = entry.get("dhash")
-        if saved_hash:
-            known_hashes.append((f or "unknown", saved_hash))
-        elif f:
-            p = os.path.join(IMG_DIR, f)
-            if os.path.exists(p):
-                try:
-                    h = compute_dhash(p)
-                    entry["dhash"] = h
-                    known_hashes.append((f, h))
-                    state_updated = True
-                except Exception:
-                    pass
-
-    unique_pending = []
-    pending_hashes = {}
-
-    for fname in pending_files:
-        path = os.path.join(IMG_DIR, fname)
-        try:
-            h = compute_dhash(path)
-        except Exception as e:
-            print(f"Skipping unreadable image {fname}: {e}")
-            continue
-
-        dup_of = None
-        for existing_name, existing_hash in known_hashes:
-            if hamming_distance(h, existing_hash) <= DUPLICATE_HAMMING_MAX:
-                dup_of = existing_name
-                break
-
-        if dup_of:
-            print(f"Duplicate rejected: '{fname}' matches '{dup_of}' (dhash={h})")
-            state["posted"].append({
-                "file": fname,
-                "dhash": h,
-                "date": today_iso,
-                "post_type": "skipped_duplicate",
-                "duplicate_of": dup_of
-            })
-            state_updated = True
-            delete_image_file(fname, reason="rejected_duplicate")
-        else:
-            known_hashes.append((fname, h))
-            pending_hashes[fname] = h
-            unique_pending.append(fname)
-
-    if state_updated:
-        save_state(state)
-
-    return unique_pending, pending_hashes
 
 
 _models_cache = None
@@ -205,20 +134,14 @@ def get_gemini_models():
     return _models_cache
 
 
-def call_gemini_multimodal(parts, timeout=120, json_mode=False, temperature=0.1, max_tokens=1024):
+def call_gemini_multimodal(parts, timeout=180, json_mode=False, temperature=0.05, max_tokens=4096):
     base = "https://generativelanguage.googleapis.com/v1beta"
     last = None
-    gen_cfg = {
-        "temperature": temperature,
-        "maxOutputTokens": max_tokens,
-    }
+    gen_cfg = {"temperature": temperature, "maxOutputTokens": max_tokens}
     if json_mode:
         gen_cfg["responseMimeType"] = "application/json"
 
-    payload = {
-        "contents": [{"parts": parts}],
-        "generationConfig": gen_cfg,
-    }
+    payload = {"contents": [{"parts": parts}], "generationConfig": gen_cfg}
 
     for model in get_gemini_models():
         r = requests.post(
@@ -246,56 +169,194 @@ def parse_json_safely(raw):
     return json.loads(cleaned)
 
 
-def group_same_product_images(pending_files):
-    """Finds ALL photos of the EXACT SAME product as pending_files[0]."""
-    candidates = pending_files[:LOOKAHEAD_CANDIDATES]
-    if len(candidates) <= 1:
-        return candidates, []
+def build_and_rename_full_catalog(state, catalog, today_iso):
+    """Scans ALL images in /images, blocks dHash duplicates, groups identical products across
+    the entire folder, renames files to p001_<slug>_01.jpg format, and updates catalog_index.json.
+    """
+    # 1. Clean any already-posted/rejected files still sitting in /images
+    for entry in state.get("posted", []):
+        f = entry.get("file")
+        if f and os.path.exists(os.path.join(IMG_DIR, f)):
+            delete_image_file(f, reason=entry.get("post_type", "already_logged"))
 
-    parts = [
-        {
-            "text": (
-                "You are a strict visual catalog auditor for an Indian ethnic & heritage e-commerce store. "
-                "Image #0 is our anchor product photo. Inspect all numbered images below and identify ALL "
-                "images that show the EXACT SAME physical product unit/SKU as Image #0 "
-                "(front view, side angle, back view, close-up detail, or different pose holding that exact same item).\n"
-                "STRICT RULES:\n"
-                "- Put the most DISTINCT, best angles first in 'selected_indices' (up to 5 best shots).\n"
-                "- If there are more than 5 photos of this exact same product, include ALL of their indices so extra angles get cleaned up.\n"
-                "- NEVER include a different product, different idol/design, or different color/material variant.\n"
-                "- Always start 'selected_indices' with 0.\n"
-                "Return ONLY valid JSON in this exact schema:\n"
-                '{"selected_indices": [0], "product_label": "short product name"}'
-            )
-        }
-    ]
+    # 2. Collect all known dHashes from posted.json + existing catalog_index.json
+    known_hashes = {}
+    for entry in state.get("posted", []):
+        if entry.get("dhash"):
+            known_hashes[entry["dhash"]] = entry.get("file", "posted_item")
+    for p_info in catalog.get("products", {}).values():
+        for img_rec in p_info.get("images", []):
+            if img_rec.get("dhash"):
+                known_hashes[img_rec["dhash"]] = img_rec.get("file", "indexed_item")
 
-    for idx, fname in enumerate(candidates):
+    all_files = sorted(f for f in os.listdir(IMG_DIR) if f.lower().endswith(EXT))
+    unindexed_files = []
+    file_hashes = {}
+
+    for fname in all_files:
         path = os.path.join(IMG_DIR, fname)
-        parts.append({"text": f"Image #{idx} (filename: {fname}):"})
-        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 384)}})
+        try:
+            h = compute_dhash(path)
+        except Exception as e:
+            print(f"Unreadable image skipped: {fname} ({e})")
+            continue
 
-    try:
-        raw = call_gemini_multimodal(parts, timeout=150, json_mode=True, temperature=0.1)
+        # Check exact/near duplicate against known hashes
+        dup_of = None
+        for kh, kname in known_hashes.items():
+            if kname != fname and hamming_distance(h, kh) <= DUPLICATE_HAMMING_MAX:
+                dup_of = kname
+                break
+
+        if dup_of:
+            print(f"Duplicate blocked & deleted during scan: {fname} == {dup_of}")
+            state["posted"].append({
+                "file": fname,
+                "dhash": h,
+                "date": today_iso,
+                "post_type": "skipped_duplicate",
+                "duplicate_of": dup_of
+            })
+            delete_image_file(fname, reason="duplicate_scan")
+            continue
+
+        file_hashes[fname] = h
+        if not SKU_PREFIX_RE.match(fname):
+            known_hashes[h] = fname
+            unindexed_files.append(fname)
+
+    if not unindexed_files:
+        print("All images in /images are already indexed & renamed!")
+        return
+
+    print(f"Indexing & renaming {len(unindexed_files)} new image(s) across full folder...")
+
+    # Determine next product number
+    existing_nums = [
+        int(pid[1:]) for pid in catalog.get("products", {}).keys()
+        if pid.startswith("p") and pid[1:].isdigit()
+    ]
+    next_prod_num = (max(existing_nums) + 1) if existing_nums else 1
+
+    # Existing indexed representative anchors (1 per active product) so new uploads merge into existing SKUs if same product!
+    active_anchors = []
+    for pid, pinfo in sorted(catalog.get("products", {}).items()):
+        if pinfo.get("status") == "indexed":
+            imgs = [im["file"] for im in pinfo.get("images", []) if os.path.exists(os.path.join(IMG_DIR, im["file"]))]
+            if imgs:
+                active_anchors.append((pid, pinfo.get("label", "item"), imgs[0]))
+
+    # Process unindexed_files in chunks of INDEX_BATCH_SIZE until 100% done
+    for start in range(0, len(unindexed_files), INDEX_BATCH_SIZE):
+        batch = unindexed_files[start:start + INDEX_BATCH_SIZE]
+        parts = [
+            {
+                "text": (
+                    "You are a catalog indexing AI for Virsacart (Indian ethnic wear, silk sarees, oxidised jewellery & handcrafted decor).\n"
+                    "We have EXISTING indexed products (labeled EXISTING_pXXX) and NEW un-indexed images (labeled NEW_0, NEW_1, ...).\n"
+                    "TASK:\n"
+                    "1. Group ALL NEW images that show the EXACT SAME physical product unit/SKU together (all angles, poses, close-ups, lighting).\n"
+                    "2. If a NEW image matches an EXISTING_pXXX product, assign its 'existing_pid' to that 'pXXX'. Otherwise set 'existing_pid' to null.\n"
+                    "3. Order indices inside each group with the BEST, sharpest, most distinct angles FIRST (these top 5 become the carousel).\n"
+                    "4. Give each group a short 2-4 word English 'label' (e.g. 'white gold krishna idol', 'banarasi red silk saree').\n"
+                    "5. Every NEW index from 0 to " + str(len(batch) - 1) + " MUST appear in exactly one group.\n"
+                    "Return ONLY valid JSON:\n"
+                    '{"groups": [{"existing_pid": null, "label": "product name", "new_indices": [0, 2, 5]}]}'
+                )
+            }
+        ]
+
+        for pid, lbl, anchor_file in active_anchors[:25]:
+            parts.append({"text": f"EXISTING_{pid} (label: {lbl}):"})
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, anchor_file), 256)}})
+
+        for idx, fname in enumerate(batch):
+            parts.append({"text": f"NEW_{idx} ({fname}):"})
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, fname), 320)}})
+
+        raw = call_gemini_multimodal(parts, timeout=200, json_mode=True, temperature=0.05, max_tokens=4096)
         parsed = parse_json_safely(raw)
-        indices = parsed.get("selected_indices", [0])
-        label = parsed.get("product_label", "product")
+        groups = parsed.get("groups", [])
 
-        valid_indices = []
-        for i in indices:
-            if isinstance(i, int) and 0 <= i < len(candidates) and i not in valid_indices:
-                valid_indices.append(i)
-        if 0 not in valid_indices:
-            valid_indices.insert(0, 0)
+        assigned = set()
+        for g in groups:
+            valid_idxs = [
+                i for i in g.get("new_indices", [])
+                if isinstance(i, int) and 0 <= i < len(batch) and i not in assigned
+            ]
+            if not valid_idxs:
+                continue
+            for i in valid_idxs:
+                assigned.add(i)
 
-        all_matching = [candidates[i] for i in valid_indices]
-        grouped = all_matching[:MAX_CAROUSEL_ITEMS]
-        overflow = all_matching[MAX_CAROUSEL_ITEMS:]
-        print(f"AI Product Group ({label}): posting {len(grouped)} -> {grouped} | retiring {len(overflow)} extra angles -> {overflow}")
-        return grouped, overflow
-    except Exception as e:
-        print("AI grouping fallback to single photo due to error:", e)
-        return [candidates[0]], []
+            ex_pid = g.get("existing_pid")
+            if ex_pid and ex_pid in catalog["products"]:
+                pid = ex_pid
+                label = catalog["products"][pid]["label"]
+            else:
+                pid = f"p{next_prod_num:03d}"
+                next_prod_num += 1
+                label = slugify(g.get("label", f"product_{pid}"))
+                catalog["products"][pid] = {
+                    "product_id": pid,
+                    "label": label,
+                    "status": "indexed",
+                    "created_date": today_iso,
+                    "images": []
+                }
+
+            seq_start = len(catalog["products"][pid]["images"]) + 1
+            for offset, i in enumerate(valid_idxs):
+                old_name = batch[i]
+                old_path = os.path.join(IMG_DIR, old_name)
+                if not os.path.exists(old_path):
+                    continue
+                ext = os.path.splitext(old_name)[1].lower() or ".jpg"
+                new_name = f"{pid}_{label}_{seq_start + offset:02d}{ext}"
+                new_path = os.path.join(IMG_DIR, new_name)
+                os.rename(old_path, new_path)
+                print(f"Indexed & Renamed: {old_name} -> {new_name}")
+
+                catalog["products"][pid]["images"].append({
+                    "file": new_name,
+                    "original_file": old_name,
+                    "dhash": file_hashes.get(old_name, ""),
+                    "angle_rank": seq_start + offset
+                })
+
+            # Register anchor so next chunk can also merge into this product if split across chunks!
+            first_img = catalog["products"][pid]["images"][0]["file"]
+            if not any(a[0] == pid for a in active_anchors):
+                active_anchors.append((pid, label, first_img))
+
+        # Safety catch for any ungrouped index in batch
+        for i in range(len(batch)):
+            if i not in assigned:
+                old_name = batch[i]
+                old_path = os.path.join(IMG_DIR, old_name)
+                if not os.path.exists(old_path):
+                    continue
+                pid = f"p{next_prod_num:03d}"
+                next_prod_num += 1
+                label = slugify(f"item_{pid}")
+                ext = os.path.splitext(old_name)[1].lower() or ".jpg"
+                new_name = f"{pid}_{label}_01{ext}"
+                os.rename(old_path, os.path.join(IMG_DIR, new_name))
+                catalog["products"][pid] = {
+                    "product_id": pid,
+                    "label": label,
+                    "status": "indexed",
+                    "created_date": today_iso,
+                    "images": [{
+                        "file": new_name,
+                        "original_file": old_name,
+                        "dhash": file_hashes.get(old_name, ""),
+                        "angle_rank": 1
+                    }]
+                }
+
+    save_json(INDEX_FILE, catalog)
+    save_json(STATE, state)
 
 
 def make_caption(image_paths):
@@ -494,16 +555,19 @@ def publish_to_facebook_page(image_urls, caption):
 
 
 def main():
-    state = load_state()
+    state = load_json(STATE, {"posted": []})
+    catalog = load_json(INDEX_FILE, {"products": {}})
     today = datetime.date.today()
+    today_iso = today.isoformat()
 
-    # Delete any previously posted or rejected files still sitting in /images
-    cleanup_already_logged_files(state)
+    # Step 1: Index & rename ALL images in /images + purge dHash duplicates
+    build_and_rename_full_catalog(state, catalog, today_iso)
 
+    # Step 2: Check daily quota
     target = 2 + (today.toordinal() % 2)
     todays_entries = [
         p for p in state["posted"]
-        if p.get("date") == today.isoformat()
+        if p.get("date") == today_iso
         and p.get("post_type") not in ("skipped_duplicate", "skipped_extra_angle")
     ]
     unique_posts_today = len({p.get("media_id", p.get("file")) for p in todays_entries})
@@ -511,18 +575,32 @@ def main():
         print(f"Daily target {target} posts reached ({unique_posts_today} posted today).")
         return
 
-    used = {p["file"] for p in state["posted"] if "file" in p}
-    raw_pending = sorted(f for f in os.listdir(IMG_DIR) if f.lower().endswith(EXT) and f not in used)
-    if not raw_pending:
-        print("No new images left in /images. Add more!")
+    # Step 3: Pick the next unposted Product ID from catalog_index.json
+    posted_pids = {p.get("product_id") for p in state["posted"] if p.get("product_id")}
+    next_pid = None
+    next_files = []
+
+    for pid in sorted(catalog.get("products", {}).keys()):
+        pinfo = catalog["products"][pid]
+        if pid in posted_pids or pinfo.get("status") == "posted":
+            continue
+        existing_imgs = [
+            im["file"] for im in pinfo.get("images", [])
+            if os.path.exists(os.path.join(IMG_DIR, im["file"]))
+        ]
+        if existing_imgs:
+            next_pid = pid
+            next_files = existing_imgs
+            break
+
+    if not next_pid:
+        print("No unposted indexed products left in /images. Add more product photos!")
         return
 
-    pending, pending_hashes = filter_visual_duplicates(raw_pending, state, today.isoformat())
-    if not pending:
-        print("Only duplicate images were left; all rejected & deleted cleanly.")
-        return
+    grouped_files = next_files[:MAX_CAROUSEL_ITEMS]
+    overflow_files = next_files[MAX_CAROUSEL_ITEMS:]
+    product_label = catalog["products"][next_pid].get("label", next_pid)
 
-    grouped_files, overflow_files = group_same_product_images(pending)
     grouped_paths = [os.path.join(IMG_DIR, f) for f in grouped_files]
     image_urls = [
         f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMG_DIR}/{urllib.parse.quote(f)}"
@@ -530,9 +608,7 @@ def main():
     ]
 
     caption = make_caption(grouped_paths)
-    print(f"Publishing {'CAROUSEL' if len(grouped_files) > 1 else 'SINGLE'} ({len(grouped_files)} photos):")
-    print("Files:", grouped_files)
-    print("Caption:\n", caption)
+    print(f"Publishing Product {next_pid} ({product_label}) -> {len(grouped_files)} posted, {len(overflow_files)} extra angles retired")
 
     if len(image_urls) > 1:
         media_id = publish_carousel(image_urls, caption)
@@ -543,12 +619,17 @@ def main():
     if fb_post_id:
         print("Facebook Page post published:", fb_post_id)
 
+    img_meta_map = {im["file"]: im for im in catalog["products"][next_pid].get("images", [])}
+
     for idx, fname in enumerate(grouped_files):
-        img_hash = pending_hashes.get(fname) or compute_dhash(os.path.join(IMG_DIR, fname))
+        meta = img_meta_map.get(fname, {})
         entry = {
+            "product_id": next_pid,
+            "product_label": product_label,
             "file": fname,
-            "dhash": img_hash,
-            "date": today.isoformat(),
+            "original_file": meta.get("original_file", fname),
+            "dhash": meta.get("dhash") or compute_dhash(os.path.join(IMG_DIR, fname)),
+            "date": today_iso,
             "media_id": media_id,
             "post_type": "carousel" if len(grouped_files) > 1 else "single",
             "carousel_index": idx
@@ -559,18 +640,26 @@ def main():
         delete_image_file(fname, reason="posted")
 
     for fname in overflow_files:
-        img_hash = pending_hashes.get(fname) or compute_dhash(os.path.join(IMG_DIR, fname))
+        meta = img_meta_map.get(fname, {})
         state["posted"].append({
+            "product_id": next_pid,
+            "product_label": product_label,
             "file": fname,
-            "dhash": img_hash,
-            "date": today.isoformat(),
+            "original_file": meta.get("original_file", fname),
+            "dhash": meta.get("dhash") or compute_dhash(os.path.join(IMG_DIR, fname)),
+            "date": today_iso,
             "media_id": media_id,
             "post_type": "skipped_extra_angle"
         })
         delete_image_file(fname, reason="rejected_extra_angle")
 
-    save_state(state)
-    print("Done! Published Media ID:", media_id)
+    catalog["products"][next_pid]["status"] = "posted"
+    catalog["products"][next_pid]["posted_date"] = today_iso
+    catalog["products"][next_pid]["media_id"] = media_id
+
+    save_json(INDEX_FILE, catalog)
+    save_json(STATE, state)
+    print(f"Done! Product {next_pid} published & cleaned from /images. Media ID: {media_id}")
 
 
 if __name__ == "__main__":
