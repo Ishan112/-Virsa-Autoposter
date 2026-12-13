@@ -18,7 +18,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,21 +50,21 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           BRAND_NOTE: "${{ vars.BRAND_NOTE || 'Brand: Virsacart (virsacart.com) - Indian heritage store for silk sarees, ethnic wear, oxidised jewellery, traditional art and handcrafted decor. Tone: warm, aesthetic, trustworthy. CTA: Shop this piece at virsacart.com (link in bio).' }}"
 
-      - name: Save posted list & clean deleted images (conflict-proof)
+      - name: Save catalog index, posted list & image changes (conflict-proof)
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
           cp posted.json /tmp/posted_latest.json
-          git status --short images/ | awk '/^ D/ {print $2}' > /tmp/deleted_imgs.txt || true
+          [ -f catalog_index.json ] && cp catalog_index.json /tmp/catalog_latest.json || echo '{"products":{}}' > /tmp/catalog_latest.json
+          rm -rf /tmp/images_latest && cp -r images /tmp/images_latest
           git fetch origin "${GITHUB_REF_NAME}"
           git reset --hard "origin/${GITHUB_REF_NAME}"
           cp /tmp/posted_latest.json posted.json
-          while IFS= read -r f; do
-            [ -n "$f" ] && rm -f "$f"
-          done < /tmp/deleted_imgs.txt
-          git add posted.json images/
+          cp /tmp/catalog_latest.json catalog_index.json
+          rm -rf images && cp -r /tmp/images_latest images
+          git add posted.json catalog_index.json images/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update posted list & remove processed images [skip ci]"
+            git commit -m "chore: update catalog index, posted list & clean images [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No changes to commit"
