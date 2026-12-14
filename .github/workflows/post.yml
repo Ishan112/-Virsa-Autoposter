@@ -24,6 +24,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Random posting delay (schedule runs only)
         if: github.event_name == 'schedule'
@@ -38,9 +39,89 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install --quiet requests pillow
+        run: pip install --quiet requests pillow pyyaml
 
       - name: Run Virsacart AI Instagram Autoposter
+        id: main_run
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python post.py 2>&1 | tee /tmp/run.log
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          BRAND_NOTE: "${{ vars.BRAND_NOTE || 'Brand: Virsacart (virsacart.com) - Indian heritage store for silk sarees, ethnic wear, oxidised jewellery, traditional art and handcrafted decor. Tone: warm, aesthetic, trustworthy. CTA: Shop this piece at virsacart.com (link in bio).' }}"
+
+      - name: Self-Healing AI Code & Workflow Fixer (post.py + post.yml)
+        if: steps.main_run.outcome == 'failure'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - << 'EOF'
+          import os, re, json, py_compile, yaml, requests
+
+          with open("/tmp/run.log", "r", encoding="utf-8", errors="ignore") as f:
+              logs = f.read()[-5000:]
+
+          # Skip rewriting files for temporary external outages (429 rate limit, 503, network timeout)
+          transient_markers = ("429", "503", "502", "ReadTimeout", "ConnectionError", "OAuthException")
+          if any(m in logs for m in transient_markers) and "SyntaxError" not in logs and "Traceback" not in logs:
+              print("Transient external API error detected; skipping code/workflow rewrite.")
+              raise SystemExit(0)
+
+          with open("post.py", "r", encoding="utf-8") as f:
+              py_code = f.read()
+
+          yml_path = ".github/workflows/post.yml"
+          with open(yml_path, "r", encoding="utf-8") as f:
+              yml_code = f.read()
+
+          prompt = (
+              "You are an autonomous DevOps & Python self-healing agent.\n"
+              "The GitHub Actions run failed with the logs below. Inspect BOTH `post.py` and `.github/workflows/post.yml`.\n"
+              "Determine whether the bug is in `post.py`, in `.github/workflows/post.yml`, or both, and fix it cleanly.\n"
+              "STRICT RULES:\n"
+              "- Preserve all secrets, environment variables, 30-image batch indexing, duplicate deletion, and git sync steps.\n"
+              "- Return ONLY a valid JSON object with two string keys: `post_py` (complete fixed Python file or empty string if unchanged) "
+              "and `post_yml` (complete fixed YAML workflow or empty string if unchanged).\n\n"
+              f"=== ERROR LOGS ===\n{logs}\n\n=== CURRENT post.py ===\n{py_code}\n\n=== CURRENT post.yml ===\n{yml_code}"
+          )
+
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={os.environ['GEMINI_API_KEY']}"
+          payload = {
+              "contents": [{"parts": [{"text": prompt}]}],
+              "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}
+          }
+          r = requests.post(url, json=payload, timeout=150)
+          r.raise_for_status()
+          reply = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+          cleaned = re.search(r"\{.*\}", reply, re.DOTALL).group(0)
+          result = json.loads(cleaned, strict=False)
+
+          fixed_py = (result.get("post_py") or "").strip()
+          fixed_yml = (result.get("post_yml") or "").strip()
+
+          if fixed_py and len(fixed_py) > 500 and "def main()" in fixed_py and fixed_py != py_code.strip():
+              with open("post.py.candidate", "w", encoding="utf-8") as f:
+                  f.write(fixed_py + "\n")
+              py_compile.compile("post.py.candidate", doraise=True)
+              os.replace("post.py.candidate", "post.py")
+              print("Self-healing patch applied & verified for post.py!")
+
+          if fixed_yml and len(fixed_yml) > 300 and "jobs:" in fixed_yml and fixed_yml != yml_code.strip():
+              parsed_yaml = yaml.safe_load(fixed_yml)
+              if isinstance(parsed_yaml, dict) and "jobs" in parsed_yaml:
+                  with open(yml_path, "w", encoding="utf-8") as f:
+                      f.write(fixed_yml + "\n")
+                  print("Self-healing patch applied & verified for .github/workflows/post.yml!")
+          EOF
+
+      - name: Retry after Self-Healing Patch
+        if: steps.main_run.outcome == 'failure'
+        continue-on-error: true
         run: python post.py
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -50,22 +131,37 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           BRAND_NOTE: "${{ vars.BRAND_NOTE || 'Brand: Virsacart (virsacart.com) - Indian heritage store for silk sarees, ethnic wear, oxidised jewellery, traditional art and handcrafted decor. Tone: warm, aesthetic, trustworthy. CTA: Shop this piece at virsacart.com (link in bio).' }}"
 
-      - name: Save catalog index, posted list & image changes (conflict-proof)
+      - name: Save catalog index, posted list, self-healed files & clean images
         if: always()
+        env:
+          HAS_PAT: ${{ secrets.GH_PAT != '' }}
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
           [ -f posted.json ] && cp posted.json /tmp/posted_latest.json || echo '{"posted":[]}' > /tmp/posted_latest.json
           [ -f catalog_index.json ] && cp catalog_index.json /tmp/catalog_latest.json || echo '{"products":{}}' > /tmp/catalog_latest.json
+          cp post.py /tmp/post_latest.py
+          cp .github/workflows/post.yml /tmp/yml_latest.yml
           rm -rf /tmp/images_latest && cp -r images /tmp/images_latest
+
           git fetch origin "${GITHUB_REF_NAME}"
           git reset --hard "origin/${GITHUB_REF_NAME}"
+
           cp /tmp/posted_latest.json posted.json
           cp /tmp/catalog_latest.json catalog_index.json
+          cp /tmp/post_latest.py post.py
           rm -rf images && cp -r /tmp/images_latest images
-          git add posted.json catalog_index.json images/
+
+          if [ "$HAS_PAT" = "true" ]; then
+            cp /tmp/yml_latest.yml .github/workflows/post.yml
+          elif ! cmp -s /tmp/yml_latest.yml .github/workflows/post.yml; then
+            cp /tmp/yml_latest.yml workflow_fix_proposed.yml
+            echo "Saved proposed workflow patch to workflow_fix_proposed.yml (add GH_PAT secret for direct workflow push)."
+          fi
+
+          git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update catalog index, posted list & clean images [skip ci]"
+            git commit -m "chore: auto-sync index, posted list, images & self-healed code [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "No changes to commit"
