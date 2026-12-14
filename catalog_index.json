@@ -3,7 +3,7 @@
     "p001": {
       "product_id": "p001",
       "label": "handpainted_tea_kettle",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -12,7 +12,9 @@
           "dhash": "69594ceec6c3c3de",
           "angle_rank": 1
         }
-      ]
+      ],
+      "posted_date": "2026-12-14",
+      "media_id": "17943757566402985"
     },
     "p002": {
       "product_id": "p002",
@@ -603,6 +605,18 @@
           "original_file": "CPP07827_ig_4x5.jpg",
           "dhash": "4b0d874746e4f27e",
           "angle_rank": 6
+        },
+        {
+          "file": "p024_goddess_durga_idol_07.jpg",
+          "original_file": "CPP07874_ig_4x5.jpg",
+          "dhash": "0b0d0d1ddc9c2c58",
+          "angle_rank": 7
+        },
+        {
+          "file": "p024_goddess_durga_idol_08.jpg",
+          "original_file": "CPP07875_ig_4x5.jpg",
+          "dhash": "830d1d1d9d9c2958",
+          "angle_rank": 8
         }
       ]
     },
@@ -887,6 +901,30 @@
           "original_file": "CPP07818_ig_4x5.jpg",
           "dhash": "33133b39363a393a",
           "angle_rank": 4
+        },
+        {
+          "file": "p034_leopard_head_bottle_05.jpg",
+          "original_file": "CPP07870_ig_4x5.jpg",
+          "dhash": "0d8f8ece4ece8fd2",
+          "angle_rank": 5
+        },
+        {
+          "file": "p034_leopard_head_bottle_06.jpg",
+          "original_file": "CPP07871_ig_4x5.jpg",
+          "dhash": "0717960ee6e64bc3",
+          "angle_rank": 6
+        },
+        {
+          "file": "p034_leopard_head_bottle_07.jpg",
+          "original_file": "CPP07872_ig_4x5.jpg",
+          "dhash": "0d4f0d9c9c0c5bb6",
+          "angle_rank": 7
+        },
+        {
+          "file": "p034_leopard_head_bottle_08.jpg",
+          "original_file": "CPP07873_ig_4x5.jpg",
+          "dhash": "0c34180e3f18dc99",
+          "angle_rank": 8
         }
       ]
     },
@@ -1095,6 +1133,24 @@
           "original_file": "CPP07848_ig_4x5.jpg",
           "dhash": "130fc6c32f7e466c",
           "angle_rank": 5
+        },
+        {
+          "file": "p042_ganesha_shiva_idol_06.jpg",
+          "original_file": "CPP07867_ig_4x5.jpg",
+          "dhash": "269593b134233939",
+          "angle_rank": 6
+        },
+        {
+          "file": "p042_ganesha_shiva_idol_07.jpg",
+          "original_file": "CPP07868_ig_4x5.jpg",
+          "dhash": "4e8591b13577a139",
+          "angle_rank": 7
+        },
+        {
+          "file": "p042_ganesha_shiva_idol_08.jpg",
+          "original_file": "CPP07869_ig_4x5.jpg",
+          "dhash": "9d9d4dccceccddd9",
+          "angle_rank": 8
         }
       ]
     },
@@ -1187,6 +1243,48 @@
           "original_file": "CPP07858_ig_4x5.jpg",
           "dhash": "33139bc966623333",
           "angle_rank": 1
+        },
+        {
+          "file": "p046_decorative_elephant_pair_02.jpg",
+          "original_file": "CPP07876_ig_4x5.jpg",
+          "dhash": "ecd39f2437fcec2c",
+          "angle_rank": 2
+        },
+        {
+          "file": "p046_decorative_elephant_pair_03.jpg",
+          "original_file": "CPP07877_ig_4x5.jpg",
+          "dhash": "80383c171b10cce6",
+          "angle_rank": 3
+        },
+        {
+          "file": "p046_decorative_elephant_pair_04.jpg",
+          "original_file": "CPP07878_ig_4x5.jpg",
+          "dhash": "dbd80869e941c2a6",
+          "angle_rank": 4
+        },
+        {
+          "file": "p046_decorative_elephant_pair_05.jpg",
+          "original_file": "CPP07879_ig_4x5.jpg",
+          "dhash": "24464f26e6b3b1b3",
+          "angle_rank": 5
+        },
+        {
+          "file": "p046_decorative_elephant_pair_06.jpg",
+          "original_file": "CPP07880_ig_4x5.jpg",
+          "dhash": "18b61d8e8e8fc018",
+          "angle_rank": 6
+        },
+        {
+          "file": "p046_decorative_elephant_pair_07.jpg",
+          "original_file": "CPP07881_ig_4x5.jpg",
+          "dhash": "189c189fce8fe718",
+          "angle_rank": 7
+        },
+        {
+          "file": "p046_decorative_elephant_pair_08.jpg",
+          "original_file": "CPP07882_ig_4x5.jpg",
+          "dhash": "c9f9f8d2e686c7f8",
+          "angle_rank": 8
         }
       ]
     },
@@ -1213,6 +1311,130 @@
           "original_file": "CPP07861_ig_4x5.jpg",
           "dhash": "999b1b191b66e6f2",
           "angle_rank": 3
+        }
+      ]
+    },
+    "p048": {
+      "product_id": "p048",
+      "label": "black_gold_idol",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p048_black_gold_idol_01.jpg",
+          "original_file": "CPP07862_ig_4x5.jpg",
+          "dhash": "9a9b9b1818383ce6",
+          "angle_rank": 1
+        },
+        {
+          "file": "p048_black_gold_idol_02.jpg",
+          "original_file": "CPP07863_ig_4x5.jpg",
+          "dhash": "9b9d19985a3e2c62",
+          "angle_rank": 2
+        },
+        {
+          "file": "p048_black_gold_idol_03.jpg",
+          "original_file": "CPP07864_ig_4x5.jpg",
+          "dhash": "8b2f2c2c30b39974",
+          "angle_rank": 3
+        },
+        {
+          "file": "p048_black_gold_idol_04.jpg",
+          "original_file": "CPP07865_ig_4x5.jpg",
+          "dhash": "090909020299b939",
+          "angle_rank": 4
+        },
+        {
+          "file": "p048_black_gold_idol_05.jpg",
+          "original_file": "CPP07866_ig_4x5.jpg",
+          "dhash": "0909090304183979",
+          "angle_rank": 5
+        }
+      ]
+    },
+    "p049": {
+      "product_id": "p049",
+      "label": "red_decorative_ball",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p049_red_decorative_ball_01.jpg",
+          "original_file": "CPP07883_ig_4x5.jpg",
+          "dhash": "393c3826260f2639",
+          "angle_rank": 1
+        },
+        {
+          "file": "p049_red_decorative_ball_02.jpg",
+          "original_file": "CPP07884_ig_4x5.jpg",
+          "dhash": "63f3dbc5c6ce4d71",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p050": {
+      "product_id": "p050",
+      "label": "white_monk_statue",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p050_white_monk_statue_01.jpg",
+          "original_file": "CPP07885_ig_4x5.jpg",
+          "dhash": "48cc9c4cccce869f",
+          "angle_rank": 1
+        },
+        {
+          "file": "p050_white_monk_statue_02.jpg",
+          "original_file": "CPP07886_ig_4x5.jpg",
+          "dhash": "2727a6b5c98c9607",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p051": {
+      "product_id": "p051",
+      "label": "white_hanuman_idol",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p051_white_hanuman_idol_01.jpg",
+          "original_file": "CPP07887_ig_4x5.jpg",
+          "dhash": "4c4cecb3af4c4e0f",
+          "angle_rank": 1
+        },
+        {
+          "file": "p051_white_hanuman_idol_02.jpg",
+          "original_file": "CPP07888_ig_4x5.jpg",
+          "dhash": "4c4cb2932d4c4e0f",
+          "angle_rank": 2
+        },
+        {
+          "file": "p051_white_hanuman_idol_03.jpg",
+          "original_file": "CPP07889_ig_4x5.jpg",
+          "dhash": "494c4c6ccdcc0f17",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p052": {
+      "product_id": "p052",
+      "label": "white_temple_model",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p052_white_temple_model_01.jpg",
+          "original_file": "CPP07890_ig_4x5.jpg",
+          "dhash": "063d0909309c9daa",
+          "angle_rank": 1
+        },
+        {
+          "file": "p052_white_temple_model_02.jpg",
+          "original_file": "CPP07891_ig_4x5.jpg",
+          "dhash": "989998483606869e",
+          "angle_rank": 2
         }
       ]
     }
