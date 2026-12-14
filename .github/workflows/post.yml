@@ -66,7 +66,6 @@ jobs:
           with open("/tmp/run.log", "r", encoding="utf-8", errors="ignore") as f:
               logs = f.read()[-5000:]
 
-          # Skip rewriting files for temporary external outages (429 rate limit, 503, network timeout)
           transient_markers = ("429", "503", "502", "ReadTimeout", "ConnectionError", "OAuthException")
           if any(m in logs for m in transient_markers) and "SyntaxError" not in logs and "Traceback" not in logs:
               print("Transient external API error detected; skipping code/workflow rewrite.")
