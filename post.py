@@ -1,7 +1,7 @@
-"""Virsacart AI Autoposter — Full-Folder Product Indexer, Renamer & Deduplicator:
-1. Scans ALL un-indexed images in /images (in safe 60-image chunks until 100% of the folder is indexed).
-2. Identifies exact same products, assigns each product a unique SKU ID (p001, p002, ...),
-   renames every file cleanly (e.g. p001_white_krishna_idol_01.jpg), and records full mapping in catalog_index.json.
+"""Virsacart AI Autoposter — Checkpoint-Safe Full-Folder Product Indexer, Renamer & Deduplicator:
+1. Scans un-indexed images in /images in rate-limit-safe 35-image chunks with automatic 429 backoff.
+2. Assigns each unique product a SKU ID (p001, p002, ...), renames files cleanly, and saves
+   catalog_index.json + posted.json AFTER EVERY SINGLE BATCH so progress is never lost.
 3. Blocks exact/near-duplicate dHash photos immediately and deletes them.
 4. Publishes ONE post per Product ID (up to 5 best angles as Carousel), deletes all posted + extra angles
    from /images, and logs everything in posted.json.
@@ -34,7 +34,8 @@ INDEX_FILE = "catalog_index.json"
 EXT = (".jpg", ".jpeg")
 
 MAX_CAROUSEL_ITEMS = 5
-INDEX_BATCH_SIZE = 60          # Safe max images per Gemini call; loops until ENTIRE folder is indexed
+INDEX_BATCH_SIZE = 35          # Small enough to avoid JSON truncation & free-tier token spikes
+MAX_BATCHES_PER_RUN = 4        # Indexes up to 140 images per run safely before publishing
 DUPLICATE_HAMMING_MAX = 3
 SKU_PREFIX_RE = re.compile(r"^p(\d{3,})_([a-z0-9_]+)_(\d{2,})\.(jpg|jpeg)$", re.IGNORECASE)
 
@@ -49,7 +50,7 @@ def compute_dhash(path, hash_size=8):
     w, h = img.size
     img = img.crop((int(w * 0.2), int(h * 0.2), int(w * 0.8), int(h * 0.8)))
     img = img.resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
-    pixels = list(img.getdata())
+    pixels = list(img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata())
     bits = 0
     for row in range(hash_size):
         offset = row * (hash_size + 1)
@@ -66,7 +67,7 @@ def b64_small(path, px):
     img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     img.thumbnail((px, px))
     buf = io.BytesIO()
-    img.save(buf, "JPEG", quality=70)
+    img.save(buf, "JPEG", quality=68)
     return base64.b64encode(buf.getvalue()).decode()
 
 
@@ -134,52 +135,65 @@ def get_gemini_models():
     return _models_cache
 
 
-def call_gemini_multimodal(parts, timeout=180, json_mode=False, temperature=0.05, max_tokens=4096):
+def parse_json_safely(raw):
+    cleaned = raw.replace("```json", "").replace("```", "").strip()
+    match = re.search(r"\{.*\}", cleaned, re.DOTALL)
+    if match:
+        cleaned = match.group(0)
+    return json.loads(cleaned, strict=False)
+
+
+def call_gemini_json(parts, timeout=180, temperature=0.05, max_tokens=8192):
+    """Calls Gemini and validates JSON parsing BEFORE accepting a model's response."""
     base = "https://generativelanguage.googleapis.com/v1beta"
     last = None
-    gen_cfg = {"temperature": temperature, "maxOutputTokens": max_tokens}
-    if json_mode:
-        gen_cfg["responseMimeType"] = "application/json"
-
-    payload = {"contents": [{"parts": parts}], "generationConfig": gen_cfg}
+    payload = {
+        "contents": [{"parts": parts}],
+        "generationConfig": {
+            "temperature": temperature,
+            "maxOutputTokens": max_tokens,
+            "responseMimeType": "application/json",
+        },
+    }
 
     for model in get_gemini_models():
-        r = requests.post(
-            f"{base}/models/{model}:generateContent",
-            params={"key": GEMINI_KEY},
-            timeout=timeout,
-            json=payload,
-        )
-        if r.ok:
-            try:
-                text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-                print("Gemini model used:", model)
-                return text
-            except Exception as e:
-                last = f"{model}: bad response {e}"
-        else:
-            last = f"{model}: {r.status_code} {r.text[:250]}"
-            print("Model failed ->", last)
-    raise RuntimeError(f"No Gemini model worked. Last error: {last}")
-
-
-def parse_json_safely(raw):
-    match = re.search(r"\{.*\}", raw, re.DOTALL)
-    cleaned = match.group(0) if match else raw.replace("```json", "").replace("```", "").strip()
-    return json.loads(cleaned)
+        for attempt in range(2):
+            r = requests.post(
+                f"{base}/models/{model}:generateContent",
+                params={"key": GEMINI_KEY},
+                timeout=timeout,
+                json=payload,
+            )
+            if r.ok:
+                try:
+                    text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    parsed = parse_json_safely(text)
+                    print("Gemini model used:", model)
+                    return parsed
+                except Exception as e:
+                    last = f"{model}: invalid JSON ({e})"
+                    print("JSON parse warning, trying next model ->", last)
+                    break
+            elif r.status_code == 429 and attempt == 0:
+                print(f"Rate limit (429) on {model}, waiting 20s before retry...")
+                time.sleep(20)
+                continue
+            else:
+                last = f"{model}: {r.status_code} {r.text[:220]}"
+                print("Model failed ->", last)
+                break
+    raise RuntimeError(f"No Gemini model returned valid JSON. Last error: {last}")
 
 
 def build_and_rename_full_catalog(state, catalog, today_iso):
-    """Scans ALL images in /images, blocks dHash duplicates, groups identical products across
-    the entire folder, renames files to p001_<slug>_01.jpg format, and updates catalog_index.json.
+    """Scans un-indexed images in /images in safe chunks, blocks dHash duplicates,
+    renames files to p001_<slug>_01.jpg format, and saves after EVERY batch.
     """
-    # 1. Clean any already-posted/rejected files still sitting in /images
     for entry in state.get("posted", []):
         f = entry.get("file")
         if f and os.path.exists(os.path.join(IMG_DIR, f)):
             delete_image_file(f, reason=entry.get("post_type", "already_logged"))
 
-    # 2. Collect all known dHashes from posted.json + existing catalog_index.json
     known_hashes = {}
     for entry in state.get("posted", []):
         if entry.get("dhash"):
@@ -201,7 +215,6 @@ def build_and_rename_full_catalog(state, catalog, today_iso):
             print(f"Unreadable image skipped: {fname} ({e})")
             continue
 
-        # Check exact/near duplicate against known hashes
         dup_of = None
         for kh, kname in known_hashes.items():
             if kname != fname and hamming_distance(h, kh) <= DUPLICATE_HAMMING_MAX:
@@ -225,20 +238,22 @@ def build_and_rename_full_catalog(state, catalog, today_iso):
             known_hashes[h] = fname
             unindexed_files.append(fname)
 
+    save_json(STATE, state)
+
     if not unindexed_files:
         print("All images in /images are already indexed & renamed!")
         return
 
-    print(f"Indexing & renaming {len(unindexed_files)} new image(s) across full folder...")
+    max_to_index_now = INDEX_BATCH_SIZE * MAX_BATCHES_PER_RUN
+    to_process = unindexed_files[:max_to_index_now]
+    print(f"Indexing & renaming {len(to_process)} of {len(unindexed_files)} un-indexed image(s) in batches of {INDEX_BATCH_SIZE}...")
 
-    # Determine next product number
     existing_nums = [
         int(pid[1:]) for pid in catalog.get("products", {}).keys()
         if pid.startswith("p") and pid[1:].isdigit()
     ]
     next_prod_num = (max(existing_nums) + 1) if existing_nums else 1
 
-    # Existing indexed representative anchors (1 per active product) so new uploads merge into existing SKUs if same product!
     active_anchors = []
     for pid, pinfo in sorted(catalog.get("products", {}).items()):
         if pinfo.get("status") == "indexed":
@@ -246,36 +261,39 @@ def build_and_rename_full_catalog(state, catalog, today_iso):
             if imgs:
                 active_anchors.append((pid, pinfo.get("label", "item"), imgs[0]))
 
-    # Process unindexed_files in chunks of INDEX_BATCH_SIZE until 100% done
-    for start in range(0, len(unindexed_files), INDEX_BATCH_SIZE):
-        batch = unindexed_files[start:start + INDEX_BATCH_SIZE]
+    for batch_num, start in enumerate(range(0, len(to_process), INDEX_BATCH_SIZE), start=1):
+        if batch_num > 1:
+            time.sleep(8)  # Stay comfortably within Gemini free-tier RPM limits
+
+        batch = to_process[start:start + INDEX_BATCH_SIZE]
+        print(f"--- Indexing Batch {batch_num} ({len(batch)} images) ---")
+
         parts = [
             {
                 "text": (
                     "You are a catalog indexing AI for Virsacart (Indian ethnic wear, silk sarees, oxidised jewellery & handcrafted decor).\n"
-                    "We have EXISTING indexed products (labeled EXISTING_pXXX) and NEW un-indexed images (labeled NEW_0, NEW_1, ...).\n"
+                    "We have EXISTING indexed products (EXISTING_pXXX) and NEW un-indexed images (NEW_0, NEW_1, ...).\n"
                     "TASK:\n"
-                    "1. Group ALL NEW images that show the EXACT SAME physical product unit/SKU together (all angles, poses, close-ups, lighting).\n"
-                    "2. If a NEW image matches an EXISTING_pXXX product, assign its 'existing_pid' to that 'pXXX'. Otherwise set 'existing_pid' to null.\n"
-                    "3. Order indices inside each group with the BEST, sharpest, most distinct angles FIRST (these top 5 become the carousel).\n"
-                    "4. Give each group a short 2-4 word English 'label' (e.g. 'white gold krishna idol', 'banarasi red silk saree').\n"
+                    "1. Group ALL NEW images showing the EXACT SAME physical product unit/SKU together (all angles, poses, close-ups, lighting).\n"
+                    "2. If a NEW image matches an EXISTING_pXXX product, set 'existing_pid' to that 'pXXX'. Otherwise set 'existing_pid' to null.\n"
+                    "3. Order indices inside each group with the BEST, sharpest, most distinct angles FIRST.\n"
+                    "4. Give each group a short 2-4 word English 'label'.\n"
                     "5. Every NEW index from 0 to " + str(len(batch) - 1) + " MUST appear in exactly one group.\n"
                     "Return ONLY valid JSON:\n"
-                    '{"groups": [{"existing_pid": null, "label": "product name", "new_indices": [0, 2, 5]}]}'
+                    '{"groups": [{"existing_pid": null, "label": "product name", "new_indices": [0, 2]}]}'
                 )
             }
         ]
 
-        for pid, lbl, anchor_file in active_anchors[:25]:
-            parts.append({"text": f"EXISTING_{pid} (label: {lbl}):"})
-            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, anchor_file), 256)}})
+        for pid, lbl, anchor_file in active_anchors[-20:]:
+            parts.append({"text": f"EXISTING_{pid} ({lbl}):"})
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, anchor_file), 224)}})
 
         for idx, fname in enumerate(batch):
-            parts.append({"text": f"NEW_{idx} ({fname}):"})
-            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, fname), 320)}})
+            parts.append({"text": f"NEW_{idx}:"})
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, fname), 288)}})
 
-        raw = call_gemini_multimodal(parts, timeout=200, json_mode=True, temperature=0.05, max_tokens=4096)
-        parsed = parse_json_safely(raw)
+        parsed = call_gemini_json(parts, timeout=200, temperature=0.05, max_tokens=8192)
         groups = parsed.get("groups", [])
 
         assigned = set()
@@ -324,12 +342,10 @@ def build_and_rename_full_catalog(state, catalog, today_iso):
                     "angle_rank": seq_start + offset
                 })
 
-            # Register anchor so next chunk can also merge into this product if split across chunks!
             first_img = catalog["products"][pid]["images"][0]["file"]
             if not any(a[0] == pid for a in active_anchors):
                 active_anchors.append((pid, label, first_img))
 
-        # Safety catch for any ungrouped index in batch
         for i in range(len(batch)):
             if i not in assigned:
                 old_name = batch[i]
@@ -355,8 +371,9 @@ def build_and_rename_full_catalog(state, catalog, today_iso):
                     }]
                 }
 
-    save_json(INDEX_FILE, catalog)
-    save_json(STATE, state)
+        # Checkpoint save after EVERY batch so progress is never lost
+        save_json(INDEX_FILE, catalog)
+        save_json(STATE, state)
 
 
 def make_caption(image_paths):
@@ -384,8 +401,7 @@ def make_caption(image_paths):
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(path, 768)}})
 
     try:
-        raw = call_gemini_multimodal(parts, timeout=120, json_mode=True, temperature=0.65, max_tokens=1024)
-        data = parse_json_safely(raw)
+        data = call_gemini_json(parts, timeout=120, temperature=0.65, max_tokens=1536)
 
         hook = str(data.get("hook", "")).strip()
         story = str(data.get("story", "")).strip()
@@ -560,10 +576,8 @@ def main():
     today = datetime.date.today()
     today_iso = today.isoformat()
 
-    # Step 1: Index & rename ALL images in /images + purge dHash duplicates
     build_and_rename_full_catalog(state, catalog, today_iso)
 
-    # Step 2: Check daily quota
     target = 2 + (today.toordinal() % 2)
     todays_entries = [
         p for p in state["posted"]
@@ -575,7 +589,6 @@ def main():
         print(f"Daily target {target} posts reached ({unique_posts_today} posted today).")
         return
 
-    # Step 3: Pick the next unposted Product ID from catalog_index.json
     posted_pids = {p.get("product_id") for p in state["posted"] if p.get("product_id")}
     next_pid = None
     next_files = []
