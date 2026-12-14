@@ -1,10 +1,9 @@
-"""Virsacart AI Autoposter — Checkpoint-Safe Full-Folder Product Indexer, Renamer & Deduplicator:
-1. Scans un-indexed images in /images in rate-limit-safe 35-image chunks with automatic 429 backoff.
-2. Assigns each unique product a SKU ID (p001, p002, ...), renames files cleanly, and saves
-   catalog_index.json + posted.json AFTER EVERY SINGLE BATCH so progress is never lost.
-3. Blocks exact/near-duplicate dHash photos immediately and deletes them.
-4. Publishes ONE post per Product ID (up to 5 best angles as Carousel), deletes all posted + extra angles
-   from /images, and logs everything in posted.json.
+"""Virsacart AI Autoposter — Calm 30-Image Batch Indexer + Commit-Safe Publisher:
+- Scans & renames ONLY 30 un-indexed images per run (zero Gemini free-tier 429 overload).
+- Immediately blocks & deletes duplicate dHash images during scan.
+- ONLY publishes products whose renamed files are ALREADY committed & live on GitHub,
+  eliminating Meta's 'Media download has failed (2207052)' error permanently.
+- Deletes all posted & extra angle (>5) images after publishing.
 """
 import os, sys, io, re, json, base64, time, datetime, urllib.parse
 import requests
@@ -34,8 +33,7 @@ INDEX_FILE = "catalog_index.json"
 EXT = (".jpg", ".jpeg")
 
 MAX_CAROUSEL_ITEMS = 5
-INDEX_BATCH_SIZE = 35          # Small enough to avoid JSON truncation & free-tier token spikes
-MAX_BATCHES_PER_RUN = 4        # Indexes up to 140 images per run safely before publishing
+INDEX_BATCH_SIZE = 30
 DUPLICATE_HAMMING_MAX = 3
 SKU_PREFIX_RE = re.compile(r"^p(\d{3,})_([a-z0-9_]+)_(\d{2,})\.(jpg|jpeg)$", re.IGNORECASE)
 
@@ -100,6 +98,14 @@ def delete_image_file(fname, reason="processed"):
     return False
 
 
+def is_url_live(url):
+    try:
+        r = requests.head(url, timeout=15, allow_redirects=True)
+        return r.status_code == 200
+    except Exception:
+        return False
+
+
 _models_cache = None
 
 
@@ -144,7 +150,6 @@ def parse_json_safely(raw):
 
 
 def call_gemini_json(parts, timeout=180, temperature=0.05, max_tokens=8192):
-    """Calls Gemini and validates JSON parsing BEFORE accepting a model's response."""
     base = "https://generativelanguage.googleapis.com/v1beta"
     last = None
     payload = {
@@ -175,8 +180,8 @@ def call_gemini_json(parts, timeout=180, temperature=0.05, max_tokens=8192):
                     print("JSON parse warning, trying next model ->", last)
                     break
             elif r.status_code == 429 and attempt == 0:
-                print(f"Rate limit (429) on {model}, waiting 20s before retry...")
-                time.sleep(20)
+                print(f"Rate limit (429) on {model}, waiting 25s before retry...")
+                time.sleep(25)
                 continue
             else:
                 last = f"{model}: {r.status_code} {r.text[:220]}"
@@ -185,10 +190,9 @@ def call_gemini_json(parts, timeout=180, temperature=0.05, max_tokens=8192):
     raise RuntimeError(f"No Gemini model returned valid JSON. Last error: {last}")
 
 
-def build_and_rename_full_catalog(state, catalog, today_iso):
-    """Scans un-indexed images in /images in safe chunks, blocks dHash duplicates,
-    renames files to p001_<slug>_01.jpg format, and saves after EVERY batch.
-    """
+def index_next_30_images(state, catalog, today_iso):
+    newly_renamed_this_run = set()
+
     for entry in state.get("posted", []):
         f = entry.get("file")
         if f and os.path.exists(os.path.join(IMG_DIR, f)):
@@ -241,12 +245,11 @@ def build_and_rename_full_catalog(state, catalog, today_iso):
     save_json(STATE, state)
 
     if not unindexed_files:
-        print("All images in /images are already indexed & renamed!")
-        return
+        print("Catalog 100% indexed! Zero un-indexed images left.")
+        return newly_renamed_this_run
 
-    max_to_index_now = INDEX_BATCH_SIZE * MAX_BATCHES_PER_RUN
-    to_process = unindexed_files[:max_to_index_now]
-    print(f"Indexing & renaming {len(to_process)} of {len(unindexed_files)} un-indexed image(s) in batches of {INDEX_BATCH_SIZE}...")
+    batch = unindexed_files[:INDEX_BATCH_SIZE]
+    print(f"Indexing & renaming calm batch of {len(batch)} image(s) ({len(unindexed_files) - len(batch)} remaining for future runs)...")
 
     existing_nums = [
         int(pid[1:]) for pid in catalog.get("products", {}).keys()
@@ -261,119 +264,110 @@ def build_and_rename_full_catalog(state, catalog, today_iso):
             if imgs:
                 active_anchors.append((pid, pinfo.get("label", "item"), imgs[0]))
 
-    for batch_num, start in enumerate(range(0, len(to_process), INDEX_BATCH_SIZE), start=1):
-        if batch_num > 1:
-            time.sleep(8)  # Stay comfortably within Gemini free-tier RPM limits
+    parts = [
+        {
+            "text": (
+                "You are a catalog indexing AI for Virsacart (Indian ethnic wear, silk sarees, oxidised jewellery & handcrafted decor).\n"
+                "We have EXISTING indexed products (EXISTING_pXXX) and NEW un-indexed images (NEW_0, NEW_1, ...).\n"
+                "TASK:\n"
+                "1. Group ALL NEW images showing the EXACT SAME physical product unit/SKU together (all angles, poses, close-ups, lighting).\n"
+                "2. If a NEW image matches an EXISTING_pXXX product, set 'existing_pid' to that 'pXXX'. Otherwise set 'existing_pid' to null.\n"
+                "3. Order indices inside each group with the BEST, sharpest, most distinct angles FIRST.\n"
+                "4. Give each group a short 2-4 word English 'label'.\n"
+                "5. Every NEW index from 0 to " + str(len(batch) - 1) + " MUST appear in exactly one group.\n"
+                "Return ONLY valid JSON:\n"
+                '{"groups": [{"existing_pid": null, "label": "product name", "new_indices": [0, 2]}]}'
+            )
+        }
+    ]
 
-        batch = to_process[start:start + INDEX_BATCH_SIZE]
-        print(f"--- Indexing Batch {batch_num} ({len(batch)} images) ---")
+    for pid, lbl, anchor_file in active_anchors[-25:]:
+        parts.append({"text": f"EXISTING_{pid} ({lbl}):"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, anchor_file), 224)}})
 
-        parts = [
-            {
-                "text": (
-                    "You are a catalog indexing AI for Virsacart (Indian ethnic wear, silk sarees, oxidised jewellery & handcrafted decor).\n"
-                    "We have EXISTING indexed products (EXISTING_pXXX) and NEW un-indexed images (NEW_0, NEW_1, ...).\n"
-                    "TASK:\n"
-                    "1. Group ALL NEW images showing the EXACT SAME physical product unit/SKU together (all angles, poses, close-ups, lighting).\n"
-                    "2. If a NEW image matches an EXISTING_pXXX product, set 'existing_pid' to that 'pXXX'. Otherwise set 'existing_pid' to null.\n"
-                    "3. Order indices inside each group with the BEST, sharpest, most distinct angles FIRST.\n"
-                    "4. Give each group a short 2-4 word English 'label'.\n"
-                    "5. Every NEW index from 0 to " + str(len(batch) - 1) + " MUST appear in exactly one group.\n"
-                    "Return ONLY valid JSON:\n"
-                    '{"groups": [{"existing_pid": null, "label": "product name", "new_indices": [0, 2]}]}'
-                )
-            }
+    for idx, fname in enumerate(batch):
+        parts.append({"text": f"NEW_{idx}:"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, fname), 288)}})
+
+    parsed = call_gemini_json(parts, timeout=180, temperature=0.05, max_tokens=8192)
+    groups = parsed.get("groups", [])
+
+    assigned = set()
+    for g in groups:
+        valid_idxs = [
+            i for i in g.get("new_indices", [])
+            if isinstance(i, int) and 0 <= i < len(batch) and i not in assigned
         ]
+        if not valid_idxs:
+            continue
+        for i in valid_idxs:
+            assigned.add(i)
 
-        for pid, lbl, anchor_file in active_anchors[-20:]:
-            parts.append({"text": f"EXISTING_{pid} ({lbl}):"})
-            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, anchor_file), 224)}})
+        ex_pid = g.get("existing_pid")
+        if ex_pid and ex_pid in catalog["products"]:
+            pid = ex_pid
+            label = catalog["products"][pid]["label"]
+        else:
+            pid = f"p{next_prod_num:03d}"
+            next_prod_num += 1
+            label = slugify(g.get("label", f"product_{pid}"))
+            catalog["products"][pid] = {
+                "product_id": pid,
+                "label": label,
+                "status": "indexed",
+                "created_date": today_iso,
+                "images": []
+            }
 
-        for idx, fname in enumerate(batch):
-            parts.append({"text": f"NEW_{idx}:"})
-            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64_small(os.path.join(IMG_DIR, fname), 288)}})
-
-        parsed = call_gemini_json(parts, timeout=200, temperature=0.05, max_tokens=8192)
-        groups = parsed.get("groups", [])
-
-        assigned = set()
-        for g in groups:
-            valid_idxs = [
-                i for i in g.get("new_indices", [])
-                if isinstance(i, int) and 0 <= i < len(batch) and i not in assigned
-            ]
-            if not valid_idxs:
+        seq_start = len(catalog["products"][pid]["images"]) + 1
+        for offset, i in enumerate(valid_idxs):
+            old_name = batch[i]
+            old_path = os.path.join(IMG_DIR, old_name)
+            if not os.path.exists(old_path):
                 continue
-            for i in valid_idxs:
-                assigned.add(i)
+            ext = os.path.splitext(old_name)[1].lower() or ".jpg"
+            new_name = f"{pid}_{label}_{seq_start + offset:02d}{ext}"
+            new_path = os.path.join(IMG_DIR, new_name)
+            os.rename(old_path, new_path)
+            newly_renamed_this_run.add(new_name)
+            print(f"Indexed & Renamed: {old_name} -> {new_name}")
 
-            ex_pid = g.get("existing_pid")
-            if ex_pid and ex_pid in catalog["products"]:
-                pid = ex_pid
-                label = catalog["products"][pid]["label"]
-            else:
-                pid = f"p{next_prod_num:03d}"
-                next_prod_num += 1
-                label = slugify(g.get("label", f"product_{pid}"))
-                catalog["products"][pid] = {
-                    "product_id": pid,
-                    "label": label,
-                    "status": "indexed",
-                    "created_date": today_iso,
-                    "images": []
-                }
+            catalog["products"][pid]["images"].append({
+                "file": new_name,
+                "original_file": old_name,
+                "dhash": file_hashes.get(old_name, ""),
+                "angle_rank": seq_start + offset
+            })
 
-            seq_start = len(catalog["products"][pid]["images"]) + 1
-            for offset, i in enumerate(valid_idxs):
-                old_name = batch[i]
-                old_path = os.path.join(IMG_DIR, old_name)
-                if not os.path.exists(old_path):
-                    continue
-                ext = os.path.splitext(old_name)[1].lower() or ".jpg"
-                new_name = f"{pid}_{label}_{seq_start + offset:02d}{ext}"
-                new_path = os.path.join(IMG_DIR, new_name)
-                os.rename(old_path, new_path)
-                print(f"Indexed & Renamed: {old_name} -> {new_name}")
-
-                catalog["products"][pid]["images"].append({
+    for i in range(len(batch)):
+        if i not in assigned:
+            old_name = batch[i]
+            old_path = os.path.join(IMG_DIR, old_name)
+            if not os.path.exists(old_path):
+                continue
+            pid = f"p{next_prod_num:03d}"
+            next_prod_num += 1
+            label = slugify(f"item_{pid}")
+            ext = os.path.splitext(old_name)[1].lower() or ".jpg"
+            new_name = f"{pid}_{label}_01{ext}"
+            os.rename(old_path, os.path.join(IMG_DIR, new_name))
+            newly_renamed_this_run.add(new_name)
+            catalog["products"][pid] = {
+                "product_id": pid,
+                "label": label,
+                "status": "indexed",
+                "created_date": today_iso,
+                "images": [{
                     "file": new_name,
                     "original_file": old_name,
                     "dhash": file_hashes.get(old_name, ""),
-                    "angle_rank": seq_start + offset
-                })
+                    "angle_rank": 1
+                }]
+            }
 
-            first_img = catalog["products"][pid]["images"][0]["file"]
-            if not any(a[0] == pid for a in active_anchors):
-                active_anchors.append((pid, label, first_img))
-
-        for i in range(len(batch)):
-            if i not in assigned:
-                old_name = batch[i]
-                old_path = os.path.join(IMG_DIR, old_name)
-                if not os.path.exists(old_path):
-                    continue
-                pid = f"p{next_prod_num:03d}"
-                next_prod_num += 1
-                label = slugify(f"item_{pid}")
-                ext = os.path.splitext(old_name)[1].lower() or ".jpg"
-                new_name = f"{pid}_{label}_01{ext}"
-                os.rename(old_path, os.path.join(IMG_DIR, new_name))
-                catalog["products"][pid] = {
-                    "product_id": pid,
-                    "label": label,
-                    "status": "indexed",
-                    "created_date": today_iso,
-                    "images": [{
-                        "file": new_name,
-                        "original_file": old_name,
-                        "dhash": file_hashes.get(old_name, ""),
-                        "angle_rank": 1
-                    }]
-                }
-
-        # Checkpoint save after EVERY batch so progress is never lost
-        save_json(INDEX_FILE, catalog)
-        save_json(STATE, state)
+    save_json(INDEX_FILE, catalog)
+    save_json(STATE, state)
+    return newly_renamed_this_run
 
 
 def make_caption(image_paths):
@@ -576,7 +570,7 @@ def main():
     today = datetime.date.today()
     today_iso = today.isoformat()
 
-    build_and_rename_full_catalog(state, catalog, today_iso)
+    newly_renamed = index_next_30_images(state, catalog, today_iso)
 
     target = 2 + (today.toordinal() % 2)
     todays_entries = [
@@ -586,7 +580,7 @@ def main():
     ]
     unique_posts_today = len({p.get("media_id", p.get("file")) for p in todays_entries})
     if unique_posts_today >= target:
-        print(f"Daily target {target} posts reached ({unique_posts_today} posted today).")
+        print(f"Daily target {target} posts reached ({unique_posts_today} posted today). Renamed batch will save cleanly.")
         return
 
     posted_pids = {p.get("product_id") for p in state["posted"] if p.get("product_id")}
@@ -601,18 +595,31 @@ def main():
             im["file"] for im in pinfo.get("images", [])
             if os.path.exists(os.path.join(IMG_DIR, im["file"]))
         ]
-        if existing_imgs:
+        if not existing_imgs:
+            continue
+
+        top_5 = existing_imgs[:MAX_CAROUSEL_ITEMS]
+        if any(f in newly_renamed for f in top_5):
+            print(f"Deferring {pid} until its newly renamed files are pushed to GitHub...")
+            continue
+
+        urls_check = [
+            f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMG_DIR}/{urllib.parse.quote(f)}"
+            for f in top_5
+        ]
+        if all(is_url_live(u) for u in urls_check):
             next_pid = pid
             next_files = existing_imgs
             break
 
     if not next_pid:
-        print("No unposted indexed products left in /images. Add more product photos!")
+        print("No pre-committed indexed product ready to post in this run; newly renamed files will be committed now for the next run!")
         return
 
     grouped_files = next_files[:MAX_CAROUSEL_ITEMS]
     overflow_files = next_files[MAX_CAROUSEL_ITEMS:]
     product_label = catalog["products"][next_pid].get("label", next_pid)
+    img_meta_map = {im["file"]: im for im in catalog["products"][next_pid].get("images", [])}
 
     grouped_paths = [os.path.join(IMG_DIR, f) for f in grouped_files]
     image_urls = [
@@ -631,8 +638,6 @@ def main():
     fb_post_id = publish_to_facebook_page(image_urls, caption)
     if fb_post_id:
         print("Facebook Page post published:", fb_post_id)
-
-    img_meta_map = {im["file"]: im for im in catalog["products"][next_pid].get("images", [])}
 
     for idx, fname in enumerate(grouped_files):
         meta = img_meta_map.get(fname, {})
