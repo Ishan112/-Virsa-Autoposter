@@ -51,10 +51,11 @@ jobs:
           BRAND_NOTE: "${{ vars.BRAND_NOTE || 'Brand: Virsacart (virsacart.com) - Indian heritage store for silk sarees, ethnic wear, oxidised jewellery, traditional art and handcrafted decor. Tone: warm, aesthetic, trustworthy. CTA: Shop this piece at virsacart.com (link in bio).' }}"
 
       - name: Save catalog index, posted list & image changes (conflict-proof)
+        if: always()
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
-          cp posted.json /tmp/posted_latest.json
+          [ -f posted.json ] && cp posted.json /tmp/posted_latest.json || echo '{"posted":[]}' > /tmp/posted_latest.json
           [ -f catalog_index.json ] && cp catalog_index.json /tmp/catalog_latest.json || echo '{"products":{}}' > /tmp/catalog_latest.json
           rm -rf /tmp/images_latest && cp -r images /tmp/images_latest
           git fetch origin "${GITHUB_REF_NAME}"
