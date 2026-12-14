@@ -542,6 +542,17 @@
       "media_id": "17943757566402985",
       "post_type": "single",
       "carousel_index": 0
+    },
+    {
+      "product_id": "p002",
+      "product_label": "handpainted_tea_kettle",
+      "file": "p002_handpainted_tea_kettle_01.jpg",
+      "original_file": "CPP01402_ig_4x5.jpg",
+      "dhash": "1a1b496c39193939",
+      "date": "2026-12-14",
+      "media_id": "17982119732932917",
+      "post_type": "single",
+      "carousel_index": 0
     }
   ]
 }

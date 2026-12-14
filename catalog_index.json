@@ -19,7 +19,7 @@
     "p002": {
       "product_id": "p002",
       "label": "handpainted_tea_kettle",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -28,7 +28,9 @@
           "dhash": "1a1b496c39193939",
           "angle_rank": 1
         }
-      ]
+      ],
+      "posted_date": "2026-12-14",
+      "media_id": "17982119732932917"
     },
     "p003": {
       "product_id": "p003",
@@ -733,6 +735,18 @@
           "original_file": "CPP07791_ig_4x5.jpg",
           "dhash": "9311193bc989b1b8",
           "angle_rank": 1
+        },
+        {
+          "file": "p028_golden_temple_model_02.jpg",
+          "original_file": "CPP07907_ig_4x5.jpg",
+          "dhash": "1b1d4ccc43033131",
+          "angle_rank": 2
+        },
+        {
+          "file": "p028_golden_temple_model_03.jpg",
+          "original_file": "CPP07908_ig_4x5.jpg",
+          "dhash": "5a1b0dc863833339",
+          "angle_rank": 3
         }
       ]
     },
@@ -849,6 +863,18 @@
           "original_file": "CPP07810_ig_4x5.jpg",
           "dhash": "39399393f3d3c3fb",
           "angle_rank": 3
+        },
+        {
+          "file": "p032_white_krishna_statue_04.jpg",
+          "original_file": "CPP07897_ig_4x5.jpg",
+          "dhash": "cc4e66cdcece4e4e",
+          "angle_rank": 4
+        },
+        {
+          "file": "p032_white_krishna_statue_05.jpg",
+          "original_file": "CPP07898_ig_4x5.jpg",
+          "dhash": "4c4ceecdcf4e4e0e",
+          "angle_rank": 5
         }
       ]
     },
@@ -965,6 +991,24 @@
           "original_file": "CPP07824_ig_4x5.jpg",
           "dhash": "13090d493939d9cb",
           "angle_rank": 2
+        },
+        {
+          "file": "p036_hanuman_idol_figurine_03.jpg",
+          "original_file": "CPP07909_ig_4x5.jpg",
+          "dhash": "4e4ceca62d4dcc8f",
+          "angle_rank": 3
+        },
+        {
+          "file": "p036_hanuman_idol_figurine_04.jpg",
+          "original_file": "CPP07910_ig_4x5.jpg",
+          "dhash": "9e4d4df44d4dcc8e",
+          "angle_rank": 4
+        },
+        {
+          "file": "p036_hanuman_idol_figurine_05.jpg",
+          "original_file": "CPP07911_ig_4x5.jpg",
+          "dhash": "4e4eccee4d4d4d8e",
+          "angle_rank": 5
         }
       ]
     },
@@ -1349,6 +1393,18 @@
           "original_file": "CPP07866_ig_4x5.jpg",
           "dhash": "0909090304183979",
           "angle_rank": 5
+        },
+        {
+          "file": "p048_black_gold_idol_06.jpg",
+          "original_file": "CPP07922_ig_4x5.jpg",
+          "dhash": "051d73f9c1f2dbe9",
+          "angle_rank": 6
+        },
+        {
+          "file": "p048_black_gold_idol_07.jpg",
+          "original_file": "CPP07923_ig_4x5.jpg",
+          "dhash": "0d1f63e3c2d2d3e1",
+          "angle_rank": 7
         }
       ]
     },
@@ -1434,6 +1490,204 @@
           "file": "p052_white_temple_model_02.jpg",
           "original_file": "CPP07891_ig_4x5.jpg",
           "dhash": "989998483606869e",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p053": {
+      "product_id": "p053",
+      "label": "shiva_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p053_shiva_idol_figurine_01.jpg",
+          "original_file": "CPP07892_ig_4x5.jpg",
+          "dhash": "9d4d4c962b4fce8e",
+          "angle_rank": 1
+        },
+        {
+          "file": "p053_shiva_idol_figurine_02.jpg",
+          "original_file": "CPP07893_ig_4x5.jpg",
+          "dhash": "9899ccb64bcf8d8e",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p054": {
+      "product_id": "p054",
+      "label": "swaminarayan_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p054_swaminarayan_idol_figurine_01.jpg",
+          "original_file": "CPP07894_ig_4x5.jpg",
+          "dhash": "9dd8ccb60f4dcd8e",
+          "angle_rank": 1
+        },
+        {
+          "file": "p054_swaminarayan_idol_figurine_02.jpg",
+          "original_file": "CPP07895_ig_4x5.jpg",
+          "dhash": "2666982e0dcccf8f",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p055": {
+      "product_id": "p055",
+      "label": "buddha_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p055_buddha_idol_figurine_01.jpg",
+          "original_file": "CPP07896_ig_4x5.jpg",
+          "dhash": "4d0c1e4ccecd4f8f",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p056": {
+      "product_id": "p056",
+      "label": "durga_mata_idol",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p056_durga_mata_idol_01.jpg",
+          "original_file": "CPP07899_ig_4x5.jpg",
+          "dhash": "b99a98cc460e0b4f",
+          "angle_rank": 1
+        },
+        {
+          "file": "p056_durga_mata_idol_02.jpg",
+          "original_file": "CPP07900_ig_4x5.jpg",
+          "dhash": "dd9d4ce6870f4b43",
+          "angle_rank": 2
+        },
+        {
+          "file": "p056_durga_mata_idol_03.jpg",
+          "original_file": "CPP07901_ig_4x5.jpg",
+          "dhash": "9c9c4ce687cf4b43",
+          "angle_rank": 3
+        },
+        {
+          "file": "p056_durga_mata_idol_04.jpg",
+          "original_file": "CPP07920_ig_4x5.jpg",
+          "dhash": "707a70b8a8e468e9",
+          "angle_rank": 4
+        },
+        {
+          "file": "p056_durga_mata_idol_05.jpg",
+          "original_file": "CPP07921_ig_4x5.jpg",
+          "dhash": "797970d8d9d078e8",
+          "angle_rank": 5
+        }
+      ]
+    },
+    "p057": {
+      "product_id": "p057",
+      "label": "ganesha_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p057_ganesha_idol_figurine_01.jpg",
+          "original_file": "CPP07902_ig_4x5.jpg",
+          "dhash": "cecccc590c0f4f4e",
+          "angle_rank": 1
+        },
+        {
+          "file": "p057_ganesha_idol_figurine_02.jpg",
+          "original_file": "CPP07916_ig_4x5.jpg",
+          "dhash": "15393838b4705978",
+          "angle_rank": 2
+        },
+        {
+          "file": "p057_ganesha_idol_figurine_03.jpg",
+          "original_file": "CPP07917_ig_4x5.jpg",
+          "dhash": "055b597874707978",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p058": {
+      "product_id": "p058",
+      "label": "hanuman_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p058_hanuman_idol_figurine_01.jpg",
+          "original_file": "CPP07903_ig_4x5.jpg",
+          "dhash": "9c4d4da527464e6e",
+          "angle_rank": 1
+        },
+        {
+          "file": "p058_hanuman_idol_figurine_02.jpg",
+          "original_file": "CPP07918_ig_4x5.jpg",
+          "dhash": "3333617171653571",
+          "angle_rank": 2
+        },
+        {
+          "file": "p058_hanuman_idol_figurine_03.jpg",
+          "original_file": "CPP07919_ig_4x5.jpg",
+          "dhash": "33336171312535b0",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p059": {
+      "product_id": "p059",
+      "label": "lakshmi_ganesha_pair",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p059_lakshmi_ganesha_pair_01.jpg",
+          "original_file": "CPP07904_ig_4x5.jpg",
+          "dhash": "9a9a14c936373737",
+          "angle_rank": 1
+        },
+        {
+          "file": "p059_lakshmi_ganesha_pair_02.jpg",
+          "original_file": "CPP07905_ig_4x5.jpg",
+          "dhash": "99d8cf4d9313131b",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p060": {
+      "product_id": "p060",
+      "label": "swaminarayan_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p060_swaminarayan_idol_figurine_01.jpg",
+          "original_file": "CPP07906_ig_4x5.jpg",
+          "dhash": "9dcdcc674b4d8d1e",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p061": {
+      "product_id": "p061",
+      "label": "durga_mata_idol",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p061_durga_mata_idol_01.jpg",
+          "original_file": "CPP07914_ig_4x5.jpg",
+          "dhash": "1571e4e0f0d4ccf0",
+          "angle_rank": 1
+        },
+        {
+          "file": "p061_durga_mata_idol_02.jpg",
+          "original_file": "CPP07915_ig_4x5.jpg",
+          "dhash": "3561e8c071ece8c8",
           "angle_rank": 2
         }
       ]
