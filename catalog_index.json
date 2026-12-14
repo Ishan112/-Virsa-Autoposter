@@ -1,0 +1,1220 @@
+{
+  "products": {
+    "p001": {
+      "product_id": "p001",
+      "label": "handpainted_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p001_handpainted_tea_kettle_01.jpg",
+          "original_file": "CPP01398_ig_4x5.jpg",
+          "dhash": "69594ceec6c3c3de",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p002": {
+      "product_id": "p002",
+      "label": "handpainted_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p002_handpainted_tea_kettle_01.jpg",
+          "original_file": "CPP01402_ig_4x5.jpg",
+          "dhash": "1a1b496c39193939",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p003": {
+      "product_id": "p003",
+      "label": "buddha_showpiece_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p003_buddha_showpiece_figurine_01.jpg",
+          "original_file": "CPP01403_ig_4x5.jpg",
+          "dhash": "d134326397b6e769",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p004": {
+      "product_id": "p004",
+      "label": "warli_art_wall_painting",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p004_warli_art_wall_painting_01.jpg",
+          "original_file": "CPP01404_ig_4x5.jpg",
+          "dhash": "e360d813379be4f4",
+          "angle_rank": 1
+        },
+        {
+          "file": "p004_warli_art_wall_painting_02.jpg",
+          "original_file": "CPP01405_ig_4x5.jpg",
+          "dhash": "636092133791e4f4",
+          "angle_rank": 2
+        },
+        {
+          "file": "p004_warli_art_wall_painting_03.jpg",
+          "original_file": "CPP01406_ig_4x5.jpg",
+          "dhash": "6b65d813379be4ec",
+          "angle_rank": 3
+        },
+        {
+          "file": "p004_warli_art_wall_painting_04.jpg",
+          "original_file": "CPP01407_ig_4x5.jpg",
+          "dhash": "636990134733c1cc",
+          "angle_rank": 4
+        }
+      ]
+    },
+    "p005": {
+      "product_id": "p005",
+      "label": "warli_art_wall_painting",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p005_warli_art_wall_painting_01.jpg",
+          "original_file": "CPP01408_ig_4x5.jpg",
+          "dhash": "236102360f2bece4",
+          "angle_rank": 1
+        },
+        {
+          "file": "p005_warli_art_wall_painting_02.jpg",
+          "original_file": "CPP01409_ig_4x5.jpg",
+          "dhash": "63e4122e0f2bec64",
+          "angle_rank": 2
+        },
+        {
+          "file": "p005_warli_art_wall_painting_03.jpg",
+          "original_file": "CPP01410_ig_4x5.jpg",
+          "dhash": "2361a62a2f2be06c",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p006": {
+      "product_id": "p006",
+      "label": "birds_art_wall_painting",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p006_birds_art_wall_painting_01.jpg",
+          "original_file": "CPP01411_ig_4x5.jpg",
+          "dhash": "2361460a4b0b6cec",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p007": {
+      "product_id": "p007",
+      "label": "tribal_art_wall_painting",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p007_tribal_art_wall_painting_01.jpg",
+          "original_file": "CPP01412_ig_4x5.jpg",
+          "dhash": "a36286231ba16ce4",
+          "angle_rank": 1
+        },
+        {
+          "file": "p007_tribal_art_wall_painting_02.jpg",
+          "original_file": "CPP01413_ig_4x5.jpg",
+          "dhash": "a3638602330768e4",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p008": {
+      "product_id": "p008",
+      "label": "ganesha_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p008_ganesha_idol_figurine_01.jpg",
+          "original_file": "CPP01414_ig_4x5.jpg",
+          "dhash": "f2f2d849796868d4",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p009": {
+      "product_id": "p009",
+      "label": "lotus_flower_tealight_holder",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p009_lotus_flower_tealight_holder_01.jpg",
+          "original_file": "CPP01417_ig_4x5.jpg",
+          "dhash": "4b1636b1e46df999",
+          "angle_rank": 1
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_02.jpg",
+          "original_file": "CPP01418_ig_4x5.jpg",
+          "dhash": "28342e1ef0e07072",
+          "angle_rank": 2
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_03.jpg",
+          "original_file": "CPP01419_ig_4x5.jpg",
+          "dhash": "bab6a74ff0f03031",
+          "angle_rank": 3
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_04.jpg",
+          "original_file": "CPP01422_ig_4x5.jpg",
+          "dhash": "c8c8d9cdbf3f2f1e",
+          "angle_rank": 4
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_05.jpg",
+          "original_file": "CPP01423_ig_4x5.jpg",
+          "dhash": "6dcc4c4f5f1f0f0f",
+          "angle_rank": 5
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_06.jpg",
+          "original_file": "CPP01424_ig_4x5.jpg",
+          "dhash": "e4ec4c465e9f978f",
+          "angle_rank": 6
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_07.jpg",
+          "original_file": "CPP01420_ig_4x5.jpg",
+          "dhash": "2348986c91936e8b",
+          "angle_rank": 7
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_08.jpg",
+          "original_file": "CPP01421_ig_4x5.jpg",
+          "dhash": "0209026591060103",
+          "angle_rank": 8
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_09.jpg",
+          "original_file": "CPP01425_ig_4x5.jpg",
+          "dhash": "1e878e2f16060c04",
+          "angle_rank": 9
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_10.jpg",
+          "original_file": "CPP01426_ig_4x5.jpg",
+          "dhash": "16170e0d3606091e",
+          "angle_rank": 10
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_11.jpg",
+          "original_file": "CPP01427_ig_4x5.jpg",
+          "dhash": "1e170f2d1606091e",
+          "angle_rank": 11
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_12.jpg",
+          "original_file": "CPP01428_ig_4x5.jpg",
+          "dhash": "1e178f0f1636090e",
+          "angle_rank": 12
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_13.jpg",
+          "original_file": "CPP01431_ig_4x5.jpg",
+          "dhash": "16178f0d16960106",
+          "angle_rank": 13
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_14.jpg",
+          "original_file": "CPP01432_ig_4x5.jpg",
+          "dhash": "16170f2d16161106",
+          "angle_rank": 14
+        },
+        {
+          "file": "p009_lotus_flower_tealight_holder_15.jpg",
+          "original_file": "CPP01433_ig_4x5.jpg",
+          "dhash": "16178f2d76b6c93e",
+          "angle_rank": 15
+        }
+      ]
+    },
+    "p010": {
+      "product_id": "p010",
+      "label": "handpainted_kettle_decor",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p010_handpainted_kettle_decor_01.jpg",
+          "original_file": "CPP01435_ig_4x5.jpg",
+          "dhash": "da9a74472b9a9696",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p011": {
+      "product_id": "p011",
+      "label": "handpainted_blue_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p011_handpainted_blue_kettle_01.jpg",
+          "original_file": "CPP01439_ig_4x5.jpg",
+          "dhash": "9634bc8f0b16c48e",
+          "angle_rank": 1
+        },
+        {
+          "file": "p011_handpainted_blue_kettle_02.jpg",
+          "original_file": "CPP01441_ig_4x5.jpg",
+          "dhash": "ede9ab979fcce09e",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p012": {
+      "product_id": "p012",
+      "label": "handpainted_blue_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p012_handpainted_blue_kettle_01.jpg",
+          "original_file": "CPP01445_ig_4x5.jpg",
+          "dhash": "a9692d971ecce01e",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p013": {
+      "product_id": "p013",
+      "label": "handpainted_pink_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p013_handpainted_pink_kettle_01.jpg",
+          "original_file": "CPP01446_ig_4x5.jpg",
+          "dhash": "b43cad0f47cccc9c",
+          "angle_rank": 1
+        },
+        {
+          "file": "p013_handpainted_pink_kettle_02.jpg",
+          "original_file": "CPP01448_ig_4x5.jpg",
+          "dhash": "a92969939ecd609c",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p014": {
+      "product_id": "p014",
+      "label": "yellow_floral_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p014_yellow_floral_tea_kettle_01.jpg",
+          "original_file": "CPP01452_ig_4x5.jpg",
+          "dhash": "b434ec8b0ecc6c98",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p015": {
+      "product_id": "p015",
+      "label": "blue_fish_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p015_blue_fish_tea_kettle_01.jpg",
+          "original_file": "CPP01455_ig_4x5.jpg",
+          "dhash": "c969eb9b064dc898",
+          "angle_rank": 1
+        },
+        {
+          "file": "p015_blue_fish_tea_kettle_02.jpg",
+          "original_file": "CPP01456_ig_4x5.jpg",
+          "dhash": "7d95cd178ecd609c",
+          "angle_rank": 2
+        },
+        {
+          "file": "p015_blue_fish_tea_kettle_03.jpg",
+          "original_file": "CPP01457_ig_4x5.jpg",
+          "dhash": "7dbd89178ecd609c",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p016": {
+      "product_id": "p016",
+      "label": "warli_art_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p016_warli_art_tea_kettle_01.jpg",
+          "original_file": "CPP01458_ig_4x5.jpg",
+          "dhash": "96367ccf264c6c98",
+          "angle_rank": 1
+        },
+        {
+          "file": "p016_warli_art_tea_kettle_02.jpg",
+          "original_file": "CPP01460_ig_4x5.jpg",
+          "dhash": "fcb58d9b96cd4898",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p017": {
+      "product_id": "p017",
+      "label": "pink_floral_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p017_pink_floral_tea_kettle_01.jpg",
+          "original_file": "CPP01463_ig_4x5.jpg",
+          "dhash": "b434ad9b06cc6c98",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p018": {
+      "product_id": "p018",
+      "label": "blue_floral_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p018_blue_floral_tea_kettle_01.jpg",
+          "original_file": "CPP01469_ig_4x5.jpg",
+          "dhash": "b4b5c99f9ecd609c",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p019": {
+      "product_id": "p019",
+      "label": "pink_pattern_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p019_pink_pattern_tea_kettle_01.jpg",
+          "original_file": "CPP01471_ig_4x5.jpg",
+          "dhash": "b434ad0b16cdc898",
+          "angle_rank": 1
+        },
+        {
+          "file": "p019_pink_pattern_tea_kettle_02.jpg",
+          "original_file": "CPP01473_ig_4x5.jpg",
+          "dhash": "b9b98b978fc9609c",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p020": {
+      "product_id": "p020",
+      "label": "orange_patterned_tea_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p020_orange_patterned_tea_kettle_01.jpg",
+          "original_file": "CPP01475_ig_4x5.jpg",
+          "dhash": "9634ec0ba64d6ccc",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p021": {
+      "product_id": "p021",
+      "label": "decorative_tea_kettles_night_vie",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p021_decorative_tea_kettles_night_vie_01.jpg",
+          "original_file": "CPP01479_ig_4x5.jpg",
+          "dhash": "3b8cb4b57458f8f0",
+          "angle_rank": 1
+        },
+        {
+          "file": "p021_decorative_tea_kettles_night_vie_02.jpg",
+          "original_file": "CPP01482_ig_4x5.jpg",
+          "dhash": "67e1c422edecf064",
+          "angle_rank": 2
+        },
+        {
+          "file": "p021_decorative_tea_kettles_night_vie_03.jpg",
+          "original_file": "CPP01483_ig_4x5.jpg",
+          "dhash": "171dce2eedfcf0ee",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p022": {
+      "product_id": "p022",
+      "label": "white_ganesha_idol",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p022_white_ganesha_idol_01.jpg",
+          "original_file": "CPP07767_ig_4x5.jpg",
+          "dhash": "04cce83c1819258c",
+          "angle_rank": 1
+        },
+        {
+          "file": "p022_white_ganesha_idol_02.jpg",
+          "original_file": "CPP07768_ig_4x5.jpg",
+          "dhash": "2598989aaac9d686",
+          "angle_rank": 2
+        },
+        {
+          "file": "p022_white_ganesha_idol_03.jpg",
+          "original_file": "CPP07769_ig_4x5.jpg",
+          "dhash": "1d4d2c3834a33a16",
+          "angle_rank": 3
+        },
+        {
+          "file": "p022_white_ganesha_idol_04.jpg",
+          "original_file": "CPP07770_ig_4x5.jpg",
+          "dhash": "8b1b190da7e6eef1",
+          "angle_rank": 4
+        },
+        {
+          "file": "p022_white_ganesha_idol_05.jpg",
+          "original_file": "CPP07772_ig_4x5.jpg",
+          "dhash": "8c9e9de50f8b2b43",
+          "angle_rank": 5
+        },
+        {
+          "file": "p022_white_ganesha_idol_06.jpg",
+          "original_file": "CPP07773_ig_4x5.jpg",
+          "dhash": "9c1c99e93e8b5b97",
+          "angle_rank": 6
+        },
+        {
+          "file": "p022_white_ganesha_idol_07.jpg",
+          "original_file": "CPP07774_ig_4x5.jpg",
+          "dhash": "a41c9e9c9e1e5fcf",
+          "angle_rank": 7
+        },
+        {
+          "file": "p022_white_ganesha_idol_08.jpg",
+          "original_file": "CPP07775_ig_4x5.jpg",
+          "dhash": "2c183d3a1c3c8e9e",
+          "angle_rank": 8
+        },
+        {
+          "file": "p022_white_ganesha_idol_09.jpg",
+          "original_file": "CPP07792_ig_4x5.jpg",
+          "dhash": "2d2d0ccd93478639",
+          "angle_rank": 9
+        },
+        {
+          "file": "p022_white_ganesha_idol_10.jpg",
+          "original_file": "CPP07793_ig_4x5.jpg",
+          "dhash": "d29aba34993342d9",
+          "angle_rank": 10
+        }
+      ]
+    },
+    "p023": {
+      "product_id": "p023",
+      "label": "white_wine_glass_decor",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p023_white_wine_glass_decor_01.jpg",
+          "original_file": "CPP07776_ig_4x5.jpg",
+          "dhash": "9e99ad860c2c733b",
+          "angle_rank": 1
+        },
+        {
+          "file": "p023_white_wine_glass_decor_02.jpg",
+          "original_file": "CPP07777_ig_4x5.jpg",
+          "dhash": "0d8d8d4e0c2c2f7b",
+          "angle_rank": 2
+        },
+        {
+          "file": "p023_white_wine_glass_decor_03.jpg",
+          "original_file": "CPP07778_ig_4x5.jpg",
+          "dhash": "130926268687ab99",
+          "angle_rank": 3
+        },
+        {
+          "file": "p023_white_wine_glass_decor_04.jpg",
+          "original_file": "CPP07779_ig_4x5.jpg",
+          "dhash": "93242767d2a3e7e3",
+          "angle_rank": 4
+        }
+      ]
+    },
+    "p024": {
+      "product_id": "p024",
+      "label": "goddess_durga_idol",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p024_goddess_durga_idol_01.jpg",
+          "original_file": "CPP07780_ig_4x5.jpg",
+          "dhash": "4dad0c0cbe9c8b3e",
+          "angle_rank": 1
+        },
+        {
+          "file": "p024_goddess_durga_idol_02.jpg",
+          "original_file": "CPP07781_ig_4x5.jpg",
+          "dhash": "268c0f4e9ecec53e",
+          "angle_rank": 2
+        },
+        {
+          "file": "p024_goddess_durga_idol_03.jpg",
+          "original_file": "CPP07782_ig_4x5.jpg",
+          "dhash": "2d261316263e1351",
+          "angle_rank": 3
+        },
+        {
+          "file": "p024_goddess_durga_idol_04.jpg",
+          "original_file": "CPP07825_ig_4x5.jpg",
+          "dhash": "131b8bcb4666726d",
+          "angle_rank": 4
+        },
+        {
+          "file": "p024_goddess_durga_idol_05.jpg",
+          "original_file": "CPP07826_ig_4x5.jpg",
+          "dhash": "0b0d1bc3cdc5d0c4",
+          "angle_rank": 5
+        },
+        {
+          "file": "p024_goddess_durga_idol_06.jpg",
+          "original_file": "CPP07827_ig_4x5.jpg",
+          "dhash": "4b0d874746e4f27e",
+          "angle_rank": 6
+        }
+      ]
+    },
+    "p025": {
+      "product_id": "p025",
+      "label": "tribal_art_photo_frames",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p025_tribal_art_photo_frames_01.jpg",
+          "original_file": "CPP07783_ig_4x5.jpg",
+          "dhash": "2726774969696924",
+          "angle_rank": 1
+        },
+        {
+          "file": "p025_tribal_art_photo_frames_02.jpg",
+          "original_file": "CPP07784_ig_4x5.jpg",
+          "dhash": "0f4c4c4ccccccc8c",
+          "angle_rank": 2
+        },
+        {
+          "file": "p025_tribal_art_photo_frames_03.jpg",
+          "original_file": "CPP07785_ig_4x5.jpg",
+          "dhash": "9b99cdec8c8e9696",
+          "angle_rank": 3
+        },
+        {
+          "file": "p025_tribal_art_photo_frames_04.jpg",
+          "original_file": "CPP07805_ig_4x5.jpg",
+          "dhash": "190d496a6ef0e8e8",
+          "angle_rank": 4
+        },
+        {
+          "file": "p025_tribal_art_photo_frames_05.jpg",
+          "original_file": "CPP07806_ig_4x5.jpg",
+          "dhash": "1919292d88b0f0e9",
+          "angle_rank": 5
+        },
+        {
+          "file": "p025_tribal_art_photo_frames_06.jpg",
+          "original_file": "CPP07807_ig_4x5.jpg",
+          "dhash": "9c8c4e4ef0f07074",
+          "angle_rank": 6
+        }
+      ]
+    },
+    "p026": {
+      "product_id": "p026",
+      "label": "little_krishna_statue",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p026_little_krishna_statue_01.jpg",
+          "original_file": "CPP07786_ig_4x5.jpg",
+          "dhash": "9b99c9c4a9697c18",
+          "angle_rank": 1
+        },
+        {
+          "file": "p026_little_krishna_statue_02.jpg",
+          "original_file": "CPP07787_ig_4x5.jpg",
+          "dhash": "9c998dccd949793a",
+          "angle_rank": 2
+        },
+        {
+          "file": "p026_little_krishna_statue_03.jpg",
+          "original_file": "CPP07799_ig_4x5.jpg",
+          "dhash": "4d495b1c9e96b46f",
+          "angle_rank": 3
+        },
+        {
+          "file": "p026_little_krishna_statue_04.jpg",
+          "original_file": "CPP07800_ig_4x5.jpg",
+          "dhash": "636c273f66478d19",
+          "angle_rank": 4
+        }
+      ]
+    },
+    "p027": {
+      "product_id": "p027",
+      "label": "lakshmi_ganesha_idols",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p027_lakshmi_ganesha_idols_01.jpg",
+          "original_file": "CPP07788_ig_4x5.jpg",
+          "dhash": "ccc6e686a6cf7162",
+          "angle_rank": 1
+        },
+        {
+          "file": "p027_lakshmi_ganesha_idols_02.jpg",
+          "original_file": "CPP07789_ig_4x5.jpg",
+          "dhash": "33321854c48949d8",
+          "angle_rank": 2
+        },
+        {
+          "file": "p027_lakshmi_ganesha_idols_03.jpg",
+          "original_file": "CPP07790_ig_4x5.jpg",
+          "dhash": "4d9b9a1c65e8ca4e",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p028": {
+      "product_id": "p028",
+      "label": "golden_temple_model",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p028_golden_temple_model_01.jpg",
+          "original_file": "CPP07791_ig_4x5.jpg",
+          "dhash": "9311193bc989b1b8",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p029": {
+      "product_id": "p029",
+      "label": "handpainted_wine_glass",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p029_handpainted_wine_glass_01.jpg",
+          "original_file": "CPP07794_ig_4x5.jpg",
+          "dhash": "9f4e4b9aa6e7c31b",
+          "angle_rank": 1
+        },
+        {
+          "file": "p029_handpainted_wine_glass_02.jpg",
+          "original_file": "CPP07795_ig_4x5.jpg",
+          "dhash": "9b1e165266c6e743",
+          "angle_rank": 2
+        },
+        {
+          "file": "p029_handpainted_wine_glass_03.jpg",
+          "original_file": "CPP07796_ig_4x5.jpg",
+          "dhash": "995e5656c6ccc706",
+          "angle_rank": 3
+        },
+        {
+          "file": "p029_handpainted_wine_glass_04.jpg",
+          "original_file": "CPP07819_ig_4x5.jpg",
+          "dhash": "1a9a0acdddd8fde5",
+          "angle_rank": 4
+        },
+        {
+          "file": "p029_handpainted_wine_glass_05.jpg",
+          "original_file": "CPP07820_ig_4x5.jpg",
+          "dhash": "1a9accccd8bcecc4",
+          "angle_rank": 5
+        }
+      ]
+    },
+    "p030": {
+      "product_id": "p030",
+      "label": "metal_bicycle_showpiece",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p030_metal_bicycle_showpiece_01.jpg",
+          "original_file": "CPP07797_ig_4x5.jpg",
+          "dhash": "4cccdd8d4c6c0c9c",
+          "angle_rank": 1
+        },
+        {
+          "file": "p030_metal_bicycle_showpiece_02.jpg",
+          "original_file": "CPP07798_ig_4x5.jpg",
+          "dhash": "99cd8d450e849e1f",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p031": {
+      "product_id": "p031",
+      "label": "skull_coffee_mug",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p031_skull_coffee_mug_01.jpg",
+          "original_file": "CPP07801_ig_4x5.jpg",
+          "dhash": "1d9dcc8e8e9e92b0",
+          "angle_rank": 1
+        },
+        {
+          "file": "p031_skull_coffee_mug_02.jpg",
+          "original_file": "CPP07802_ig_4x5.jpg",
+          "dhash": "1c4dcececfdeb1f0",
+          "angle_rank": 2
+        },
+        {
+          "file": "p031_skull_coffee_mug_03.jpg",
+          "original_file": "CPP07803_ig_4x5.jpg",
+          "dhash": "1939999c0d4cc8b9",
+          "angle_rank": 3
+        },
+        {
+          "file": "p031_skull_coffee_mug_04.jpg",
+          "original_file": "CPP07804_ig_4x5.jpg",
+          "dhash": "30381c9a9888a999",
+          "angle_rank": 4
+        }
+      ]
+    },
+    "p032": {
+      "product_id": "p032",
+      "label": "white_krishna_statue",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p032_white_krishna_statue_01.jpg",
+          "original_file": "CPP07808_ig_4x5.jpg",
+          "dhash": "191d19cbc9d3d3c1",
+          "angle_rank": 1
+        },
+        {
+          "file": "p032_white_krishna_statue_02.jpg",
+          "original_file": "CPP07809_ig_4x5.jpg",
+          "dhash": "0c8ce64767674672",
+          "angle_rank": 2
+        },
+        {
+          "file": "p032_white_krishna_statue_03.jpg",
+          "original_file": "CPP07810_ig_4x5.jpg",
+          "dhash": "39399393f3d3c3fb",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p033": {
+      "product_id": "p033",
+      "label": "green_lion_bust",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p033_green_lion_bust_01.jpg",
+          "original_file": "CPP07811_ig_4x5.jpg",
+          "dhash": "189c909a8ac0d2d2",
+          "angle_rank": 1
+        },
+        {
+          "file": "p033_green_lion_bust_02.jpg",
+          "original_file": "CPP07812_ig_4x5.jpg",
+          "dhash": "1c9cd89acdc0d2d3",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p034": {
+      "product_id": "p034",
+      "label": "leopard_head_bottle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p034_leopard_head_bottle_01.jpg",
+          "original_file": "CPP07813_ig_4x5.jpg",
+          "dhash": "4ccccf676fc3a7a7",
+          "angle_rank": 1
+        },
+        {
+          "file": "p034_leopard_head_bottle_02.jpg",
+          "original_file": "CPP07816_ig_4x5.jpg",
+          "dhash": "0646ee2f0a9b8f8f",
+          "angle_rank": 2
+        },
+        {
+          "file": "p034_leopard_head_bottle_03.jpg",
+          "original_file": "CPP07817_ig_4x5.jpg",
+          "dhash": "c9133b3e34333b38",
+          "angle_rank": 3
+        },
+        {
+          "file": "p034_leopard_head_bottle_04.jpg",
+          "original_file": "CPP07818_ig_4x5.jpg",
+          "dhash": "33133b39363a393a",
+          "angle_rank": 4
+        }
+      ]
+    },
+    "p035": {
+      "product_id": "p035",
+      "label": "gramophone_music_showpiece",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p035_gramophone_music_showpiece_01.jpg",
+          "original_file": "CPP07821_ig_4x5.jpg",
+          "dhash": "1729599b39192633",
+          "angle_rank": 1
+        },
+        {
+          "file": "p035_gramophone_music_showpiece_02.jpg",
+          "original_file": "CPP07822_ig_4x5.jpg",
+          "dhash": "1313114b9b3b23a6",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p036": {
+      "product_id": "p036",
+      "label": "hanuman_idol_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p036_hanuman_idol_figurine_01.jpg",
+          "original_file": "CPP07823_ig_4x5.jpg",
+          "dhash": "26264d4e6c6dfcf0",
+          "angle_rank": 1
+        },
+        {
+          "file": "p036_hanuman_idol_figurine_02.jpg",
+          "original_file": "CPP07824_ig_4x5.jpg",
+          "dhash": "13090d493939d9cb",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p037": {
+      "product_id": "p037",
+      "label": "painted_cow_showpiece",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p037_painted_cow_showpiece_01.jpg",
+          "original_file": "CPP07828_ig_4x5.jpg",
+          "dhash": "4d0d46444ccccc6c",
+          "angle_rank": 1
+        },
+        {
+          "file": "p037_painted_cow_showpiece_02.jpg",
+          "original_file": "CPP07829_ig_4x5.jpg",
+          "dhash": "199dd44c4d4e6c3c",
+          "angle_rank": 2
+        },
+        {
+          "file": "p037_painted_cow_showpiece_03.jpg",
+          "original_file": "CPP07830_ig_4x5.jpg",
+          "dhash": "131b8f44494c4c4c",
+          "angle_rank": 3
+        },
+        {
+          "file": "p037_painted_cow_showpiece_04.jpg",
+          "original_file": "CPP07831_ig_4x5.jpg",
+          "dhash": "b3978bd99e1e6c3c",
+          "angle_rank": 4
+        }
+      ]
+    },
+    "p038": {
+      "product_id": "p038",
+      "label": "skull_headphones_decor",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p038_skull_headphones_decor_01.jpg",
+          "original_file": "CPP07832_ig_4x5.jpg",
+          "dhash": "9d9e06e68f9fcfce",
+          "angle_rank": 1
+        },
+        {
+          "file": "p038_skull_headphones_decor_02.jpg",
+          "original_file": "CPP07836_ig_4x5.jpg",
+          "dhash": "0e964c0e9a9e9eb2",
+          "angle_rank": 2
+        },
+        {
+          "file": "p038_skull_headphones_decor_03.jpg",
+          "original_file": "CPP07833_ig_4x5.jpg",
+          "dhash": "393d2dccce9e0e0c",
+          "angle_rank": 3
+        },
+        {
+          "file": "p038_skull_headphones_decor_04.jpg",
+          "original_file": "CPP07834_ig_4x5.jpg",
+          "dhash": "191d9ccede9ece46",
+          "angle_rank": 4
+        },
+        {
+          "file": "p038_skull_headphones_decor_05.jpg",
+          "original_file": "CPP07835_ig_4x5.jpg",
+          "dhash": "06068ee7c5cfc7c0",
+          "angle_rank": 5
+        }
+      ]
+    },
+    "p039": {
+      "product_id": "p039",
+      "label": "ganesha_wall_plate",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p039_ganesha_wall_plate_01.jpg",
+          "original_file": "CPP07837_ig_4x5.jpg",
+          "dhash": "35383b83929293b2",
+          "angle_rank": 1
+        },
+        {
+          "file": "p039_ganesha_wall_plate_02.jpg",
+          "original_file": "CPP07838_ig_4x5.jpg",
+          "dhash": "6c5a1f8724a7a664",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p040": {
+      "product_id": "p040",
+      "label": "stone_mortar_pestle",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p040_stone_mortar_pestle_01.jpg",
+          "original_file": "CPP07839_ig_4x5.jpg",
+          "dhash": "078f3f4fcfde9626",
+          "angle_rank": 1
+        },
+        {
+          "file": "p040_stone_mortar_pestle_02.jpg",
+          "original_file": "CPP07840_ig_4x5.jpg",
+          "dhash": "8626861c6e6cc2d9",
+          "angle_rank": 2
+        },
+        {
+          "file": "p040_stone_mortar_pestle_03.jpg",
+          "original_file": "CPP07841_ig_4x5.jpg",
+          "dhash": "9da6460c0c4cccd2",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p041": {
+      "product_id": "p041",
+      "label": "floral_inlay_box",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p041_floral_inlay_box_01.jpg",
+          "original_file": "CPP07843_ig_4x5.jpg",
+          "dhash": "272d3d1b8f97cb4f",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p042": {
+      "product_id": "p042",
+      "label": "ganesha_shiva_idol",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p042_ganesha_shiva_idol_01.jpg",
+          "original_file": "CPP07844_ig_4x5.jpg",
+          "dhash": "9b1f46d6b63e7f60",
+          "angle_rank": 1
+        },
+        {
+          "file": "p042_ganesha_shiva_idol_02.jpg",
+          "original_file": "CPP07845_ig_4x5.jpg",
+          "dhash": "131f06ce9bbe2631",
+          "angle_rank": 2
+        },
+        {
+          "file": "p042_ganesha_shiva_idol_03.jpg",
+          "original_file": "CPP07846_ig_4x5.jpg",
+          "dhash": "8b0d4d84163e5e69",
+          "angle_rank": 3
+        },
+        {
+          "file": "p042_ganesha_shiva_idol_04.jpg",
+          "original_file": "CPP07847_ig_4x5.jpg",
+          "dhash": "369dcc465e56deec",
+          "angle_rank": 4
+        },
+        {
+          "file": "p042_ganesha_shiva_idol_05.jpg",
+          "original_file": "CPP07848_ig_4x5.jpg",
+          "dhash": "130fc6c32f7e466c",
+          "angle_rank": 5
+        }
+      ]
+    },
+    "p043": {
+      "product_id": "p043",
+      "label": "brass_telescope_model",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p043_brass_telescope_model_01.jpg",
+          "original_file": "CPP07849_ig_4x5.jpg",
+          "dhash": "9bdd96862726b434",
+          "angle_rank": 1
+        },
+        {
+          "file": "p043_brass_telescope_model_02.jpg",
+          "original_file": "CPP07850_ig_4x5.jpg",
+          "dhash": "1293753152528d66",
+          "angle_rank": 2
+        },
+        {
+          "file": "p043_brass_telescope_model_03.jpg",
+          "original_file": "CPP07851_ig_4x5.jpg",
+          "dhash": "99da393326253733",
+          "angle_rank": 3
+        },
+        {
+          "file": "p043_brass_telescope_model_04.jpg",
+          "original_file": "CPP07852_ig_4x5.jpg",
+          "dhash": "18da492b676733b3",
+          "angle_rank": 4
+        }
+      ]
+    },
+    "p044": {
+      "product_id": "p044",
+      "label": "buddha_bust_showpiece",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p044_buddha_bust_showpiece_01.jpg",
+          "original_file": "CPP07853_ig_4x5.jpg",
+          "dhash": "4e5c1d9dcccc8ccd",
+          "angle_rank": 1
+        },
+        {
+          "file": "p044_buddha_bust_showpiece_02.jpg",
+          "original_file": "CPP07854_ig_4x5.jpg",
+          "dhash": "4e4e0cdcc6eec6e4",
+          "angle_rank": 2
+        },
+        {
+          "file": "p044_buddha_bust_showpiece_03.jpg",
+          "original_file": "CPP07855_ig_4x5.jpg",
+          "dhash": "4d4d0c4cc8cecccc",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p045": {
+      "product_id": "p045",
+      "label": "india_map_clock",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p045_india_map_clock_01.jpg",
+          "original_file": "CPP07856_ig_4x5.jpg",
+          "dhash": "4c984d6676633318",
+          "angle_rank": 1
+        },
+        {
+          "file": "p045_india_map_clock_02.jpg",
+          "original_file": "CPP07857_ig_4x5.jpg",
+          "dhash": "4c0e4d4676633338",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p046": {
+      "product_id": "p046",
+      "label": "decorative_elephant_pair",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p046_decorative_elephant_pair_01.jpg",
+          "original_file": "CPP07858_ig_4x5.jpg",
+          "dhash": "33139bc966623333",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p047": {
+      "product_id": "p047",
+      "label": "white_storage_jar",
+      "status": "indexed",
+      "created_date": "2026-12-14",
+      "images": [
+        {
+          "file": "p047_white_storage_jar_01.jpg",
+          "original_file": "CPP07859_ig_4x5.jpg",
+          "dhash": "3337273636cce5e5",
+          "angle_rank": 1
+        },
+        {
+          "file": "p047_white_storage_jar_02.jpg",
+          "original_file": "CPP07860_ig_4x5.jpg",
+          "dhash": "33932737b6cccce5",
+          "angle_rank": 2
+        },
+        {
+          "file": "p047_white_storage_jar_03.jpg",
+          "original_file": "CPP07861_ig_4x5.jpg",
+          "dhash": "999b1b191b66e6f2",
+          "angle_rank": 3
+        }
+      ]
+    }
+  }
+}
