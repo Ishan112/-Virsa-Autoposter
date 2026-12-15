@@ -157,7 +157,7 @@
     "p009": {
       "product_id": "p009",
       "label": "lotus_flower_tealight_holder",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -250,7 +250,9 @@
           "dhash": "16178f2d76b6c93e",
           "angle_rank": 15
         }
-      ]
+      ],
+      "posted_date": "2026-12-15",
+      "media_id": "18132771092513414"
     },
     "p010": {
       "product_id": "p010",
@@ -1349,6 +1351,42 @@
           "original_file": "CPP07882_ig_4x5.jpg",
           "dhash": "c9f9f8d2e686c7f8",
           "angle_rank": 8
+        },
+        {
+          "file": "p046_decorative_elephant_pair_09.jpg",
+          "original_file": "PXL_20240712_135854371_ig_4x5.jpg",
+          "dhash": "c94d4dccb09292fc",
+          "angle_rank": 9
+        },
+        {
+          "file": "p046_decorative_elephant_pair_10.jpg",
+          "original_file": "PXL_20240712_135902445_ig_4x5.jpg",
+          "dhash": "73f39396dd5973e3",
+          "angle_rank": 10
+        },
+        {
+          "file": "p046_decorative_elephant_pair_11.jpg",
+          "original_file": "PXL_20240712_135934360_ig_4x5.jpg",
+          "dhash": "f3f72f0f979d99d7",
+          "angle_rank": 11
+        },
+        {
+          "file": "p046_decorative_elephant_pair_12.jpg",
+          "original_file": "PXL_20240712_140002867_ig_4x5.jpg",
+          "dhash": "88c9cf8f3266e6cc",
+          "angle_rank": 12
+        },
+        {
+          "file": "p046_decorative_elephant_pair_13.jpg",
+          "original_file": "PXL_20240712_140016519_ig_4x5.jpg",
+          "dhash": "fbf9c94b1bb3a7b2",
+          "angle_rank": 13
+        },
+        {
+          "file": "p046_decorative_elephant_pair_14.jpg",
+          "original_file": "PXL_20240712_140045698_ig_4x5.jpg",
+          "dhash": "d9f8d84d64b8596d",
+          "angle_rank": 14
         }
       ]
     },
@@ -1793,6 +1831,12 @@
           "original_file": "CPP07983_ig_4x5.jpg",
           "dhash": "191939b9b17979b1",
           "angle_rank": 6
+        },
+        {
+          "file": "p058_hanuman_idol_figurine_07.jpg",
+          "original_file": "CPP07995_ig_4x5.jpg",
+          "dhash": "5919191831292d3d",
+          "angle_rank": 7
         }
       ]
     },
@@ -1921,6 +1965,12 @@
           "original_file": "CPP07988_ig_4x5.jpg",
           "dhash": "1239b830f1e8eafc",
           "angle_rank": 3
+        },
+        {
+          "file": "p062_ganesha_bust_showpiece_04.jpg",
+          "original_file": "CPP07993_ig_4x5.jpg",
+          "dhash": "4e9d3a3c3c3c383e",
+          "angle_rank": 4
         }
       ]
     },
@@ -2122,6 +2172,210 @@
           "file": "p070_baby_krishna_figurine_01.jpg",
           "original_file": "CPP07992_ig_4x5.jpg",
           "dhash": "3979781958b83194",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p071": {
+      "product_id": "p071",
+      "label": "ram_parivar_set",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p071_ram_parivar_set_01.jpg",
+          "original_file": "CPP07994_ig_4x5.jpg",
+          "dhash": "66999b9b999b939b",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p072": {
+      "product_id": "p072",
+      "label": "decorative_deer_pair",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p072_decorative_deer_pair_01.jpg",
+          "original_file": "PXL_20240712_132252329_PORTRAIT_ig_4x5.jpg",
+          "dhash": "4959d8b3dbcfe614",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p073": {
+      "product_id": "p073",
+      "label": "meditating_buddha_statue",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p073_meditating_buddha_statue_01.jpg",
+          "original_file": "PXL_20240712_134551641_PORTRAIT_ig_4x5.jpg",
+          "dhash": "3379e0c2cae0e8f0",
+          "angle_rank": 1
+        },
+        {
+          "file": "p073_meditating_buddha_statue_02.jpg",
+          "original_file": "PXL_20240712_134611327_PORTRAIT_ig_4x5.jpg",
+          "dhash": "32301a92cc086224",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p074": {
+      "product_id": "p074",
+      "label": "astronaut_showpiece",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p074_astronaut_showpiece_01.jpg",
+          "original_file": "PXL_20240712_134622298_PORTRAIT_ig_4x5.jpg",
+          "dhash": "2686a7a6c666e6ee",
+          "angle_rank": 1
+        },
+        {
+          "file": "p074_astronaut_showpiece_02.jpg",
+          "original_file": "PXL_20240712_134652202_PORTRAIT_ig_4x5.jpg",
+          "dhash": "282c29307819a998",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p075": {
+      "product_id": "p075",
+      "label": "three_owls_showpiece",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p075_three_owls_showpiece_01.jpg",
+          "original_file": "PXL_20240712_135032402_PORTRAIT_ig_4x5.jpg",
+          "dhash": "99ca4e49c686339d",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p076": {
+      "product_id": "p076",
+      "label": "trishul_shiva_showpiece",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p076_trishul_shiva_showpiece_01.jpg",
+          "original_file": "PXL_20240712_135247136_PORTRAIT_ig_4x5.jpg",
+          "dhash": "9d6573a48179d3e2",
+          "angle_rank": 1
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_02.jpg",
+          "original_file": "PXL_20240712_135301658_PORTRAIT_ig_4x5.jpg",
+          "dhash": "329ab93dc3d7e318",
+          "angle_rank": 2
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_03.jpg",
+          "original_file": "PXL_20240712_135329456_PORTRAIT_ig_4x5.jpg",
+          "dhash": "26a7c503230b128c",
+          "angle_rank": 3
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_04.jpg",
+          "original_file": "PXL_20240712_135336061_ig_4x5.jpg",
+          "dhash": "d0d8a48686969bcc",
+          "angle_rank": 4
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_05.jpg",
+          "original_file": "PXL_20240712_135422258_ig_4x5.jpg",
+          "dhash": "7b61f8d944cccc6c",
+          "angle_rank": 5
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_06.jpg",
+          "original_file": "PXL_20240712_135429568_ig_4x5.jpg",
+          "dhash": "6c6664ccccbc387c",
+          "angle_rank": 6
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_07.jpg",
+          "original_file": "PXL_20240712_135515755_ig_4x5.jpg",
+          "dhash": "636766c68697439c",
+          "angle_rank": 7
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_08.jpg",
+          "original_file": "PXL_20240712_135529738_ig_4x5.jpg",
+          "dhash": "c4ccccac2e1e268e",
+          "angle_rank": 8
+        },
+        {
+          "file": "p076_trishul_shiva_showpiece_09.jpg",
+          "original_file": "PXL_20240712_135551748_ig_4x5.jpg",
+          "dhash": "c6c6ce9e8e973136",
+          "angle_rank": 9
+        }
+      ]
+    },
+    "p077": {
+      "product_id": "p077",
+      "label": "wooden_elephant_procession",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p077_wooden_elephant_procession_01.jpg",
+          "original_file": "PXL_20240712_140123825_ig_4x5.jpg",
+          "dhash": "36b49e1cc8e0f818",
+          "angle_rank": 1
+        },
+        {
+          "file": "p077_wooden_elephant_procession_02.jpg",
+          "original_file": "PXL_20240712_140134452_ig_4x5.jpg",
+          "dhash": "e70797138a66f0f4",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p078": {
+      "product_id": "p078",
+      "label": "hands_holding_hearts",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p078_hands_holding_hearts_01.jpg",
+          "original_file": "PXL_20240712_140300103_ig_4x5.jpg",
+          "dhash": "cc4c4cd87933d444",
+          "angle_rank": 1
+        },
+        {
+          "file": "p078_hands_holding_hearts_02.jpg",
+          "original_file": "PXL_20240712_140420555_ig_4x5.jpg",
+          "dhash": "a8a424e6e1f1c9c1",
+          "angle_rank": 2
+        },
+        {
+          "file": "p078_hands_holding_hearts_03.jpg",
+          "original_file": "PXL_20240712_140422597_ig_4x5.jpg",
+          "dhash": "eca6b6e6e0f0c8e9",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p079": {
+      "product_id": "p079",
+      "label": "stylish_woman_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p079_stylish_woman_figurine_01.jpg",
+          "original_file": "PXL_20240712_140610197_ig_4x5.jpg",
+          "dhash": "6c6c6eee860a42e6",
           "angle_rank": 1
         }
       ]

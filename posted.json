@@ -564,6 +564,131 @@
       "media_id": "18043966808673127",
       "post_type": "single",
       "carousel_index": 0
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_01.jpg",
+      "original_file": "CPP01417_ig_4x5.jpg",
+      "dhash": "4b1636b1e46df999",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_02.jpg",
+      "original_file": "CPP01418_ig_4x5.jpg",
+      "dhash": "28342e1ef0e07072",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_03.jpg",
+      "original_file": "CPP01419_ig_4x5.jpg",
+      "dhash": "bab6a74ff0f03031",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_04.jpg",
+      "original_file": "CPP01422_ig_4x5.jpg",
+      "dhash": "c8c8d9cdbf3f2f1e",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_05.jpg",
+      "original_file": "CPP01423_ig_4x5.jpg",
+      "dhash": "6dcc4c4f5f1f0f0f",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_06.jpg",
+      "original_file": "CPP01424_ig_4x5.jpg",
+      "dhash": "e4ec4c465e9f978f",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_07.jpg",
+      "original_file": "CPP01420_ig_4x5.jpg",
+      "dhash": "2348986c91936e8b",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_08.jpg",
+      "original_file": "CPP01421_ig_4x5.jpg",
+      "dhash": "0209026591060103",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_09.jpg",
+      "original_file": "CPP01425_ig_4x5.jpg",
+      "dhash": "1e878e2f16060c04",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_12.jpg",
+      "original_file": "CPP01428_ig_4x5.jpg",
+      "dhash": "1e178f0f1636090e",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_13.jpg",
+      "original_file": "CPP01431_ig_4x5.jpg",
+      "dhash": "16178f0d16960106",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p009",
+      "product_label": "lotus_flower_tealight_holder",
+      "file": "p009_lotus_flower_tealight_holder_14.jpg",
+      "original_file": "CPP01432_ig_4x5.jpg",
+      "dhash": "16170f2d16161106",
+      "date": "2026-12-15",
+      "media_id": "18132771092513414",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }
