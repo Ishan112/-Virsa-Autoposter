@@ -1,9 +1,9 @@
-"""Virsacart AI Autoposter — Strict Pre-Flight Pipeline:
+"""Virsacart AI Autoposter — Carousel-First + Strict Pre-Flight Pipeline:
 1. Completes ALL local & AI work FIRST (dedup, 30-image indexing, renaming, local image validation,
-   GitHub raw URL content-type/size pre-flight, and Gemini caption generation).
-2. Touches Meta Graph API ONLY at the very end once every single asset & caption is 100% verified,
-   preventing orphan/blocked containers permanently.
-3. Logs live Instagram profile media_count & cleans up posted/overflow images.
+   GitHub raw URL pre-flight, and Gemini caption generation).
+2. Prioritizes multi-photo Carousel products (2-5 images) first and holds 1-photo products
+   until the entire /images folder is 100% indexed (preventing split carousels).
+3. Touches Meta Graph API ONLY at the very end once every asset & caption is verified.
 """
 import os, sys, io, re, json, base64, time, datetime, urllib.parse
 import requests
@@ -207,6 +207,7 @@ def call_gemini_json(parts, timeout=180, temperature=0.05, max_tokens=8192):
 
 
 def index_next_30_images(state, catalog, today_iso):
+    """Returns (newly_renamed_set, remaining_unindexed_count)."""
     newly_renamed_this_run = set()
 
     for entry in state.get("posted", []):
@@ -262,10 +263,11 @@ def index_next_30_images(state, catalog, today_iso):
 
     if not unindexed_files:
         print("Catalog 100% indexed! Zero un-indexed images left.")
-        return newly_renamed_this_run
+        return newly_renamed_this_run, 0
 
     batch = unindexed_files[:INDEX_BATCH_SIZE]
-    print(f"Indexing & renaming calm batch of {len(batch)} image(s) ({len(unindexed_files) - len(batch)} remaining for future runs)...")
+    remaining_after_batch = len(unindexed_files) - len(batch)
+    print(f"Indexing & renaming calm batch of {len(batch)} image(s) ({remaining_after_batch} remaining for future runs)...")
 
     existing_nums = [
         int(pid[1:]) for pid in catalog.get("products", {}).keys()
@@ -383,7 +385,7 @@ def index_next_30_images(state, catalog, today_iso):
 
     save_json(INDEX_FILE, catalog)
     save_json(STATE, state)
-    return newly_renamed_this_run
+    return newly_renamed_this_run, remaining_after_batch
 
 
 def make_caption(image_paths):
@@ -608,7 +610,7 @@ def main():
     today_iso = today.isoformat()
 
     # 1A. Deduplicate, purge already-posted files, & index/rename next 30 images
-    newly_renamed = index_next_30_images(state, catalog, today_iso)
+    newly_renamed, remaining_unindexed = index_next_30_images(state, catalog, today_iso)
 
     # 1B. Check daily quota (fixed 2 posts per day)
     target = 2
@@ -622,13 +624,11 @@ def main():
         print(f"Daily target {target} posts reached ({unique_posts_today} posted today). Pre-flight complete; skipping Graph API.")
         return
 
-    # 1C. Select a pre-committed product & verify every image locally AND remotely
+    # 1C. Build candidate list prioritizing multi-photo Carousels (2-5 images) first
     posted_pids = {p.get("product_id") for p in state["posted"] if p.get("product_id")}
-    next_pid = None
-    next_files = []
+    candidates = []
 
-    for pid in sorted(catalog.get("products", {}).keys()):
-        pinfo = catalog["products"][pid]
+    for pid, pinfo in catalog.get("products", {}).items():
         if pid in posted_pids or pinfo.get("status") == "posted":
             continue
         existing_imgs = [
@@ -636,6 +636,19 @@ def main():
             if os.path.exists(os.path.join(IMG_DIR, im["file"]))
         ]
         if not existing_imgs:
+            continue
+        candidates.append((pid, existing_imgs))
+
+    # Sort: highest carousel count (capped at 5) first, then product ID order
+    candidates.sort(key=lambda item: (-min(len(item[1]), MAX_CAROUSEL_ITEMS), item[0]))
+
+    next_pid = None
+    next_files = []
+
+    for pid, existing_imgs in candidates:
+        # Hold 1-photo products until the entire /images folder is 100% indexed
+        if len(existing_imgs) == 1 and remaining_unindexed > 0:
+            print(f"Holding 1-photo product {pid} until remaining {remaining_unindexed} un-indexed images finish scanning...")
             continue
 
         top_5 = existing_imgs[:MAX_CAROUSEL_ITEMS]
@@ -657,7 +670,7 @@ def main():
             break
 
     if not next_pid:
-        print("No pre-committed verified product ready yet; newly indexed files will save cleanly for the next run.")
+        print("No pre-committed ready product yet (waiting for commit or full catalog scan); saving progress for next run.")
         return
 
     grouped_files = next_files[:MAX_CAROUSEL_ITEMS]
