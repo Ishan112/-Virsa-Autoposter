@@ -1,9 +1,9 @@
-"""Virsacart AI Autoposter — Calm 30-Image Batch Indexer + Commit-Safe Publisher:
-- Scans & renames ONLY 30 un-indexed images per run (zero Gemini free-tier 429 overload).
-- Immediately blocks & deletes duplicate dHash images during scan.
-- ONLY publishes products whose renamed files are ALREADY committed & live on GitHub,
-  eliminating Meta's 'Media download has failed (2207052)' error permanently.
-- Deletes all posted & extra angle (>5) images after publishing.
+"""Virsacart AI Autoposter — Strict Pre-Flight Pipeline:
+1. Completes ALL local & AI work FIRST (dedup, 30-image indexing, renaming, local image validation,
+   GitHub raw URL content-type/size pre-flight, and Gemini caption generation).
+2. Touches Meta Graph API ONLY at the very end once every single asset & caption is 100% verified,
+   preventing orphan/blocked containers permanently.
+3. Logs live Instagram profile media_count & cleans up posted/overflow images.
 """
 import os, sys, io, re, json, base64, time, datetime, urllib.parse
 import requests
@@ -98,10 +98,26 @@ def delete_image_file(fname, reason="processed"):
     return False
 
 
-def is_url_live(url):
+def verify_local_image(path):
+    try:
+        with Image.open(path) as img:
+            img.verify()
+        with Image.open(path) as img:
+            w, h = img.size
+            return w >= 200 and h >= 200
+    except Exception:
+        return False
+
+
+def is_url_ready_for_meta(url):
+    """Strict pre-flight check so Meta Graph API never fails mid-carousel."""
     try:
         r = requests.head(url, timeout=15, allow_redirects=True)
-        return r.status_code == 200
+        if r.status_code != 200:
+            return False
+        ctype = r.headers.get("Content-Type", "").lower()
+        clen = int(r.headers.get("Content-Length", "1024"))
+        return ("image" in ctype or "octet-stream" in ctype) and clen > 500
     except Exception:
         return False
 
@@ -451,6 +467,26 @@ def make_caption(image_paths):
         )
 
 
+def log_ig_profile_audit():
+    """Logs actual published grid posts vs Meta's cached media_count header."""
+    try:
+        r_prof = requests.get(
+            f"https://{HOST}/{GRAPH}/{IG_USER_ID}",
+            params={"fields": "username,media_count", "access_token": IG_TOKEN},
+            timeout=30
+        ).json()
+        r_media = requests.get(
+            f"https://{HOST}/{GRAPH}/{IG_USER_ID}/media",
+            params={"fields": "id", "limit": 100, "access_token": IG_TOKEN},
+            timeout=30
+        ).json()
+        live_grid_count = len(r_media.get("data", []))
+        cached_count = r_prof.get("media_count", "unknown")
+        print(f"IG Account Audit -> Live Published Grid Posts: {live_grid_count} | Meta Cached Header Count: {cached_count}")
+    except Exception as e:
+        print("IG audit info skipped:", e)
+
+
 def wait_for_container(cid):
     for _ in range(18):
         s = requests.get(
@@ -565,14 +601,17 @@ def publish_to_facebook_page(image_urls, caption):
 
 
 def main():
+    # === PHASE 1: COMPLETE ALL LOCAL, CATALOG, VALIDATION & CAPTION WORK FIRST ===
     state = load_json(STATE, {"posted": []})
     catalog = load_json(INDEX_FILE, {"products": {}})
     today = datetime.date.today()
     today_iso = today.isoformat()
 
+    # 1A. Deduplicate, purge already-posted files, & index/rename next 30 images
     newly_renamed = index_next_30_images(state, catalog, today_iso)
 
-    target = 2 + (today.toordinal() % 2)
+    # 1B. Check daily quota (fixed 2 posts per day)
+    target = 2
     todays_entries = [
         p for p in state["posted"]
         if p.get("date") == today_iso
@@ -580,9 +619,10 @@ def main():
     ]
     unique_posts_today = len({p.get("media_id", p.get("file")) for p in todays_entries})
     if unique_posts_today >= target:
-        print(f"Daily target {target} posts reached ({unique_posts_today} posted today). Renamed batch will save cleanly.")
+        print(f"Daily target {target} posts reached ({unique_posts_today} posted today). Pre-flight complete; skipping Graph API.")
         return
 
+    # 1C. Select a pre-committed product & verify every image locally AND remotely
     posted_pids = {p.get("product_id") for p in state["posted"] if p.get("product_id")}
     next_pid = None
     next_files = []
@@ -600,20 +640,24 @@ def main():
 
         top_5 = existing_imgs[:MAX_CAROUSEL_ITEMS]
         if any(f in newly_renamed for f in top_5):
-            print(f"Deferring {pid} until its newly renamed files are pushed to GitHub...")
+            print(f"Deferring {pid} until its newly renamed files are committed to GitHub...")
+            continue
+
+        if not all(verify_local_image(os.path.join(IMG_DIR, f)) for f in top_5):
+            print(f"Skipping {pid}: one or more local images failed integrity/dimension check.")
             continue
 
         urls_check = [
             f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMG_DIR}/{urllib.parse.quote(f)}"
             for f in top_5
         ]
-        if all(is_url_live(u) for u in urls_check):
+        if all(is_url_ready_for_meta(u) for u in urls_check):
             next_pid = pid
             next_files = existing_imgs
             break
 
     if not next_pid:
-        print("No pre-committed indexed product ready to post in this run; newly renamed files will be committed now for the next run!")
+        print("No pre-committed verified product ready yet; newly indexed files will save cleanly for the next run.")
         return
 
     grouped_files = next_files[:MAX_CAROUSEL_ITEMS]
@@ -627,8 +671,14 @@ def main():
         for f in grouped_files
     ]
 
+    # 1D. Generate & finalize AI caption BEFORE touching Graph API
     caption = make_caption(grouped_paths)
-    print(f"Publishing Product {next_pid} ({product_label}) -> {len(grouped_files)} posted, {len(overflow_files)} extra angles retired")
+    if not caption or len(caption.strip()) < 20:
+        raise RuntimeError("Pre-flight aborted before Graph API: caption validation failed.")
+
+    # === PHASE 2: ALL PRE-FLIGHT CHECKS PASSED -> NOW APPROACH GRAPH API ===
+    log_ig_profile_audit()
+    print(f"All pre-flight checks passed! Publishing Product {next_pid} ({product_label}) -> {len(grouped_files)} image(s)...")
 
     if len(image_urls) > 1:
         media_id = publish_carousel(image_urls, caption)
@@ -639,6 +689,7 @@ def main():
     if fb_post_id:
         print("Facebook Page post published:", fb_post_id)
 
+    # === PHASE 3: RECORD & CLEAN UP ===
     for idx, fname in enumerate(grouped_files):
         meta = img_meta_map.get(fname, {})
         entry = {
