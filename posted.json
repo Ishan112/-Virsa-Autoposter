@@ -553,6 +553,17 @@
       "media_id": "17982119732932917",
       "post_type": "single",
       "carousel_index": 0
+    },
+    {
+      "product_id": "p003",
+      "product_label": "buddha_showpiece_figurine",
+      "file": "p003_buddha_showpiece_figurine_01.jpg",
+      "original_file": "CPP01403_ig_4x5.jpg",
+      "dhash": "d134326397b6e769",
+      "date": "2026-12-15",
+      "media_id": "18043966808673127",
+      "post_type": "single",
+      "carousel_index": 0
     }
   ]
 }

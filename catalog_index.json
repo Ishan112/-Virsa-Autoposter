@@ -35,7 +35,7 @@
     "p003": {
       "product_id": "p003",
       "label": "buddha_showpiece_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -44,7 +44,9 @@
           "dhash": "d134326397b6e769",
           "angle_rank": 1
         }
-      ]
+      ],
+      "posted_date": "2026-12-15",
+      "media_id": "18043966808673127"
     },
     "p004": {
       "product_id": "p004",
@@ -1265,6 +1267,12 @@
           "original_file": "CPP07957_ig_4x5.jpg",
           "dhash": "2d2d4f1b5f4b9f9e",
           "angle_rank": 5
+        },
+        {
+          "file": "p044_buddha_bust_showpiece_06.jpg",
+          "original_file": "CPP07985_ig_4x5.jpg",
+          "dhash": "5212797c7c78f8fc",
+          "angle_rank": 6
         }
       ]
     },
@@ -1417,6 +1425,12 @@
           "original_file": "CPP07923_ig_4x5.jpg",
           "dhash": "0d1f63e3c2d2d3e1",
           "angle_rank": 7
+        },
+        {
+          "file": "p048_black_gold_idol_08.jpg",
+          "original_file": "CPP07981_ig_4x5.jpg",
+          "dhash": "0619786c64646c6c",
+          "angle_rank": 8
         }
       ]
     },
@@ -1457,6 +1471,12 @@
           "original_file": "CPP07886_ig_4x5.jpg",
           "dhash": "2727a6b5c98c9607",
           "angle_rank": 2
+        },
+        {
+          "file": "p050_white_monk_statue_03.jpg",
+          "original_file": "CPP07973_ig_4x5.jpg",
+          "dhash": "1a2f5b1a596c5878",
+          "angle_rank": 3
         }
       ]
     },
@@ -1495,6 +1515,12 @@
           "original_file": "CPP07925_ig_4x5.jpg",
           "dhash": "8e0e8b872f2b2b2e",
           "angle_rank": 5
+        },
+        {
+          "file": "p051_white_hanuman_idol_06.jpg",
+          "original_file": "CPP07986_ig_4x5.jpg",
+          "dhash": "091919b87926344c",
+          "angle_rank": 6
         }
       ]
     },
@@ -1515,6 +1541,24 @@
           "original_file": "CPP07891_ig_4x5.jpg",
           "dhash": "989998483606869e",
           "angle_rank": 2
+        },
+        {
+          "file": "p052_white_temple_model_03.jpg",
+          "original_file": "CPP07959_ig_4x5.jpg",
+          "dhash": "2b1f939d9e370f16",
+          "angle_rank": 3
+        },
+        {
+          "file": "p052_white_temple_model_04.jpg",
+          "original_file": "CPP07958_ig_4x5.jpg",
+          "dhash": "1a0d12430b3f2b0a",
+          "angle_rank": 4
+        },
+        {
+          "file": "p052_white_temple_model_05.jpg",
+          "original_file": "CPP07980_ig_4x5.jpg",
+          "dhash": "11292e3a242c0e24",
+          "angle_rank": 5
         }
       ]
     },
@@ -1547,6 +1591,18 @@
           "original_file": "CPP07939_ig_4x5.jpg",
           "dhash": "950a4d8f9e0e2e2e",
           "angle_rank": 4
+        },
+        {
+          "file": "p053_shiva_idol_figurine_05.jpg",
+          "original_file": "CPP07978_ig_4x5.jpg",
+          "dhash": "12250d899cac1c2e",
+          "angle_rank": 5
+        },
+        {
+          "file": "p053_shiva_idol_figurine_06.jpg",
+          "original_file": "CPP07984_ig_4x5.jpg",
+          "dhash": "2d4b1b1a98197636",
+          "angle_rank": 6
         }
       ]
     },
@@ -1567,6 +1623,12 @@
           "original_file": "CPP07895_ig_4x5.jpg",
           "dhash": "2666982e0dcccf8f",
           "angle_rank": 2
+        },
+        {
+          "file": "p054_swaminarayan_idol_figurine_03.jpg",
+          "original_file": "CPP07974_ig_4x5.jpg",
+          "dhash": "274d491d9d0c77f6",
+          "angle_rank": 3
         }
       ]
     },
@@ -1593,6 +1655,12 @@
           "original_file": "CPP07953_ig_4x5.jpg",
           "dhash": "a626264f8f0f1e7a",
           "angle_rank": 3
+        },
+        {
+          "file": "p055_buddha_idol_figurine_04.jpg",
+          "original_file": "CPP07979_ig_4x5.jpg",
+          "dhash": "2529084dac246c09",
+          "angle_rank": 4
         }
       ]
     },
@@ -1631,6 +1699,18 @@
           "original_file": "CPP07921_ig_4x5.jpg",
           "dhash": "797970d8d9d078e8",
           "angle_rank": 5
+        },
+        {
+          "file": "p056_durga_mata_idol_06.jpg",
+          "original_file": "CPP07982_ig_4x5.jpg",
+          "dhash": "195978f1f9f870d8",
+          "angle_rank": 6
+        },
+        {
+          "file": "p056_durga_mata_idol_07.jpg",
+          "original_file": "CPP07990_ig_4x5.jpg",
+          "dhash": "1378e8e8f0f4f0ec",
+          "angle_rank": 7
         }
       ]
     },
@@ -1657,6 +1737,18 @@
           "original_file": "CPP07917_ig_4x5.jpg",
           "dhash": "055b597874707978",
           "angle_rank": 3
+        },
+        {
+          "file": "p057_ganesha_idol_figurine_04.jpg",
+          "original_file": "CPP07977_ig_4x5.jpg",
+          "dhash": "0f5919181c1c1d4e",
+          "angle_rank": 4
+        },
+        {
+          "file": "p057_ganesha_idol_figurine_05.jpg",
+          "original_file": "CPP07989_ig_4x5.jpg",
+          "dhash": "0c1279696978f0b3",
+          "angle_rank": 5
         }
       ]
     },
@@ -1695,6 +1787,12 @@
           "original_file": "CPP07935_ig_4x5.jpg",
           "dhash": "364a5a9d9c991c9c",
           "angle_rank": 5
+        },
+        {
+          "file": "p058_hanuman_idol_figurine_06.jpg",
+          "original_file": "CPP07983_ig_4x5.jpg",
+          "dhash": "191939b9b17979b1",
+          "angle_rank": 6
         }
       ]
     },
@@ -1727,6 +1825,12 @@
           "original_file": "CPP07947_ig_4x5.jpg",
           "dhash": "39de297173537171",
           "angle_rank": 4
+        },
+        {
+          "file": "p059_lakshmi_ganesha_pair_05.jpg",
+          "original_file": "CPP07976_ig_4x5.jpg",
+          "dhash": "06256b42cfc3c16b",
+          "angle_rank": 5
         }
       ]
     },
@@ -1765,6 +1869,12 @@
           "original_file": "CPP07941_ig_4x5.jpg",
           "dhash": "0c300d4c4e1e9e0c",
           "angle_rank": 5
+        },
+        {
+          "file": "p060_swaminarayan_idol_figurine_06.jpg",
+          "original_file": "CPP07991_ig_4x5.jpg",
+          "dhash": "595839b0b47c7c7e",
+          "angle_rank": 6
         }
       ]
     },
@@ -1805,6 +1915,12 @@
           "original_file": "CPP07933_ig_4x5.jpg",
           "dhash": "8f334d9e9e8e1e1e",
           "angle_rank": 2
+        },
+        {
+          "file": "p062_ganesha_bust_showpiece_03.jpg",
+          "original_file": "CPP07988_ig_4x5.jpg",
+          "dhash": "1239b830f1e8eafc",
+          "angle_rank": 3
         }
       ]
     },
@@ -1825,6 +1941,24 @@
           "original_file": "CPP07937_ig_4x5.jpg",
           "dhash": "59a64e4e8e8e9e9e",
           "angle_rank": 2
+        },
+        {
+          "file": "p063_ram_idol_figurine_03.jpg",
+          "original_file": "CPP07963_ig_4x5.jpg",
+          "dhash": "b24dcdc9cdcd4d68",
+          "angle_rank": 3
+        },
+        {
+          "file": "p063_ram_idol_figurine_04.jpg",
+          "original_file": "CPP07964_ig_4x5.jpg",
+          "dhash": "32cdcdddcccd4ce9",
+          "angle_rank": 4
+        },
+        {
+          "file": "p063_ram_idol_figurine_05.jpg",
+          "original_file": "CPP07975_ig_4x5.jpg",
+          "dhash": "4f5a5a999c949119",
+          "angle_rank": 5
         }
       ]
     },
@@ -1845,6 +1979,12 @@
           "original_file": "CPP07943_ig_4x5.jpg",
           "dhash": "8854e7cece4ece8e",
           "angle_rank": 2
+        },
+        {
+          "file": "p064_hanuman_sitting_figurine_03.jpg",
+          "original_file": "CPP07987_ig_4x5.jpg",
+          "dhash": "0619591979392969",
+          "angle_rank": 3
         }
       ]
     },
@@ -1925,6 +2065,64 @@
           "original_file": "CPP07955_ig_4x5.jpg",
           "dhash": "344c9696cecbceca",
           "angle_rank": 2
+        },
+        {
+          "file": "p068_bal_gopal_figurine_03.jpg",
+          "original_file": "CPP07961_ig_4x5.jpg",
+          "dhash": "c5db999a97953b8c",
+          "angle_rank": 3
+        },
+        {
+          "file": "p068_bal_gopal_figurine_04.jpg",
+          "original_file": "CPP07960_ig_4x5.jpg",
+          "dhash": "661b183e36273a79",
+          "angle_rank": 4
+        },
+        {
+          "file": "p068_bal_gopal_figurine_05.jpg",
+          "original_file": "CPP07972_ig_4x5.jpg",
+          "dhash": "3bc661ece4f09cbc",
+          "angle_rank": 5
+        }
+      ]
+    },
+    "p069": {
+      "product_id": "p069",
+      "label": "family_jesus_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p069_family_jesus_figurine_01.jpg",
+          "original_file": "CPP07970_ig_4x5.jpg",
+          "dhash": "150a0e123a52646d",
+          "angle_rank": 1
+        },
+        {
+          "file": "p069_family_jesus_figurine_02.jpg",
+          "original_file": "CPP07969_ig_4x5.jpg",
+          "dhash": "090c123b7264ad39",
+          "angle_rank": 2
+        },
+        {
+          "file": "p069_family_jesus_figurine_03.jpg",
+          "original_file": "CPP07971_ig_4x5.jpg",
+          "dhash": "19143252646d393c",
+          "angle_rank": 3
+        }
+      ]
+    },
+    "p070": {
+      "product_id": "p070",
+      "label": "baby_krishna_figurine",
+      "status": "indexed",
+      "created_date": "2026-12-15",
+      "images": [
+        {
+          "file": "p070_baby_krishna_figurine_01.jpg",
+          "original_file": "CPP07992_ig_4x5.jpg",
+          "dhash": "3979781958b83194",
+          "angle_rank": 1
         }
       ]
     }
