@@ -473,7 +473,7 @@
     "p022": {
       "product_id": "p022",
       "label": "white_ganesha_idol",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -536,7 +536,9 @@
           "dhash": "d29aba34993342d9",
           "angle_rank": 10
         }
-      ]
+      ],
+      "posted_date": "2026-12-16",
+      "media_id": "18036581837881443"
     },
     "p023": {
       "product_id": "p023",
