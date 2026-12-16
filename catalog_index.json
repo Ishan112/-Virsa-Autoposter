@@ -575,7 +575,7 @@
     "p024": {
       "product_id": "p024",
       "label": "goddess_durga_idol",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -626,7 +626,9 @@
           "dhash": "830d1d1d9d9c2958",
           "angle_rank": 8
         }
-      ]
+      ],
+      "posted_date": "2026-12-16",
+      "media_id": "18655478539053061"
     },
     "p025": {
       "product_id": "p025",
