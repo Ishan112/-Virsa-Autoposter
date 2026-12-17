@@ -944,6 +944,61 @@
       "date": "2026-12-17",
       "media_id": "18037462196908268",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p029",
+      "product_label": "handpainted_wine_glass",
+      "file": "p029_handpainted_wine_glass_01.jpg",
+      "original_file": "CPP07794_ig_4x5.jpg",
+      "dhash": "9f4e4b9aa6e7c31b",
+      "date": "2026-12-17",
+      "media_id": "18061725749584520",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p029",
+      "product_label": "handpainted_wine_glass",
+      "file": "p029_handpainted_wine_glass_02.jpg",
+      "original_file": "CPP07795_ig_4x5.jpg",
+      "dhash": "9b1e165266c6e743",
+      "date": "2026-12-17",
+      "media_id": "18061725749584520",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p029",
+      "product_label": "handpainted_wine_glass",
+      "file": "p029_handpainted_wine_glass_03.jpg",
+      "original_file": "CPP07796_ig_4x5.jpg",
+      "dhash": "995e5656c6ccc706",
+      "date": "2026-12-17",
+      "media_id": "18061725749584520",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p029",
+      "product_label": "handpainted_wine_glass",
+      "file": "p029_handpainted_wine_glass_04.jpg",
+      "original_file": "CPP07819_ig_4x5.jpg",
+      "dhash": "1a9a0acdddd8fde5",
+      "date": "2026-12-17",
+      "media_id": "18061725749584520",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p029",
+      "product_label": "handpainted_wine_glass",
+      "file": "p029_handpainted_wine_glass_05.jpg",
+      "original_file": "CPP07820_ig_4x5.jpg",
+      "dhash": "1a9accccd8bcecc4",
+      "date": "2026-12-17",
+      "media_id": "18061725749584520",
+      "post_type": "carousel",
+      "carousel_index": 4
     }
   ]
 }

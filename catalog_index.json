@@ -763,7 +763,7 @@
     "p029": {
       "product_id": "p029",
       "label": "handpainted_wine_glass",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -796,7 +796,9 @@
           "dhash": "1a9accccd8bcecc4",
           "angle_rank": 5
         }
-      ]
+      ],
+      "posted_date": "2026-12-17",
+      "media_id": "18061725749584520"
     },
     "p030": {
       "product_id": "p030",
