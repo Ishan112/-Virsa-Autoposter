@@ -879,6 +879,71 @@
       "date": "2026-12-16",
       "media_id": "18655478539053061",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p025",
+      "product_label": "tribal_art_photo_frames",
+      "file": "p025_tribal_art_photo_frames_01.jpg",
+      "original_file": "CPP07783_ig_4x5.jpg",
+      "dhash": "2726774969696924",
+      "date": "2026-12-17",
+      "media_id": "18037462196908268",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p025",
+      "product_label": "tribal_art_photo_frames",
+      "file": "p025_tribal_art_photo_frames_02.jpg",
+      "original_file": "CPP07784_ig_4x5.jpg",
+      "dhash": "0f4c4c4ccccccc8c",
+      "date": "2026-12-17",
+      "media_id": "18037462196908268",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p025",
+      "product_label": "tribal_art_photo_frames",
+      "file": "p025_tribal_art_photo_frames_03.jpg",
+      "original_file": "CPP07785_ig_4x5.jpg",
+      "dhash": "9b99cdec8c8e9696",
+      "date": "2026-12-17",
+      "media_id": "18037462196908268",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p025",
+      "product_label": "tribal_art_photo_frames",
+      "file": "p025_tribal_art_photo_frames_04.jpg",
+      "original_file": "CPP07805_ig_4x5.jpg",
+      "dhash": "190d496a6ef0e8e8",
+      "date": "2026-12-17",
+      "media_id": "18037462196908268",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p025",
+      "product_label": "tribal_art_photo_frames",
+      "file": "p025_tribal_art_photo_frames_05.jpg",
+      "original_file": "CPP07806_ig_4x5.jpg",
+      "dhash": "1919292d88b0f0e9",
+      "date": "2026-12-17",
+      "media_id": "18037462196908268",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p025",
+      "product_label": "tribal_art_photo_frames",
+      "file": "p025_tribal_art_photo_frames_06.jpg",
+      "original_file": "CPP07807_ig_4x5.jpg",
+      "dhash": "9c8c4e4ef0f07074",
+      "date": "2026-12-17",
+      "media_id": "18037462196908268",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }

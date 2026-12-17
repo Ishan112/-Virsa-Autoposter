@@ -633,7 +633,7 @@
     "p025": {
       "product_id": "p025",
       "label": "tribal_art_photo_frames",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -672,7 +672,9 @@
           "dhash": "9c8c4e4ef0f07074",
           "angle_rank": 6
         }
-      ]
+      ],
+      "posted_date": "2026-12-17",
+      "media_id": "18037462196908268"
     },
     "p026": {
       "product_id": "p026",
