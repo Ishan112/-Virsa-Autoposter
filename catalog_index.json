@@ -855,7 +855,7 @@
     "p032": {
       "product_id": "p032",
       "label": "white_krishna_statue",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -888,7 +888,9 @@
           "dhash": "4c4ceecdcf4e4e0e",
           "angle_rank": 5
         }
-      ]
+      ],
+      "posted_date": "2026-12-18",
+      "media_id": "17908023189673749"
     },
     "p033": {
       "product_id": "p033",

@@ -999,6 +999,61 @@
       "media_id": "18061725749584520",
       "post_type": "carousel",
       "carousel_index": 4
+    },
+    {
+      "product_id": "p032",
+      "product_label": "white_krishna_statue",
+      "file": "p032_white_krishna_statue_01.jpg",
+      "original_file": "CPP07808_ig_4x5.jpg",
+      "dhash": "191d19cbc9d3d3c1",
+      "date": "2026-12-18",
+      "media_id": "17908023189673749",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p032",
+      "product_label": "white_krishna_statue",
+      "file": "p032_white_krishna_statue_02.jpg",
+      "original_file": "CPP07809_ig_4x5.jpg",
+      "dhash": "0c8ce64767674672",
+      "date": "2026-12-18",
+      "media_id": "17908023189673749",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p032",
+      "product_label": "white_krishna_statue",
+      "file": "p032_white_krishna_statue_03.jpg",
+      "original_file": "CPP07810_ig_4x5.jpg",
+      "dhash": "39399393f3d3c3fb",
+      "date": "2026-12-18",
+      "media_id": "17908023189673749",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p032",
+      "product_label": "white_krishna_statue",
+      "file": "p032_white_krishna_statue_04.jpg",
+      "original_file": "CPP07897_ig_4x5.jpg",
+      "dhash": "cc4e66cdcece4e4e",
+      "date": "2026-12-18",
+      "media_id": "17908023189673749",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p032",
+      "product_label": "white_krishna_statue",
+      "file": "p032_white_krishna_statue_05.jpg",
+      "original_file": "CPP07898_ig_4x5.jpg",
+      "dhash": "4c4ceecdcf4e4e0e",
+      "date": "2026-12-18",
+      "media_id": "17908023189673749",
+      "post_type": "carousel",
+      "carousel_index": 4
     }
   ]
 }
