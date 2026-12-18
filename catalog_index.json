@@ -915,7 +915,7 @@
     "p034": {
       "product_id": "p034",
       "label": "leopard_head_bottle",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -966,7 +966,9 @@
           "dhash": "0c34180e3f18dc99",
           "angle_rank": 8
         }
-      ]
+      ],
+      "posted_date": "2026-12-18",
+      "media_id": "18149548330587117"
     },
     "p035": {
       "product_id": "p035",
