@@ -1194,6 +1194,61 @@
       "media_id": "18476660176187997",
       "post_type": "carousel",
       "carousel_index": 4
+    },
+    {
+      "product_id": "p038",
+      "product_label": "skull_headphones_decor",
+      "file": "p038_skull_headphones_decor_01.jpg",
+      "original_file": "CPP07832_ig_4x5.jpg",
+      "dhash": "9d9e06e68f9fcfce",
+      "date": "2026-12-19",
+      "media_id": "17890868697504960",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p038",
+      "product_label": "skull_headphones_decor",
+      "file": "p038_skull_headphones_decor_02.jpg",
+      "original_file": "CPP07836_ig_4x5.jpg",
+      "dhash": "0e964c0e9a9e9eb2",
+      "date": "2026-12-19",
+      "media_id": "17890868697504960",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p038",
+      "product_label": "skull_headphones_decor",
+      "file": "p038_skull_headphones_decor_03.jpg",
+      "original_file": "CPP07833_ig_4x5.jpg",
+      "dhash": "393d2dccce9e0e0c",
+      "date": "2026-12-19",
+      "media_id": "17890868697504960",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p038",
+      "product_label": "skull_headphones_decor",
+      "file": "p038_skull_headphones_decor_04.jpg",
+      "original_file": "CPP07834_ig_4x5.jpg",
+      "dhash": "191d9ccede9ece46",
+      "date": "2026-12-19",
+      "media_id": "17890868697504960",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p038",
+      "product_label": "skull_headphones_decor",
+      "file": "p038_skull_headphones_decor_05.jpg",
+      "original_file": "CPP07835_ig_4x5.jpg",
+      "dhash": "06068ee7c5cfc7c0",
+      "date": "2026-12-19",
+      "media_id": "17890868697504960",
+      "post_type": "carousel",
+      "carousel_index": 4
     }
   ]
 }

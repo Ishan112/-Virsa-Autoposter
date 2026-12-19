@@ -1065,7 +1065,7 @@
     "p038": {
       "product_id": "p038",
       "label": "skull_headphones_decor",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1098,7 +1098,9 @@
           "dhash": "06068ee7c5cfc7c0",
           "angle_rank": 5
         }
-      ]
+      ],
+      "posted_date": "2026-12-19",
+      "media_id": "17890868697504960"
     },
     "p039": {
       "product_id": "p039",
