@@ -993,7 +993,7 @@
     "p036": {
       "product_id": "p036",
       "label": "hanuman_idol_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1026,7 +1026,9 @@
           "dhash": "4e4eccee4d4d4d8e",
           "angle_rank": 5
         }
-      ]
+      ],
+      "posted_date": "2026-12-19",
+      "media_id": "18476660176187997"
     },
     "p037": {
       "product_id": "p037",
