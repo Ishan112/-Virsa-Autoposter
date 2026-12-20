@@ -1255,7 +1255,7 @@
     "p044": {
       "product_id": "p044",
       "label": "buddha_bust_showpiece",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1294,7 +1294,9 @@
           "dhash": "5212797c7c78f8fc",
           "angle_rank": 6
         }
-      ]
+      ],
+      "posted_date": "2026-12-20",
+      "media_id": "18109573871375302"
     },
     "p045": {
       "product_id": "p045",
