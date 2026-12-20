@@ -1165,7 +1165,7 @@
     "p042": {
       "product_id": "p042",
       "label": "ganesha_shiva_idol",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1216,7 +1216,9 @@
           "dhash": "9d9d4dccceccddd9",
           "angle_rank": 8
         }
-      ]
+      ],
+      "posted_date": "2026-12-20",
+      "media_id": "17878986825639689"
     },
     "p043": {
       "product_id": "p043",
