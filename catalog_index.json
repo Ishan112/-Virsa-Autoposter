@@ -1321,7 +1321,7 @@
     "p046": {
       "product_id": "p046",
       "label": "decorative_elephant_pair",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1408,7 +1408,9 @@
           "dhash": "d9f8d84d64b8596d",
           "angle_rank": 14
         }
-      ]
+      ],
+      "posted_date": "2026-12-21",
+      "media_id": "18035274434747619"
     },
     "p047": {
       "product_id": "p047",
