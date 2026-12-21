@@ -1544,6 +1544,91 @@
       "date": "2026-12-21",
       "media_id": "18035274434747619",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_01.jpg",
+      "original_file": "CPP07862_ig_4x5.jpg",
+      "dhash": "9a9b9b1818383ce6",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_02.jpg",
+      "original_file": "CPP07863_ig_4x5.jpg",
+      "dhash": "9b9d19985a3e2c62",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_03.jpg",
+      "original_file": "CPP07864_ig_4x5.jpg",
+      "dhash": "8b2f2c2c30b39974",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_04.jpg",
+      "original_file": "CPP07865_ig_4x5.jpg",
+      "dhash": "090909020299b939",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_05.jpg",
+      "original_file": "CPP07866_ig_4x5.jpg",
+      "dhash": "0909090304183979",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_06.jpg",
+      "original_file": "CPP07922_ig_4x5.jpg",
+      "dhash": "051d73f9c1f2dbe9",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_07.jpg",
+      "original_file": "CPP07923_ig_4x5.jpg",
+      "dhash": "0d1f63e3c2d2d3e1",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p048",
+      "product_label": "black_gold_idol",
+      "file": "p048_black_gold_idol_08.jpg",
+      "original_file": "CPP07981_ig_4x5.jpg",
+      "dhash": "0619786c64646c6c",
+      "date": "2026-12-21",
+      "media_id": "17907602766376886",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }

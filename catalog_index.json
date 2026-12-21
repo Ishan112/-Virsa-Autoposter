@@ -1441,7 +1441,7 @@
     "p048": {
       "product_id": "p048",
       "label": "black_gold_idol",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1492,7 +1492,9 @@
           "dhash": "0619786c64646c6c",
           "angle_rank": 8
         }
-      ]
+      ],
+      "posted_date": "2026-12-21",
+      "media_id": "17907602766376886"
     },
     "p049": {
       "product_id": "p049",
