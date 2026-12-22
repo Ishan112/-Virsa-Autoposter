@@ -1539,6 +1539,66 @@
       "date": "2026-12-22",
       "media_id": "18474323896190815",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p052",
+      "product_label": "white_temple_model",
+      "file": "p052_white_temple_model_01.jpg",
+      "original_file": "CPP07890_ig_4x5.jpg",
+      "dhash": "063d0909309c9daa",
+      "color_sig": "686f716d74766a7072717879121417181e252730355957571010136064672531365b4a4429222286796f343333121114",
+      "date": "2026-12-22",
+      "media_id": "18357491044267907",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p052",
+      "product_label": "white_temple_model",
+      "file": "p052_white_temple_model_02.jpg",
+      "original_file": "CPP07891_ig_4x5.jpg",
+      "dhash": "989998483606869e",
+      "color_sig": "1b1a1b58372b1a16170f171b1512133821191008090e10150c0a0c13161a3e3f4109090c020204776b63968e87040507",
+      "date": "2026-12-22",
+      "media_id": "18357491044267907",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p052",
+      "product_label": "white_temple_model",
+      "file": "p052_white_temple_model_03.jpg",
+      "original_file": "CPP07959_ig_4x5.jpg",
+      "dhash": "2b1f939d9e370f16",
+      "color_sig": "16151723201f11101215141616161a908c882b292a0c0f13715e66eef0e7d2d1c6644c57875d64bd9595b28787784c56",
+      "date": "2026-12-22",
+      "media_id": "18357491044267907",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p052",
+      "product_label": "white_temple_model",
+      "file": "p052_white_temple_model_04.jpg",
+      "original_file": "CPP07958_ig_4x5.jpg",
+      "dhash": "1a0d12430b3f2b0a",
+      "color_sig": "1c1c1d1b1b1d1414151716180d11141111155b5a582d2f2f4a3637a9a095c0b5a9604d52905b4aa4837a9e7771886066",
+      "date": "2026-12-22",
+      "media_id": "18357491044267907",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p052",
+      "product_label": "white_temple_model",
+      "file": "p052_white_temple_model_05.jpg",
+      "original_file": "CPP07980_ig_4x5.jpg",
+      "dhash": "11292e3a242c0e24",
+      "color_sig": "beae97bbac94bfae96bcac95cec3b2bfbeb6c4b9a7cabda8e4d9c2d4d3c7bbbbafc2b59cb0a593b8ae9baea38e9f927c",
+      "date": "2026-12-22",
+      "media_id": "18357491044267907",
+      "post_type": "carousel",
+      "carousel_index": 4
     }
   ]
 }

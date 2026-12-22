@@ -1676,7 +1676,7 @@
     "p052": {
       "product_id": "p052",
       "label": "white_temple_model",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1714,7 +1714,9 @@
           "angle_rank": 5,
           "color_sig": "beae97bbac94bfae96bcac95cec3b2bfbeb6c4b9a7cabda8e4d9c2d4d3c7bbbbafc2b59cb0a593b8ae9baea38e9f927c"
         }
-      ]
+      ],
+      "posted_date": "2026-12-22",
+      "media_id": "18357491044267907"
     },
     "p053": {
       "product_id": "p053",
