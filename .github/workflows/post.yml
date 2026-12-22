@@ -20,18 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
-
       - name: Random posting delay (schedule runs only)
         if: github.event_name == 'schedule'
         run: |
           DELAY=$((RANDOM % 720 + 60))
           echo "Sleeping ${DELAY}s for natural posting cadence..."
           sleep $DELAY
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -141,7 +141,17 @@ jobs:
           [ -f catalog_index.json ] && cp catalog_index.json /tmp/catalog_latest.json || echo '{"products":{}}' > /tmp/catalog_latest.json
           cp post.py /tmp/post_latest.py
           cp .github/workflows/post.yml /tmp/yml_latest.yml
-          rm -rf /tmp/images_latest && cp -r images /tmp/images_latest
+          rm -rf /tmp/images_delta && mkdir -p /tmp/images_delta
+          git diff --no-renames -z --name-only --diff-filter=D HEAD -- images/ > /tmp/deleted_images.z
+          {
+            git diff --no-renames -z --name-only --diff-filter=AM HEAD -- images/
+            git ls-files -z --others --exclude-standard -- images/
+          } > /tmp/added_images.z
+          while IFS= read -r -d '' f; do
+            [ -f "$f" ] || continue
+            mkdir -p "/tmp/images_delta/$(dirname "$f")"
+            cp "$f" "/tmp/images_delta/$f"
+          done < /tmp/added_images.z
 
           git fetch origin "${GITHUB_REF_NAME}"
           git reset --hard "origin/${GITHUB_REF_NAME}"
@@ -149,7 +159,14 @@ jobs:
           cp /tmp/posted_latest.json posted.json
           cp /tmp/catalog_latest.json catalog_index.json
           cp /tmp/post_latest.py post.py
-          rm -rf images && cp -r /tmp/images_latest images
+
+          while IFS= read -r -d '' f; do
+            [ -n "$f" ] && rm -f -- "$f"
+          done < /tmp/deleted_images.z
+          if [ -d /tmp/images_delta/images ]; then
+            mkdir -p images
+            cp -a /tmp/images_delta/images/. images/
+          fi
 
           if [ "$HAS_PAT" = "true" ]; then
             cp /tmp/yml_latest.yml .github/workflows/post.yml

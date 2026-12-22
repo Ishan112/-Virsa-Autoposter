@@ -35,6 +35,7 @@ EXT = (".jpg", ".jpeg")
 MAX_CAROUSEL_ITEMS = 5
 INDEX_BATCH_SIZE = 30
 DUPLICATE_HAMMING_MAX = 3
+DUPLICATE_COLOR_MAD_MAX = 8.0
 SKU_PREFIX_RE = re.compile(r"^p(\d{3,})_([a-z0-9_]+)_(\d{2,})\.(jpg|jpeg)$", re.IGNORECASE)
 
 CORE_HASHTAGS = [
@@ -43,18 +44,48 @@ CORE_HASHTAGS = [
 ]
 
 
-def compute_dhash(path, hash_size=8):
-    img = ImageOps.exif_transpose(Image.open(path)).convert("L")
+def _center_crop(img, frac=0.2):
     w, h = img.size
-    img = img.crop((int(w * 0.2), int(h * 0.2), int(w * 0.8), int(h * 0.8)))
-    img = img.resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
-    pixels = list(img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata())
+    return img.crop((int(w * frac), int(h * frac), int(w * (1.0 - frac)), int(h * (1.0 - frac))))
+
+
+def compute_dhash(path, hash_size=8):
+    with Image.open(path) as raw:
+        img = ImageOps.exif_transpose(raw).convert("L")
+        img = _center_crop(img)
+        img = img.resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
+        pixels = list(img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata())
     bits = 0
     for row in range(hash_size):
         offset = row * (hash_size + 1)
         for col in range(hash_size):
             bits = (bits << 1) | (1 if pixels[offset + col] > pixels[offset + col + 1] else 0)
     return f"{bits:016x}"
+
+
+def compute_color_signature(path, grid_size=4):
+    """Compact 4x4 RGB center-crop signature (hex) to distinguish color variants with similar dHashes."""
+    with Image.open(path) as raw:
+        img = ImageOps.exif_transpose(raw).convert("RGB")
+        img = _center_crop(img).resize((grid_size, grid_size), Image.Resampling.LANCZOS)
+        pixels = list(img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata())
+    return bytes(c for rgb in pixels for c in rgb).hex()
+
+
+def color_sig_distance(hex1, hex2):
+    b1 = bytes.fromhex(hex1)
+    b2 = bytes.fromhex(hex2)
+    if len(b1) != len(b2) or not b1:
+        return float("inf")
+    return sum(abs(a - b) for a, b in zip(b1, b2)) / len(b1)
+
+
+def is_duplicate_match(h1, csig1, h2, csig2):
+    if hamming_distance(h1, h2) > DUPLICATE_HAMMING_MAX:
+        return False
+    if csig1 and csig2:
+        return color_sig_distance(csig1, csig2) <= DUPLICATE_COLOR_MAD_MAX
+    return True
 
 
 def hamming_distance(hex1, hex2):
@@ -210,35 +241,74 @@ def index_next_30_images(state, catalog, today_iso):
     """Returns (newly_renamed_set, remaining_unindexed_count)."""
     newly_renamed_this_run = set()
 
+    # Only auto-purge files that were actually posted or retired as extra angles.
+    # Never delete by filename solely because of a historical skipped_duplicate entry.
     for entry in state.get("posted", []):
+        if entry.get("post_type") == "skipped_duplicate":
+            continue
         f = entry.get("file")
         if f and os.path.exists(os.path.join(IMG_DIR, f)):
             delete_image_file(f, reason=entry.get("post_type", "already_logged"))
 
-    known_hashes = {}
+    # Keep separate reference lists:
+    # - finalized_entries: posted & skipped_extra_angle items (can block any file, including unposted SKUs)
+    # - active_indexed_entries: currently indexed unposted items (block unindexed uploads, never wipe each other out)
+    # skipped_duplicate entries are intentionally excluded so deleted duplicates can never delete their originals.
+    finalized_entries = []
     for entry in state.get("posted", []):
+        if entry.get("post_type") == "skipped_duplicate":
+            continue
         if entry.get("dhash"):
-            known_hashes[entry["dhash"]] = entry.get("file", "posted_item")
+            finalized_entries.append((
+                entry["dhash"],
+                entry.get("color_sig"),
+                entry.get("file", "posted_item"),
+            ))
+
+    active_indexed_entries = []
+    catalog_records_by_file = {}
+    file_aliases = {}
+    catalog_dirty = False
     for p_info in catalog.get("products", {}).values():
         for img_rec in p_info.get("images", []):
-            if img_rec.get("dhash"):
-                known_hashes[img_rec["dhash"]] = img_rec.get("file", "indexed_item")
+            fname_rec = img_rec.get("file", "indexed_item")
+            orig_rec = img_rec.get("original_file")
+            catalog_records_by_file[fname_rec] = img_rec
+            aliases = {fname_rec}
+            if orig_rec:
+                aliases.add(orig_rec)
+            file_aliases[fname_rec] = aliases
+            if img_rec.get("dhash") and p_info.get("status") != "posted":
+                active_indexed_entries.append((
+                    img_rec["dhash"],
+                    img_rec.get("color_sig"),
+                    fname_rec,
+                ))
 
     all_files = sorted(f for f in os.listdir(IMG_DIR) if f.lower().endswith(EXT))
+    sku_files = [f for f in all_files if SKU_PREFIX_RE.match(f)]
+    candidate_unindexed = [f for f in all_files if not SKU_PREFIX_RE.match(f)]
+
     unindexed_files = []
     file_hashes = {}
+    file_color_sigs = {}
+    accepted_entries = list(finalized_entries) + list(active_indexed_entries)
 
-    for fname in all_files:
+    # First pass: verify already-indexed SKU files only against finalized (posted/extra-angle) entries,
+    # and backfill missing color_sig values without touching Gemini.
+    for fname in sku_files:
         path = os.path.join(IMG_DIR, fname)
         try:
             h = compute_dhash(path)
+            csig = compute_color_signature(path)
         except Exception as e:
             print(f"Unreadable image skipped: {fname} ({e})")
             continue
 
+        self_aliases = file_aliases.get(fname, {fname})
         dup_of = None
-        for kh, kname in known_hashes.items():
-            if kname != fname and hamming_distance(h, kh) <= DUPLICATE_HAMMING_MAX:
+        for kh, kcsig, kname in finalized_entries:
+            if kname not in self_aliases and is_duplicate_match(h, csig, kh, kcsig):
                 dup_of = kname
                 break
 
@@ -247,6 +317,7 @@ def index_next_30_images(state, catalog, today_iso):
             state["posted"].append({
                 "file": fname,
                 "dhash": h,
+                "color_sig": csig,
                 "date": today_iso,
                 "post_type": "skipped_duplicate",
                 "duplicate_of": dup_of
@@ -255,10 +326,64 @@ def index_next_30_images(state, catalog, today_iso):
             continue
 
         file_hashes[fname] = h
-        if not SKU_PREFIX_RE.match(fname):
-            known_hashes[h] = fname
-            unindexed_files.append(fname)
+        file_color_sigs[fname] = csig
+        img_rec = catalog_records_by_file.get(fname)
+        if img_rec is not None:
+            if img_rec.get("color_sig") != csig:
+                img_rec["color_sig"] = csig
+                catalog_dirty = True
+        else:
+            accepted_entries.append((h, csig, fname))
 
+    # Refresh active_indexed_entries in accepted_entries with backfilled color_sigs.
+    accepted_entries = list(finalized_entries)
+    for fname in sku_files:
+        if fname in file_hashes:
+            accepted_entries.append((file_hashes[fname], file_color_sigs[fname], fname))
+    for p_info in catalog.get("products", {}).values():
+        if p_info.get("status") == "posted":
+            continue
+        for img_rec in p_info.get("images", []):
+            rf = img_rec.get("file")
+            if img_rec.get("dhash") and rf not in file_hashes:
+                accepted_entries.append((img_rec["dhash"], img_rec.get("color_sig"), rf or "indexed_item"))
+
+    # Second pass: scan unindexed uploads against finalized + active indexed + earlier accepted uploads.
+    for fname in candidate_unindexed:
+        path = os.path.join(IMG_DIR, fname)
+        try:
+            h = compute_dhash(path)
+            csig = compute_color_signature(path)
+        except Exception as e:
+            print(f"Unreadable image skipped: {fname} ({e})")
+            continue
+
+        dup_of = None
+        for kh, kcsig, kname in accepted_entries:
+            if kname != fname and is_duplicate_match(h, csig, kh, kcsig):
+                dup_of = kname
+                break
+
+        if dup_of:
+            print(f"Duplicate blocked & deleted during scan: {fname} == {dup_of}")
+            state["posted"].append({
+                "file": fname,
+                "dhash": h,
+                "color_sig": csig,
+                "date": today_iso,
+                "post_type": "skipped_duplicate",
+                "duplicate_of": dup_of
+            })
+            delete_image_file(fname, reason="duplicate_scan")
+            continue
+
+        file_hashes[fname] = h
+        file_color_sigs[fname] = csig
+        accepted_entries.append((h, csig, fname))
+        unindexed_files.append(fname)
+
+    if catalog_dirty:
+        save_json(INDEX_FILE, catalog)
     save_json(STATE, state)
 
     if not unindexed_files:
@@ -354,6 +479,7 @@ def index_next_30_images(state, catalog, today_iso):
                 "file": new_name,
                 "original_file": old_name,
                 "dhash": file_hashes.get(old_name, ""),
+                "color_sig": file_color_sigs.get(old_name, ""),
                 "angle_rank": seq_start + offset
             })
 
@@ -379,6 +505,7 @@ def index_next_30_images(state, catalog, today_iso):
                     "file": new_name,
                     "original_file": old_name,
                     "dhash": file_hashes.get(old_name, ""),
+                    "color_sig": file_color_sigs.get(old_name, ""),
                     "angle_rank": 1
                 }]
             }
@@ -705,12 +832,14 @@ def main():
     # === PHASE 3: RECORD & CLEAN UP ===
     for idx, fname in enumerate(grouped_files):
         meta = img_meta_map.get(fname, {})
+        img_path = os.path.join(IMG_DIR, fname)
         entry = {
             "product_id": next_pid,
             "product_label": product_label,
             "file": fname,
             "original_file": meta.get("original_file", fname),
-            "dhash": meta.get("dhash") or compute_dhash(os.path.join(IMG_DIR, fname)),
+            "dhash": meta.get("dhash") or compute_dhash(img_path),
+            "color_sig": meta.get("color_sig") or compute_color_signature(img_path),
             "date": today_iso,
             "media_id": media_id,
             "post_type": "carousel" if len(grouped_files) > 1 else "single",
@@ -723,12 +852,14 @@ def main():
 
     for fname in overflow_files:
         meta = img_meta_map.get(fname, {})
+        img_path = os.path.join(IMG_DIR, fname)
         state["posted"].append({
             "product_id": next_pid,
             "product_label": product_label,
             "file": fname,
             "original_file": meta.get("original_file", fname),
-            "dhash": meta.get("dhash") or compute_dhash(os.path.join(IMG_DIR, fname)),
+            "dhash": meta.get("dhash") or compute_dhash(img_path),
+            "color_sig": meta.get("color_sig") or compute_color_signature(img_path),
             "date": today_iso,
             "media_id": media_id,
             "post_type": "skipped_extra_angle"
