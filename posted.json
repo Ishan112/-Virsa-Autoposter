@@ -1468,6 +1468,77 @@
       "date": "2026-12-21",
       "media_id": "17907602766376886",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p051",
+      "product_label": "white_hanuman_idol",
+      "file": "p051_white_hanuman_idol_01.jpg",
+      "original_file": "CPP07887_ig_4x5.jpg",
+      "dhash": "4c4cecb3af4c4e0f",
+      "color_sig": "222c31583b3346302b0d161e16171d1210161513191212190408102e2a2c403736050a1517161c756864968984101524",
+      "date": "2026-12-22",
+      "media_id": "18474323896190815",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p051",
+      "product_label": "white_hanuman_idol",
+      "file": "p051_white_hanuman_idol_02.jpg",
+      "original_file": "CPP07888_ig_4x5.jpg",
+      "dhash": "4c4cb2932d4c4e0f",
+      "color_sig": "21292c3b261f331f1a0b1215100f120e0b0d0c0a0c0e0b0d030509352e2a57483e0001051a131376635b95847c120f11",
+      "date": "2026-12-22",
+      "media_id": "18474323896190815",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p051",
+      "product_label": "white_hanuman_idol",
+      "file": "p051_white_hanuman_idol_03.jpg",
+      "original_file": "CPP07889_ig_4x5.jpg",
+      "dhash": "494c4c6ccdcc0f17",
+      "color_sig": "101b1e65473d402e2b0711150f1215472f263e2923090d1205050d5a4f4669594d00010923191a96867d9a8d86221a1d",
+      "date": "2026-12-22",
+      "media_id": "18474323896190815",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p051",
+      "product_label": "white_hanuman_idol",
+      "file": "p051_white_hanuman_idol_04.jpg",
+      "original_file": "CPP07924_ig_4x5.jpg",
+      "dhash": "8e0f8b8f2f2b2a2f",
+      "color_sig": "11273c728275a2aeb2283f5a192c3d7d8774b7bbb94252682938439d9983bebcba4c57693e454ba297838a8a8f44414a",
+      "date": "2026-12-22",
+      "media_id": "18474323896190815",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p051",
+      "product_label": "white_hanuman_idol",
+      "file": "p051_white_hanuman_idol_05.jpg",
+      "original_file": "CPP07925_ig_4x5.jpg",
+      "dhash": "8e0e8b872f2b2b2e",
+      "color_sig": "0c14146b7964a0a9a7242c2e121716737c63b3b6b13d3e3f1f211c918e74bab7b2464647343028988d758584823f3733",
+      "date": "2026-12-22",
+      "media_id": "18474323896190815",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p051",
+      "product_label": "white_hanuman_idol",
+      "file": "p051_white_hanuman_idol_06.jpg",
+      "original_file": "CPP07986_ig_4x5.jpg",
+      "dhash": "091919b87926344c",
+      "color_sig": "b7a78dbbaa92917c67b1a086cdc0abc0a891917059bfb29ec5b8a8b8aa9eaa9d93c5b8a5b1a396b0a396a79f98afa391",
+      "date": "2026-12-22",
+      "media_id": "18474323896190815",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }

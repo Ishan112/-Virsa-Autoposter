@@ -58,25 +58,29 @@
           "file": "p004_warli_art_wall_painting_01.jpg",
           "original_file": "CPP01404_ig_4x5.jpg",
           "dhash": "e360d813379be4f4",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "7c736b483833836d61b7a183583d305b483465443a684c3e5935265148455944474d3431836d5238151333100f4d4040"
         },
         {
           "file": "p004_warli_art_wall_painting_02.jpg",
           "original_file": "CPP01405_ig_4x5.jpg",
           "dhash": "636092133791e4f4",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "746a6346362f836e62b39d80573b2c5f4d3b6f5350674d405e3c2e4e444159464a4f3a36866f53361110330e0f4c4243"
         },
         {
           "file": "p004_warli_art_wall_painting_03.jpg",
           "original_file": "CPP01406_ig_4x5.jpg",
           "dhash": "6b65d813379be4ec",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "796f674b3e38796358b7a285563c2f614c39694a406e54485e3d2e5449455b474a533c3a8d795b3d1b182d0d0c4c4342"
         },
         {
           "file": "p004_warli_art_wall_painting_04.jpg",
           "original_file": "CPP01407_ig_4x5.jpg",
           "dhash": "636990134733c1cc",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "72665e463530897466b9a07f593d2f5c49396847436e584958352a4c48465d43484536346e58413310102d1210585455"
         }
       ]
     },
@@ -90,19 +94,22 @@
           "file": "p005_warli_art_wall_painting_01.jpg",
           "original_file": "CPP01408_ig_4x5.jpg",
           "dhash": "236102360f2bece4",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "847b70504441827168b79e7c6456318d74258a74356c5d4253471f96791c8a702041392786735b36151c250813544b4d"
         },
         {
           "file": "p005_warli_art_wall_painting_02.jpg",
           "original_file": "CPP01409_ig_4x5.jpg",
           "dhash": "63e4122e0f2bec64",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "80766a4c423a7b6c63ae9574645629a08529968039685b3f5a4d258a6f1d816a23453c2a85715c2f0c1a2206155d5250"
         },
         {
           "file": "p005_warli_art_wall_painting_03.jpg",
           "original_file": "CPP01410_ig_4x5.jpg",
           "dhash": "2361a62a2f2be06c",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "8f867a5d514e7e6d65bca5846759398771288b77427160445447209d801f977d294e442a837058381b1c260e134d413e"
         }
       ]
     },
@@ -116,7 +123,8 @@
           "file": "p006_birds_art_wall_painting_01.jpg",
           "original_file": "CPP01411_ig_4x5.jpg",
           "dhash": "2361460a4b0b6cec",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "89807859484d8c7a74c0a8874365954983b2528ac064687a325c8b4d8eb64e8cb93343657f6f6234182b250c214e4549"
         }
       ]
     },
@@ -130,13 +138,15 @@
           "file": "p007_tribal_art_wall_painting_01.jpg",
           "original_file": "CPP01412_ig_4x5.jpg",
           "dhash": "a36286231ba16ce4",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "7e7c6c565648767262b3a785435c42507a54577e5a5d6e4b4357394666434866453b4c3b947e613d171d290711514b50"
         },
         {
           "file": "p007_tribal_art_wall_painting_02.jpg",
           "original_file": "CPP01413_ig_4x5.jpg",
           "dhash": "a3638602330768e4",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "8884755f574d8d8372c2b28e4c674b5278575c7e5e6e75503b59384e744d4f744d3e4e3c81705535191b2a13194c4747"
         }
       ]
     },
@@ -150,7 +160,8 @@
           "file": "p008_ganesha_idol_figurine_01.jpg",
           "original_file": "CPP01414_ig_4x5.jpg",
           "dhash": "f2f2d849796868d4",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "d29d26ca7f17c37515c2891ce1ae3bdf9f2fd88e21db9f32a26b18c55310b54e0fbb7a1ac69127b67111bc760fca8b20"
         }
       ]
     },
@@ -264,7 +275,8 @@
           "file": "p010_handpainted_kettle_decor_01.jpg",
           "original_file": "CPP01435_ig_4x5.jpg",
           "dhash": "da9a74472b9a9696",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "87877ba29a87563d24483a29bbad96d7bca18575633529187f80649ca680b0937172602a1b23192e531f6757363d3a17"
         }
       ]
     },
@@ -278,13 +290,15 @@
           "file": "p011_handpainted_blue_kettle_01.jpg",
           "original_file": "CPP01439_ig_4x5.jpg",
           "dhash": "9634bc8f0b16c48e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "9d9d9290826f3f29145b5546c6b493c7bba8685b4b493c287b7080a79ea0b19e7e6d5c271116244d47325748372f3617"
         },
         {
           "file": "p011_handpainted_blue_kettle_02.jpg",
           "original_file": "CPP01441_ig_4x5.jpg",
           "dhash": "ede9ab979fcce09e",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "766d7d533d415f432586795f858378bbac98b399786b5b40757764989ea88d8a776354221a1e171c200f1e2729393e1c"
         }
       ]
     },
@@ -298,7 +312,8 @@
           "file": "p012_handpainted_blue_kettle_01.jpg",
           "original_file": "CPP01445_ig_4x5.jpg",
           "dhash": "a9692d971ecce01e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "a38b6378582f583d267c6b4c7a684abaa98cb89d7c6350335f5337929498867f68645321181a121b1c081b201e393b18"
         }
       ]
     },
@@ -312,13 +327,15 @@
           "file": "p013_handpainted_pink_kettle_01.jpg",
           "original_file": "CPP01446_ig_4x5.jpg",
           "dhash": "b43cad0f47cccc9c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "afa69089745b3f2917665f4cb69a7dd2baa193856e56422777785c9b8a7cc2a87e6f5d27161e19333620443b275b5b05"
         },
         {
           "file": "p013_handpainted_pink_kettle_02.jpg",
           "original_file": "CPP01448_ig_4x5.jpg",
           "dhash": "a92969939ecd609c",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "b49a807c634b5b4229837354807a62b8ab8eb89e7d68573c6256348d929a918c7a6957201f241e1519111c212368640c"
         }
       ]
     },
@@ -332,7 +349,8 @@
           "file": "p014_yellow_floral_tea_kettle_01.jpg",
           "original_file": "CPP01452_ig_4x5.jpg",
           "dhash": "b434ec8b0ecc6c98",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "8f856d81694c3f2713554c37ae9170c2b19c71614e45341db39430b09e82a9927166561f443f0e59472135291d595b06"
         }
       ]
     },
@@ -346,19 +364,22 @@
           "file": "p015_blue_fish_tea_kettle_01.jpg",
           "original_file": "CPP01455_ig_4x5.jpg",
           "dhash": "c969eb9b064dc898",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "8a836d553b224c32187e6f4eb796679782679782656f5c3f947548a99176ac96726757221d1f204f3d223126195e5e06"
         },
         {
           "file": "p015_blue_fish_tea_kettle_02.jpg",
           "original_file": "CPP01456_ig_4x5.jpg",
           "dhash": "7d95cd178ecd609c",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "8d81717c62455b412a857456767367bbb19ec5af9577664b706c4e8a909999978a6857232025201518101a1f2166620e"
         },
         {
           "file": "p015_blue_fish_tea_kettle_03.jpg",
           "original_file": "CPP01457_ig_4x5.jpg",
           "dhash": "7dbd89178ecd609c",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "9085717a5d3f5b422b877556767368beb29dc5b0967464496f6b4c898f9896948767572220252015180f191e2066620e"
         }
       ]
     },
@@ -372,13 +393,15 @@
           "file": "p016_warli_art_tea_kettle_01.jpg",
           "original_file": "CPP01458_ig_4x5.jpg",
           "dhash": "96367ccf264c6c98",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "90918695867055391f4c4535beac8fcec3b27c6f613a2b17ad9665ac997ead9b7d67551b2930295d4e2f44382a565905"
         },
         {
           "file": "p016_warli_art_tea_kettle_02.jpg",
           "original_file": "CPP01460_ig_4x5.jpg",
           "dhash": "fcb58d9b96cd4898",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "bfa971957b565d42286f62488a8675d4cfc1c3b4a36c5639757862b0afb1baab8e695b251c231e6c5434312b1e5a5c07"
         }
       ]
     },
@@ -392,7 +415,8 @@
           "file": "p017_pink_floral_tea_kettle_01.jpg",
           "original_file": "CPP01463_ig_4x5.jpg",
           "dhash": "b434ad9b06cc6c98",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "9f9e938777623f281265604fbead8dc8bba87e705f5a4c35ba8074ae8e81b4a282705f27392b2f5d48304235245b5d05"
         }
       ]
     },
@@ -406,7 +430,8 @@
           "file": "p018_blue_floral_tea_kettle_01.jpg",
           "original_file": "CPP01469_ig_4x5.jpg",
           "dhash": "b4b5c99f9ecd609c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "716f71987d596649327e6f54807b6bd0bca1c3b09471604472745f848a9589856e61531b21261f1519111c222365640d"
         }
       ]
     },
@@ -420,13 +445,15 @@
           "file": "p019_pink_pattern_tea_kettle_01.jpg",
           "original_file": "CPP01471_ig_4x5.jpg",
           "dhash": "b434ad0b16cdc898",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "aba5958d7e6a442b16625b4ab9a37ccdbb9c81715d54452d77604ca3927ca89570695820171d1c51452e3a33265c5e05"
         },
         {
           "file": "p019_pink_pattern_tea_kettle_02.jpg",
           "original_file": "CPP01473_ig_4x5.jpg",
           "dhash": "b9b98b978fc9609c",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "8d715d8061415d45307f6c4c838070d5c7b2c7b1966d5b406c6a5585899487816a5d4f1821262014170e1a201f68670e"
         }
       ]
     },
@@ -440,7 +467,8 @@
           "file": "p020_orange_patterned_tea_kettle_01.jpg",
           "original_file": "CPP01475_ig_4x5.jpg",
           "dhash": "9634ec0ba64d6ccc",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "9d9c90998a75442b15575040bfae91ccc0ae8375644e3f28b37545aa8675a395776b5a202f22185a4427423929585a04"
         }
       ]
     },
@@ -454,19 +482,22 @@
           "file": "p021_decorative_tea_kettles_night_vie_01.jpg",
           "original_file": "CPP01479_ig_4x5.jpg",
           "dhash": "3b8cb4b57458f8f0",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "2a1b032a1a032618032416031d12041f13041d11031a1104593005361d04110b032f1d055d3405381f03160d01331c07"
         },
         {
           "file": "p021_decorative_tea_kettles_night_vie_02.jpg",
           "original_file": "CPP01482_ig_4x5.jpg",
           "dhash": "67e1c422edecf064",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "2013041c11031f13031e1202150d04170d03180e02140c034e29042516051f120538280a533007261603221103412d12"
         },
         {
           "file": "p021_decorative_tea_kettles_night_vie_03.jpg",
           "original_file": "CPP01483_ig_4x5.jpg",
           "dhash": "171dce2eedfcf0ee",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "422d09462e09402a063b26053120093a25083824062b1f0786510a4b300b3e260a5f451186560e4b2f0840240666461d"
         }
       ]
     },
@@ -550,25 +581,29 @@
           "file": "p023_white_wine_glass_decor_01.jpg",
           "original_file": "CPP07776_ig_4x5.jpg",
           "dhash": "9e99ad860c2c733b",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "4f646f9aa2a34d575d374b55394d54948b83947d752f33372f445f6f86b67b717f2a22254d5068143e960b348b212849"
         },
         {
           "file": "p023_white_wine_glass_decor_02.jpg",
           "original_file": "CPP07777_ig_4x5.jpg",
           "dhash": "0d8d8d4e0c2c2f7b",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "4156628c97995b676b2b3e4728383e6a59507458532e363a3e44528291b6a38a842d242547516f436aba4c58821c1f39"
         },
         {
           "file": "p023_white_wine_glass_decor_03.jpg",
           "original_file": "CPP07778_ig_4x5.jpg",
           "dhash": "130926268687ab99",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "353f473f515d6e717380898b1d2329494645aa867f4d4040504a4b6c7fa3ccbab8523a373e3b3a3a599a3d589631467c"
         },
         {
           "file": "p023_white_wine_glass_decor_04.jpg",
           "original_file": "CPP07779_ig_4x5.jpg",
           "dhash": "93242767d2a3e7e3",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "414f575560678f7e7c5d657c7e7c84786f6fb082735849563b52912b5aa86580b8523c3a1b4193173c8a2764cc284d9a"
         }
       ]
     },
@@ -686,25 +721,29 @@
           "file": "p026_little_krishna_statue_01.jpg",
           "original_file": "CPP07786_ig_4x5.jpg",
           "dhash": "9b99c9c4a9697c18",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "000208060909050909040a0a00020703020205040403070701030a01030a0303030c1011010513000514010206060708"
         },
         {
           "file": "p026_little_krishna_statue_02.jpg",
           "original_file": "CPP07787_ig_4x5.jpg",
           "dhash": "9c998dccd949793a",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1130706e75773f464725333907246260433c523832142227103583323c6d513b3267625f1b459b0f3d9c272d4d564a53"
         },
         {
           "file": "p026_little_krishna_statue_03.jpg",
           "original_file": "CPP07799_ig_4x5.jpg",
           "dhash": "4d495b1c9e96b46f",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "2632387c584a5f40341d24281648975673b33e2b291c1c28173c8b7d7d87544e58081f5b1828561e2d57192956091c4a"
         },
         {
           "file": "p026_little_krishna_statue_04.jpg",
           "original_file": "CPP07800_ig_4x5.jpg",
           "dhash": "636c273f66478d19",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "23354038373a5544402b2f31635c56a78a709f6e5b422c24544f63434e704a4f7521243d121e3f0c3080092d7b13398a"
         }
       ]
     },
@@ -718,19 +757,22 @@
           "file": "p027_lakshmi_ganesha_idols_01.jpg",
           "original_file": "CPP07788_ig_4x5.jpg",
           "dhash": "ccc6e686a6cf7162",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "593c315d605f80635a2c282949454e1c335e8c686541291e4259852e54a1796d6c2b232d20315b15265121263b132451"
         },
         {
           "file": "p027_lakshmi_ganesha_idols_02.jpg",
           "original_file": "CPP07789_ig_4x5.jpg",
           "dhash": "33321854c48949d8",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "3d3c416c4b40565b5a7c6b655458696e65691c325b8664623c31322a406b3156a47a6d6e162030112c601a2b57282b3c"
         },
         {
           "file": "p027_lakshmi_ganesha_idols_03.jpg",
           "original_file": "CPP07790_ig_4x5.jpg",
           "dhash": "4d9b9a1c65e8ca4e",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "2d36395d48423132331e2d32222e3e85634d40302b1f262c1e418b152a5b1d2a57182b5e1c284c082264072160141d39"
         }
       ]
     },
@@ -744,19 +786,22 @@
           "file": "p028_golden_temple_model_01.jpg",
           "original_file": "CPP07791_ig_4x5.jpg",
           "dhash": "9311193bc989b1b8",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "212b3220323c5456546f56504436295c4a2e4d4a4c9f6f5d4437304c44571e3d8466637e241d18122a670727720f3488"
         },
         {
           "file": "p028_golden_temple_model_02.jpg",
           "original_file": "CPP07907_ig_4x5.jpg",
           "dhash": "1b1d4ccc43033131",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "0a1117734f4548333107121b15151a3826253022231218221c191e2624273f39342a26282a25254438303d3430353134"
         },
         {
           "file": "p028_golden_temple_model_03.jpg",
           "original_file": "CPP07908_ig_4x5.jpg",
           "dhash": "5a1b0dc863833339",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "0c11154c332c2f26250c1217100f104a2d242b1b190f141a1613141d1918393027231d1b231e184635263f30232f231b"
         }
       ]
     },
@@ -810,13 +855,15 @@
           "file": "p030_metal_bicycle_showpiece_01.jpg",
           "original_file": "CPP07797_ig_4x5.jpg",
           "dhash": "4cccdd8d4c6c0c9c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "3e484f727e814e595d1c2f385b5354544b46554649414347122c5843496365544f434152122b5e1f51aa3f445d191f34"
         },
         {
           "file": "p030_metal_bicycle_showpiece_02.jpg",
           "original_file": "CPP07798_ig_4x5.jpg",
           "dhash": "99cd8d450e849e1f",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "5854545f5854503e3d202a30343b4f4742486a5450574c510e285d1f4c9e46495a2a2b3f2d2e3a15409414367d161f37"
         }
       ]
     },
@@ -830,25 +877,29 @@
           "file": "p031_skull_coffee_mug_01.jpg",
           "original_file": "CPP07801_ig_4x5.jpg",
           "dhash": "1d9dcc8e8e9e92b0",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "332723a274605d453d141e245f473f926f5c8d74664f4849635554a1877aac9b8b59575c9879685f4b43433835735e55"
         },
         {
           "file": "p031_skull_coffee_mug_02.jpg",
           "original_file": "CPP07802_ig_4x5.jpg",
           "dhash": "1c4dcececfdeb1f0",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "342a29986e5c765649161b1e6e58517d6152b1937d4c4547856f689a857bb7a28d515156b78f795244402e2b2e745e54"
         },
         {
           "file": "p031_skull_coffee_mug_03.jpg",
           "original_file": "CPP07803_ig_4x5.jpg",
           "dhash": "1939999c0d4cc8b9",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "3d2d27ab7e6c38302e677477422d25a1765c604e447878782f262b918377aa947fae8e8023232b1d232d2e2b2d8e6e5d"
         },
         {
           "file": "p031_skull_coffee_mug_04.jpg",
           "original_file": "CPP07804_ig_4x5.jpg",
           "dhash": "30381c9a9888a999",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "44332c9a73632521226c777a362724b791778d76687f807f3b2c2b80756b968070bc9b8a3b3335151d2e2f2c339d7865"
         }
       ]
     },
@@ -902,13 +953,15 @@
           "file": "p033_green_lion_bust_01.jpg",
           "original_file": "CPP07811_ig_4x5.jpg",
           "dhash": "189c909a8ac0d2d2",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "3e312ea176632b262b667074463737806758506a67657b7d6f605e2936424166635d6a657767610e1a2a273340484c55"
         },
         {
           "file": "p033_green_lion_bust_02.jpg",
           "original_file": "CPP07812_ig_4x5.jpg",
           "dhash": "1c9cd89acdc0d2d3",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "2c221e9e725c382a265e676a4334307d5c475562595f75748c7569292b31415d565162589e806d0f12191d1f233b3a39"
         }
       ]
     },
@@ -980,13 +1033,15 @@
           "file": "p035_gramophone_music_showpiece_01.jpg",
           "original_file": "CPP07821_ig_4x5.jpg",
           "dhash": "1729599b39192633",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "10161a141f24322c2b4a3a36171517312f2a4e34267750404b3b32614944422f2641342f3c2d2250372a4d3a30201f25"
         },
         {
           "file": "p035_gramophone_music_showpiece_02.jpg",
           "original_file": "CPP07822_ig_4x5.jpg",
           "dhash": "1313114b9b3b23a6",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "181c20182229353f4232393c070a0f111a1e4a3c3459433b3227245340376244345e403250443c563a2d5f483c2b2525"
         }
       ]
     },
@@ -1040,25 +1095,29 @@
           "file": "p037_painted_cow_showpiece_01.jpg",
           "original_file": "CPP07828_ig_4x5.jpg",
           "dhash": "4d0d46444ccccc6c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "01050e6142336845331119225253535b564568664c3e4a4d85776c4f6b6b567f7d474a4d704f45554e4960615645393e"
         },
         {
           "file": "p037_painted_cow_showpiece_02.jpg",
           "original_file": "CPP07829_ig_4x5.jpg",
           "dhash": "199dd44c4d4e6c3c",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "040104784c35573c293f46483b414062594169634647525081736573857a537873333332603b2b78634c30392d170c0d"
         },
         {
           "file": "p037_painted_cow_showpiece_03.jpg",
           "original_file": "CPP07830_ig_4x5.jpg",
           "dhash": "131b8f44494c4c4c",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "0f0f115e3f314e47421a22262a262277542f786549333f457a786b6e8b80496e6d666561724c3e7a775f2e3a3248312e"
         },
         {
           "file": "p037_painted_cow_showpiece_04.jpg",
           "original_file": "CPP07831_ig_4x5.jpg",
           "dhash": "b3978bd99e1e6c3c",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "171a1e4b3821665d4a242e353344456e7f7065786c344d524b43408e9c89646f6a444145765b4f85715b252a2e5e5252"
         }
       ]
     },
@@ -1112,13 +1171,15 @@
           "file": "p039_ganesha_wall_plate_01.jpg",
           "original_file": "CPP07837_ig_4x5.jpg",
           "dhash": "35383b83929293b2",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "534543765d57191d280b18253b2f309c76687e766d53565633282c7e706bc2af87b0a084876f66615654555a516d685e"
         },
         {
           "file": "p039_ganesha_wall_plate_02.jpg",
           "original_file": "CPP07838_ig_4x5.jpg",
           "dhash": "6c5a1f8724a7a664",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "7456486a4f440f1113070f14462f269a7a67877d6a655a5144322e968772bea776ab947f8b6c5a3c342d3d3d347b6150"
         }
       ]
     },
@@ -1132,19 +1193,22 @@
           "file": "p040_stone_mortar_pestle_01.jpg",
           "original_file": "CPP07839_ig_4x5.jpg",
           "dhash": "078f3f4fcfde9626",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0c1b2764514cad7e6f5142418d807bbfa092a378652f2526aa938ca49997aa988f36343c3637415e606e776a6b696062"
         },
         {
           "file": "p040_stone_mortar_pestle_02.jpg",
           "original_file": "CPP07840_ig_4x5.jpg",
           "dhash": "8626861c6e6cc2d9",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "071118241e1c60433a101013211e1d5a43396241350c0a098f6954826a6167595532221b6e4c381110143728246e4e3f"
         },
         {
           "file": "p040_stone_mortar_pestle_03.jpg",
           "original_file": "CPP07841_ig_4x5.jpg",
           "dhash": "9da6460c0c4cccd2",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "0d171d2f29274835300c0e120b1014462f265f3d2f07090a8361508b6f635b4b462b1d177e59452621234636316b4d3f"
         }
       ]
     },
@@ -1158,7 +1222,8 @@
           "file": "p041_floral_inlay_box_01.jpg",
           "original_file": "CPP07843_ig_4x5.jpg",
           "dhash": "272d3d1b8f97cb4f",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "534438685047503f373e2e257f766ec4bfc07259513d2b2527201c9a847e9c9090292428130a004f32228058463d302e"
         }
       ]
     },
@@ -1230,25 +1295,29 @@
           "file": "p043_brass_telescope_model_01.jpg",
           "original_file": "CPP07849_ig_4x5.jpg",
           "dhash": "9bdd96862726b434",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "131d23474d5033303213181d13181b584e447e5845140f0e44352c8a6b4b85654c51403a3e2f2771534551403992786d"
         },
         {
           "file": "p043_brass_telescope_model_02.jpg",
           "original_file": "CPP07850_ig_4x5.jpg",
           "dhash": "1293753152528d66",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "161d24131e2650565731323538332d2f2d25464a4c7e5d4d614e40765c444247496c584e1b151043342a745c4e35373d"
         },
         {
           "file": "p043_brass_telescope_model_03.jpg",
           "original_file": "CPP07851_ig_4x5.jpg",
           "dhash": "99da393326253733",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "1f2328464c4e101a220f1920543c3352413c43433b36383576523d6b544d78665856443b5146464f45426f5b52443733"
         },
         {
           "file": "p043_brass_telescope_model_04.jpg",
           "original_file": "CPP07852_ig_4x5.jpg",
           "dhash": "18da492b676733b3",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "18202a4e575b212c370d1a24513d39575253494f4d263034875e48685a567d7061534540544a475b514c665854574844"
         }
       ]
     },
@@ -1308,13 +1377,15 @@
           "file": "p045_india_map_clock_01.jpg",
           "original_file": "CPP07856_ig_4x5.jpg",
           "dhash": "4c984d6676633318",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "1823304952592b353f1623305456546b5e56644e4b101b276c7c724e4d4d7d60563c3c434d3e3c7d655e2c38442d3b49"
         },
         {
           "file": "p045_india_map_clock_02.jpg",
           "original_file": "CPP07857_ig_4x5.jpg",
           "dhash": "4c0e4d4676633338",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "0f192030383c363b3e0e161b4f4a46604c435c4138090e117c887e493c36825d4a352d2b5641356851472b2a3028272e"
         }
       ]
     },
@@ -1422,19 +1493,22 @@
           "file": "p047_white_storage_jar_01.jpg",
           "original_file": "CPP07859_ig_4x5.jpg",
           "dhash": "3337273636cce5e5",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "2730334f5150805d4f3d2f2a846d609180798557402d1f199c7a6988756f5b463d74635c392920110e1171584ba17e6d"
         },
         {
           "file": "p047_white_storage_jar_02.jpg",
           "original_file": "CPP07860_ig_4x5.jpg",
           "dhash": "33932737b6cccce5",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "222d304c51506f53483b2f2b7361577e726c8b5b43312119a3806e96827b60483a60514b463429211a1a644f479e7e6f"
         },
         {
           "file": "p047_white_storage_jar_03.jpg",
           "original_file": "CPP07861_ig_4x5.jpg",
           "dhash": "999b1b191b66e6f2",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "162025434e4f594841966e5f362e2a9186816b5041724c398564519c857c6f584e4e423e906950171111513f3887695b"
         }
       ]
     },
@@ -1506,13 +1580,15 @@
           "file": "p049_red_decorative_ball_01.jpg",
           "original_file": "CPP07883_ig_4x5.jpg",
           "dhash": "393c3826260f2639",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "252829444c4e0f0c0e6b42322e2c2a2d2f352d21251d1617171513423232bf8079211b201a17142922243e2e33231d21"
         },
         {
           "file": "p049_red_decorative_ball_02.jpg",
           "original_file": "CPP07884_ig_4x5.jpg",
           "dhash": "63f3dbc5c6ce4d71",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "55484217161a492c213b251d553c38130f142a1c1f0f0d101a171a432c2c804d4a03050b09090c1c1418170f120c0a0e"
         }
       ]
     },
@@ -1526,65 +1602,76 @@
           "file": "p050_white_monk_statue_01.jpg",
           "original_file": "CPP07885_ig_4x5.jpg",
           "dhash": "48cc9c4cccce869f",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "161f2760443c402f2e0c171e0e151b5839324d343008101804040b6b6d7283888d04060f0b0a1292888cafacb21c1f2c"
         },
         {
           "file": "p050_white_monk_statue_02.jpg",
           "original_file": "CPP07886_ig_4x5.jpg",
           "dhash": "2727a6b5c98c9607",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "0f151b272021774b3c1f1615181518191111331d16100d0f0303066b6c704b4f54010002150e0fbebdbfb0b1b50a0607"
         },
         {
           "file": "p050_white_monk_statue_03.jpg",
           "original_file": "CPP07973_ig_4x5.jpg",
           "dhash": "1a2f5b1a596c5878",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "baa88fbaa890baa990b7a68dcab9a3cac0b4c0b6a9c9b8a1cfc5bab6b8b9b0b1b1cdc1b1d9d3c9cbcbc9aaa7a2c2b49e"
         }
       ]
     },
     "p051": {
       "product_id": "p051",
       "label": "white_hanuman_idol",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
           "file": "p051_white_hanuman_idol_01.jpg",
           "original_file": "CPP07887_ig_4x5.jpg",
           "dhash": "4c4cecb3af4c4e0f",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "222c31583b3346302b0d161e16171d1210161513191212190408102e2a2c403736050a1517161c756864968984101524"
         },
         {
           "file": "p051_white_hanuman_idol_02.jpg",
           "original_file": "CPP07888_ig_4x5.jpg",
           "dhash": "4c4cb2932d4c4e0f",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "21292c3b261f331f1a0b1215100f120e0b0d0c0a0c0e0b0d030509352e2a57483e0001051a131376635b95847c120f11"
         },
         {
           "file": "p051_white_hanuman_idol_03.jpg",
           "original_file": "CPP07889_ig_4x5.jpg",
           "dhash": "494c4c6ccdcc0f17",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "101b1e65473d402e2b0711150f1215472f263e2923090d1205050d5a4f4669594d00010923191a96867d9a8d86221a1d"
         },
         {
           "file": "p051_white_hanuman_idol_04.jpg",
           "original_file": "CPP07924_ig_4x5.jpg",
           "dhash": "8e0f8b8f2f2b2a2f",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "11273c728275a2aeb2283f5a192c3d7d8774b7bbb94252682938439d9983bebcba4c57693e454ba297838a8a8f44414a"
         },
         {
           "file": "p051_white_hanuman_idol_05.jpg",
           "original_file": "CPP07925_ig_4x5.jpg",
           "dhash": "8e0e8b872f2b2b2e",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "0c14146b7964a0a9a7242c2e121716737c63b3b6b13d3e3f1f211c918e74bab7b2464647343028988d758584823f3733"
         },
         {
           "file": "p051_white_hanuman_idol_06.jpg",
           "original_file": "CPP07986_ig_4x5.jpg",
           "dhash": "091919b87926344c",
-          "angle_rank": 6
+          "angle_rank": 6,
+          "color_sig": "b7a78dbbaa92917c67b1a086cdc0abc0a891917059bfb29ec5b8a8b8aa9eaa9d93c5b8a5b1a396b0a396a79f98afa391"
         }
-      ]
+      ],
+      "posted_date": "2026-12-22",
+      "media_id": "18474323896190815"
     },
     "p052": {
       "product_id": "p052",
@@ -1596,31 +1683,36 @@
           "file": "p052_white_temple_model_01.jpg",
           "original_file": "CPP07890_ig_4x5.jpg",
           "dhash": "063d0909309c9daa",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "686f716d74766a7072717879121417181e252730355957571010136064672531365b4a4429222286796f343333121114"
         },
         {
           "file": "p052_white_temple_model_02.jpg",
           "original_file": "CPP07891_ig_4x5.jpg",
           "dhash": "989998483606869e",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1b1a1b58372b1a16170f171b1512133821191008090e10150c0a0c13161a3e3f4109090c020204776b63968e87040507"
         },
         {
           "file": "p052_white_temple_model_03.jpg",
           "original_file": "CPP07959_ig_4x5.jpg",
           "dhash": "2b1f939d9e370f16",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "16151723201f11101215141616161a908c882b292a0c0f13715e66eef0e7d2d1c6644c57875d64bd9595b28787784c56"
         },
         {
           "file": "p052_white_temple_model_04.jpg",
           "original_file": "CPP07958_ig_4x5.jpg",
           "dhash": "1a0d12430b3f2b0a",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "1c1c1d1b1b1d1414151716180d11141111155b5a582d2f2f4a3637a9a095c0b5a9604d52905b4aa4837a9e7771886066"
         },
         {
           "file": "p052_white_temple_model_05.jpg",
           "original_file": "CPP07980_ig_4x5.jpg",
           "dhash": "11292e3a242c0e24",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "beae97bbac94bfae96bcac95cec3b2bfbeb6c4b9a7cabda8e4d9c2d4d3c7bbbbafc2b59cb0a593b8ae9baea38e9f927c"
         }
       ]
     },
@@ -1634,37 +1726,43 @@
           "file": "p053_shiva_idol_figurine_01.jpg",
           "original_file": "CPP07892_ig_4x5.jpg",
           "dhash": "9d4d4c962b4fce8e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "13191d6e473a3b28230912191112171710111912150f101609080c272a31292c33090a0f080507888b91899098030610"
         },
         {
           "file": "p053_shiva_idol_figurine_02.jpg",
           "original_file": "CPP07893_ig_4x5.jpg",
           "dhash": "9899ccb64bcf8d8e",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1b1a1a6e45372319170c12170f0e11120b0b110c0d0d0d1106040632343928282c050405080302999ca07f8488000000"
         },
         {
           "file": "p053_shiva_idol_figurine_03.jpg",
           "original_file": "CPP07938_ig_4x5.jpg",
           "dhash": "8b324c4f1f9e0f2b",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "1111130e0e110c0d0f0d0d0f09080a535355504f520b0b0d131417afafb19694981f1b1d4d3f44aca8aba3a1a354434b"
         },
         {
           "file": "p053_shiva_idol_figurine_04.jpg",
           "original_file": "CPP07939_ig_4x5.jpg",
           "dhash": "950a4d8f9e0e2e2e",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "1212141010120d0d0f0d0d0f0303046161635b5a5d0f0e0f131317bcbcbe9c9fa3381e19755c60cac8cc94878f4a2a31"
         },
         {
           "file": "p053_shiva_idol_figurine_05.jpg",
           "original_file": "CPP07978_ig_4x5.jpg",
           "dhash": "12250d899cac1c2e",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "b7a78eb9a992b9ac96b7a68dc5b6a0ccc6bbb4babdc1b5a4d2c3aed0d3d1b7c3cac6bdafd7c9b6d6d7d4bfc4c6bbb1a0"
         },
         {
           "file": "p053_shiva_idol_figurine_06.jpg",
           "original_file": "CPP07984_ig_4x5.jpg",
           "dhash": "2d4b1b1a98197636",
-          "angle_rank": 6
+          "angle_rank": 6,
+          "color_sig": "b4a288b6a690b4a792b4a185c5b39cc9c5bfafb0b0b9ac9bd2c5b2d5d7d7b5babec6bbabd9d1c5cfd3d4c9cdcfc1b5a3"
         }
       ]
     },
@@ -1678,19 +1776,22 @@
           "file": "p054_swaminarayan_idol_figurine_01.jpg",
           "original_file": "CPP07894_ig_4x5.jpg",
           "dhash": "9dd8ccb60f4dcd8e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "1b1e206e46383123210e181e121216171010140e110e10160302053c3e444144490202060603058c90959aa2a803050b"
         },
         {
           "file": "p054_swaminarayan_idol_figurine_02.jpg",
           "original_file": "CPP07895_ig_4x5.jpg",
           "dhash": "2666982e0dcccf8f",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1b1f22292222482c2416191d0f0e14161216100e1216171e010103454a505a616800000307060b665c5da4a5ab191e28"
         },
         {
           "file": "p054_swaminarayan_idol_figurine_03.jpg",
           "original_file": "CPP07974_ig_4x5.jpg",
           "dhash": "274d491d9d0c77f6",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "b5a288b9a994b4aca1b3a085c4b199cdc6bdb2b5b8bfaf99d5c8b7d5daddc0c6c9cbbeacdad8d2cdd1d1c2cacdbbb3a4"
         }
       ]
     },
@@ -1704,25 +1805,29 @@
           "file": "p055_buddha_idol_figurine_01.jpg",
           "original_file": "CPP07896_ig_4x5.jpg",
           "dhash": "4d0c1e4ccecd4f8f",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0f171e58413b4031310a131c10141a6241385f3e370e1520100e1645454b4644490a0c1802030b837f84928a8e0c101f"
         },
         {
           "file": "p055_buddha_idol_figurine_02.jpg",
           "original_file": "CPP07952_ig_4x5.jpg",
           "dhash": "e8cdcd8e9f9b272e",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "29282b2727283a3a3b08080a0603046e6d6e9594950203042c2a2fbcc0bed5d9d748464a6b4b5ba179869d818a83485e"
         },
         {
           "file": "p055_buddha_idol_figurine_03.jpg",
           "original_file": "CPP07953_ig_4x5.jpg",
           "dhash": "a626264f8f0f1e7a",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "0b0a0c2020226160610a080b000000565658c5c4c4171b1c525057dbe0ded8d3d44d34428f707dbd9fa87655626a223d"
         },
         {
           "file": "p055_buddha_idol_figurine_04.jpg",
           "original_file": "CPP07979_ig_4x5.jpg",
           "dhash": "2529084dac246c09",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "c0b19bc1b39fbab0a2bfaf98cbbba4d0c8bcb6babbc7baa6dbccb7d0d2d0bfc5c7c9bba5b7ac9eb4afa7aca59aac9e89"
         }
       ]
     },
@@ -1736,43 +1841,50 @@
           "file": "p056_durga_mata_idol_01.jpg",
           "original_file": "CPP07899_ig_4x5.jpg",
           "dhash": "b99a98cc460e0b4f",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "30292a7b524617182014202915151d4d362f40362f0d1520070b1541352f6c52410d141e080e1740322c6e4d3f23272e"
         },
         {
           "file": "p056_durga_mata_idol_02.jpg",
           "original_file": "CPP07900_ig_4x5.jpg",
           "dhash": "dd9d4ce6870f4b43",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1721297350473f2e300d1a24131921402d2b4d3d340c151f0b0d18302a2a705745151820070d17352d2a704e402a2c32"
         },
         {
           "file": "p056_durga_mata_idol_03.jpg",
           "original_file": "CPP07901_ig_4x5.jpg",
           "dhash": "9c9c4ce687cf4b43",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "151b1e71493b31201e0a13170f111631211c4e3d2b0b0c1006060b2b231c74543c1714110506092b20186f483235281f"
         },
         {
           "file": "p056_durga_mata_idol_04.jpg",
           "original_file": "CPP07920_ig_4x5.jpg",
           "dhash": "707a70b8a8e468e9",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "a4a38f716d53544829877e649a9781675e43362a1a8a7c608b7e614c361a4325198a7a5baeab974f3d254829167c6846"
         },
         {
           "file": "p056_durga_mata_idol_05.jpg",
           "original_file": "CPP07921_ig_4x5.jpg",
           "dhash": "797970d8d9d078e8",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "a7a894746d514f4429938a709d9b867a6f523c2e1e877b6291876c5f47264f2e1e938265b7b5a36e5f464f301b816a46"
         },
         {
           "file": "p056_durga_mata_idol_06.jpg",
           "original_file": "CPP07982_ig_4x5.jpg",
           "dhash": "195978f1f9f870d8",
-          "angle_rank": 6
+          "angle_rank": 6,
+          "color_sig": "b4a087a69072766142ae9c81bda98e80684f69533dbead93b09c804f2f205c4433bfaf94c8b59c78553f5e452fa79478"
         },
         {
           "file": "p056_durga_mata_idol_07.jpg",
           "original_file": "CPP07990_ig_4x5.jpg",
           "dhash": "1378e8e8f0f4f0ec",
-          "angle_rank": 7
+          "angle_rank": 7,
+          "color_sig": "b6a48ba18d6f8a7757b3a287b5a58e6e5f42453920a28e77b7a38a594a32594c37b3a28db59e84584230573725baa68e"
         }
       ]
     },
@@ -1786,31 +1898,36 @@
           "file": "p057_ganesha_idol_figurine_01.jpg",
           "original_file": "CPP07902_ig_4x5.jpg",
           "dhash": "cecccc590c0f4f4e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0c12165031275d3a2f060a0e1210141a12131d14140c0a0e04040a3c312553402e07070c08090a2f1f1a472a1f070a0c"
         },
         {
           "file": "p057_ganesha_idol_figurine_02.jpg",
           "original_file": "CPP07916_ig_4x5.jpg",
           "dhash": "15393838b4705978",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "a4a593a8a899a3a18da6a89ab2b2a3908e76665d34a2a291b7b7a58976614f261476765ec3c2b39c8f797f634caaa994"
         },
         {
           "file": "p057_ganesha_idol_figurine_03.jpg",
           "original_file": "CPP07917_ig_4x5.jpg",
           "dhash": "055b597874707978",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "a2a28fa5a4939f9d89a1a495adad9c88846c6158319f9d8ab4b3a1867b655d2f1e746e54c3c1b2a396817d5f49a3a18c"
         },
         {
           "file": "p057_ganesha_idol_figurine_04.jpg",
           "original_file": "CPP07977_ig_4x5.jpg",
           "dhash": "0f5919181c1c1d4e",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "bfaf98c4bbacb7b6aebeaf98cec1afcccfcea7b1b8c7bdaed6cdbecfd7dcb6bec2c9beaedad1c5d8d8d6bec1c0bcb19e"
         },
         {
           "file": "p057_ganesha_idol_figurine_05.jpg",
           "original_file": "CPP07989_ig_4x5.jpg",
           "dhash": "0c1279696978f0b3",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "b3a188b19f86ae9c82b1a086bfae97a99575948061c1b099cec0ac9173594f3b24a9a08dd2c1a98d5c50765546c6bca4"
         }
       ]
     },
@@ -1824,43 +1941,50 @@
           "file": "p058_hanuman_idol_figurine_01.jpg",
           "original_file": "CPP07903_ig_4x5.jpg",
           "dhash": "9c4d4da527464e6e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "131920724c41583c360b131d16161e231c1f3027260d111c0c0d162b2928605443060f1d0b0f172623254e4237091424"
         },
         {
           "file": "p058_hanuman_idol_figurine_02.jpg",
           "original_file": "CPP07918_ig_4x5.jpg",
           "dhash": "3333617171653571",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "aaaa9972735a847c5fa7a89ab0b19f584e355e5039acac9db2b09e8c7b5a7263408f907bc5c2b5958f748a7d5aa6a894"
         },
         {
           "file": "p058_hanuman_idol_figurine_03.jpg",
           "original_file": "CPP07919_ig_4x5.jpg",
           "dhash": "33336171312535b0",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "acac9b6f7055867e61a6a799b2b4a2665a3f625037a9aa9bb5b4a3988a6e82704d91927dc7c5b79c977c8d7d57a7a894"
         },
         {
           "file": "p058_hanuman_idol_figurine_04.jpg",
           "original_file": "CPP07934_ig_4x5.jpg",
           "dhash": "a55a9d9d9c9c5c5d",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "10111423201c1615150f0f120c0f1386664b42332703080d06080c8d6846553f2a1b110f231824715847604e40482429"
         },
         {
           "file": "p058_hanuman_idol_figurine_05.jpg",
           "original_file": "CPP07935_ig_4x5.jpg",
           "dhash": "364a5a9d9c991c9c",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "1313161818181414151111130d0e13705844342c25070a0f0d0e0fad85603b2f24130d0d1f161d977d5c42362e502823"
         },
         {
           "file": "p058_hanuman_idol_figurine_06.jpg",
           "original_file": "CPP07983_ig_4x5.jpg",
           "dhash": "191939b9b17979b1",
-          "angle_rank": 6
+          "angle_rank": 6,
+          "color_sig": "b09c84aa977b8f7a5baf9c84c2b199a6957a796649bdac93d0c2aea88c70715e46ccbfaad7c8b4b9a7888c7855cec1ad"
         },
         {
           "file": "p058_hanuman_idol_figurine_07.jpg",
           "original_file": "CPP07995_ig_4x5.jpg",
           "dhash": "5919191831292d3d",
-          "angle_rank": 7
+          "angle_rank": 7,
+          "color_sig": "b39e86b1987d8f7559b19d84bfaf99c7a17fa57f5ebbac95cdc0acc3a17aac875ec9bba7d5c7b4ccb591c1a77acfbea8"
         }
       ]
     },
@@ -1874,31 +1998,36 @@
           "file": "p059_lakshmi_ganesha_pair_01.jpg",
           "original_file": "CPP07904_ig_4x5.jpg",
           "dhash": "9a9a14c936373737",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "1e1819643f311f1a1c11171d0c090d0d090c08060b0d0e154e50555a6067676e75151b228a83839da0a5abadb13d3d45"
         },
         {
           "file": "p059_lakshmi_ganesha_pair_02.jpg",
           "original_file": "CPP07905_ig_4x5.jpg",
           "dhash": "99d8cf4d9313131b",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1613156540312a1f1d0f1318100d0f0a05060a06080606092827285d6268676d733d4145463d3bb0b0b29e9fa2736d6c"
         },
         {
           "file": "p059_lakshmi_ganesha_pair_03.jpg",
           "original_file": "CPP07946_ig_4x5.jpg",
           "dhash": "3bcc333333735331",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "1211141211140d0d100d0d0f5355576465675c5d5f595b5e9c9699afaeb3a3a2a6a4a3a78765638a6f79866a7487777b"
         },
         {
           "file": "p059_lakshmi_ganesha_pair_04.jpg",
           "original_file": "CPP07947_ig_4x5.jpg",
           "dhash": "39de297173537171",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "1212141515171212140c0b0e6e6f715050523434367a7a7db6aeb19591978b898ecbc8cc8963607b5d69866774907f84"
         },
         {
           "file": "p059_lakshmi_ganesha_pair_05.jpg",
           "original_file": "CPP07976_ig_4x5.jpg",
           "dhash": "06256b42cfc3c16b",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "b8a78ebaa88fb8a78db8a78ec2bfb9bcb7adc9beaeb2b6b5ccceccacb0afc9c6bdb5bec3918e8c7c787484807b848383"
         }
       ]
     },
@@ -1912,37 +2041,43 @@
           "file": "p060_swaminarayan_idol_figurine_01.jpg",
           "original_file": "CPP07906_ig_4x5.jpg",
           "dhash": "9dcdcc674b4d8d1e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "111114673f303b2620080d121310131710111610120d0b1004040a4f40252b241a02030a0c090e8e6b40503c2b010207"
         },
         {
           "file": "p060_swaminarayan_idol_figurine_02.jpg",
           "original_file": "CPP07926_ig_4x5.jpg",
           "dhash": "000022989e871339",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "12161a101619171c201a1f220f141825282d181b1d13191d121111816555907469332b2342302e78523684585276524b"
         },
         {
           "file": "p060_swaminarayan_idol_figurine_03.jpg",
           "original_file": "CPP07927_ig_4x5.jpg",
           "dhash": "000023998e061999",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "0e11130d101314171b171a1d0b0f1221232716171a1215181512108f6f5b80675b1c1d1d3b2b299169489061557e5a56"
         },
         {
           "file": "p060_swaminarayan_idol_figurine_04.jpg",
           "original_file": "CPP07940_ig_4x5.jpg",
           "dhash": "ce5a8c8c4ed65e16",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "1414161010130c0e111010120e0f12201c1631271a090b0d0e0b10513f2a6246211c1216582a2565423a673d3057303e"
         },
         {
           "file": "p060_swaminarayan_idol_figurine_05.jpg",
           "original_file": "CPP07941_ig_4x5.jpg",
           "dhash": "0c300d4c4e1e9e0c",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "1212140f0f120c0d100f0f1105060929221832261707090c0b0a126a5234644620191117512225744d3c703a2b502636"
         },
         {
           "file": "p060_swaminarayan_idol_figurine_06.jpg",
           "original_file": "CPP07991_ig_4x5.jpg",
           "dhash": "595839b0b47c7c7e",
-          "angle_rank": 6
+          "angle_rank": 6,
+          "color_sig": "bdad98bba98b796033b1a087cec0abaf97746d5024c1af95d6c7afb9975d744c10aa936cd2bfa4c9a878a9824ea5885d"
         }
       ]
     },
@@ -1956,13 +2091,15 @@
           "file": "p061_durga_mata_idol_01.jpg",
           "original_file": "CPP07914_ig_4x5.jpg",
           "dhash": "1571e4e0f0d4ccf0",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "a4a492817c63837a5c9e9e8e9b98824941234e47258d87719d937a4e3e233d331e796e569d927d402c154b331b917f65"
         },
         {
           "file": "p061_durga_mata_idol_02.jpg",
           "original_file": "CPP07915_ig_4x5.jpg",
           "dhash": "3561e8c071ece8c8",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "a3a4917e7452999378a2a5989b9882574c257e7550a2a395a79f876955325a4d368e856eafa691654a2d5e472ea19780"
         }
       ]
     },
@@ -1976,25 +2113,29 @@
           "file": "p062_ganesha_bust_showpiece_01.jpg",
           "original_file": "CPP07932_ig_4x5.jpg",
           "dhash": "32cd9e373e1e3e3e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0e0e121c1c1d18191a0d0d0f32302ab9ae8f7d71531112114c493de3d2a68b7c553f291e80574abeaa908869566d3d3e"
         },
         {
           "file": "p062_ganesha_bust_showpiece_02.jpg",
           "original_file": "CPP07933_ig_4x5.jpg",
           "dhash": "8f334d9e9e8e1e1e",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1313150a0a0f0c0d101111121c1a19837c66645c4b080a0c282723cab47f9c8e6d301f1864352d9f8a6a88735e613538"
         },
         {
           "file": "p062_ganesha_bust_showpiece_03.jpg",
           "original_file": "CPP07988_ig_4x5.jpg",
           "dhash": "1239b830f1e8eafc",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "baa78da5998878736ab1a086cebda6858179454544b1a490c7bbab5657566e6b66bcb1a2c1b3a0746f67373a3a6e6557"
         },
         {
           "file": "p062_ganesha_bust_showpiece_04.jpg",
           "original_file": "CPP07993_ig_4x5.jpg",
           "dhash": "4e9d3a3c3c3c383e",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "b7a48ac4b89fb9af93b4a489d0c2a8cec9ab9d9772a79870daceb5d2caab847a52aa9b75e2d7c1dcd4b59c926ba59a77"
         }
       ]
     },
@@ -2008,31 +2149,36 @@
           "file": "p063_ram_idol_figurine_01.jpg",
           "original_file": "CPP07936_ig_4x5.jpg",
           "dhash": "b1ce4e8e8e9e9e9e",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "1514181e1e212222241111130b0b0e7676778a88880c0d100e0e109190909895951a161520191e9b94956c6b6f3d2321"
         },
         {
           "file": "p063_ram_idol_figurine_02.jpg",
           "original_file": "CPP07937_ig_4x5.jpg",
           "dhash": "59a64e4e8e8e9e9e",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1413181d1d213231331414160a0a0d59585aa3a0a00f0f120c0c0e8b8b8baca7a71b15141e141b999193868283402627"
         },
         {
           "file": "p063_ram_idol_figurine_03.jpg",
           "original_file": "CPP07963_ig_4x5.jpg",
           "dhash": "b24dcdc9cdcd4d68",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "2b28252d29262825232d2a25a77a5a97694e795642926649ab6c41945d3c77523a9e68438762527e61548063519a7758"
         },
         {
           "file": "p063_ram_idol_figurine_04.jpg",
           "original_file": "CPP07964_ig_4x5.jpg",
           "dhash": "32cdcdddcccd4ce9",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "262424252323221f2021201f86634b845e486f4e3c7f5d439a603b88553771462fa8714d9e7e6a7458497e614cc6a27f"
         },
         {
           "file": "p063_ram_idol_figurine_05.jpg",
           "original_file": "CPP07975_ig_4x5.jpg",
           "dhash": "4f5a5a999c949119",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "b09b80b8ac9ab1aea7af9e84bfad92c8c3bab1b4b4bcac95d0c2aecbcbc8aaadaec7bcabdacbb6cdcac5b5b1aad2c4ae"
         }
       ]
     },
@@ -2046,19 +2192,22 @@
           "file": "p064_hanuman_sitting_figurine_01.jpg",
           "original_file": "CPP07942_ig_4x5.jpg",
           "dhash": "6c926dccce464ede",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0d0d0f0f0f110c0d0e0e0e11303034332b25503f3406070923222a5c50499d8772331a15501e1d735c619770665b2a35"
         },
         {
           "file": "p064_hanuman_sitting_figurine_02.jpg",
           "original_file": "CPP07943_ig_4x5.jpg",
           "dhash": "8854e7cece4ece8e",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "1212140f101211100f0e0f122c2b2d2925256752440e0b0a1a161c6156509e8a773d1d184d1f29866c6d92635e593039"
         },
         {
           "file": "p064_hanuman_sitting_figurine_03.jpg",
           "original_file": "CPP07987_ig_4x5.jpg",
           "dhash": "0619591979392969",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "bbaa91bbaa91b09979b8a78dc8baa5c8b7a5987d67c4b6a0d3c7b4d0bcabb19e8ecec2b0dacdbac4ae98b79b76cfc0aa"
         }
       ]
     },
@@ -2072,13 +2221,15 @@
           "file": "p065_lord_swaminarayan_statue_01.jpg",
           "original_file": "CPP07944_ig_4x5.jpg",
           "dhash": "2ecdcd9e961f3b0c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0d0d0f32323434343608080a0000007676787e7e8100000034252db3b3b5b7b8ba3933396b3e44866f7780606b765c5a"
         },
         {
           "file": "p065_lord_swaminarayan_statue_02.jpg",
           "original_file": "CPP07945_ig_4x5.jpg",
           "dhash": "1626264fce173706",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "0f0f1118171a535255120f110301054b494dc2c0c219181c624b5ad0ced2e2e4e6544251896c76bbb3b8b5a3ac716064"
         }
       ]
     },
@@ -2092,13 +2243,15 @@
           "file": "p066_lakshmi_mata_idol_01.jpg",
           "original_file": "CPP07948_ig_4x5.jpg",
           "dhash": "324d8e1f9e2f3f3b",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0e0e102e2e302b2b2d0d0d0f151517b7b8ba96969a1011123a383fcbcecfb7b9bd393037654e50a8929ea085915e3d4e"
         },
         {
           "file": "p066_lakshmi_mata_idol_02.jpg",
           "original_file": "CPP07949_ig_4x5.jpg",
           "dhash": "254e0e8f0f1f0f16",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "0c0b0d3a3b3d4f50520c0b0d0e0f10a7a8aabababd16181948444ce4e8e9c4c6c943323e6c5a61b698a7a07e8c65414e"
         }
       ]
     },
@@ -2112,13 +2265,15 @@
           "file": "p067_ganesha_idol_figurine_01.jpg",
           "original_file": "CPP07950_ig_4x5.jpg",
           "dhash": "294e8f0f9f1f1f3b",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "0b0b0d4040434445470b0b0d141516c0c1c3b3b1b51c1e1f39353ccacacbc3c3c551474f59474da5969ea28e956c4c5b"
         },
         {
           "file": "p067_ganesha_idol_figurine_02.jpg",
           "original_file": "CPP07951_ig_4x5.jpg",
           "dhash": "19260e8b9f1f1f0f",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "12121417171927282a0f0f11070809717173b1b1b41f202228252acfd1d3cbcacc383339645c65dedadfbbb9bd5d3f4e"
         }
       ]
     },
@@ -2132,31 +2287,36 @@
           "file": "p068_bal_gopal_figurine_01.jpg",
           "original_file": "CPP07954_ig_4x5.jpg",
           "dhash": "344c9e9e9e9e968c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "1413161b1c1e19191a1010121414168686894f4a4c0a0a0d060609a095907b73700f0e0f2f25319d6c547f5d4f3b2435"
         },
         {
           "file": "p068_bal_gopal_figurine_02.jpg",
           "original_file": "CPP07955_ig_4x5.jpg",
           "dhash": "344c9696cecbceca",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "141417171719131314111113221f21474a4e49494c09080a0c0b0f71676483787518151642293770524c784f3f472b3b"
         },
         {
           "file": "p068_bal_gopal_figurine_03.jpg",
           "original_file": "CPP07961_ig_4x5.jpg",
           "dhash": "c5db999a97953b8c",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "3e3d40312c2f191517121114201d1e877b73463e3a0f0e10383033b49365b59c7d524d48794b5cae6d54924748693e4b"
         },
         {
           "file": "p068_bal_gopal_figurine_04.jpg",
           "original_file": "CPP07960_ig_4x5.jpg",
           "dhash": "661b183e36273a79",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "1a1b1f2c26291514161314162827298478721a1a1d1b161841382ba6855f7c7361553d33835e5fa65d3570383a764251"
         },
         {
           "file": "p068_bal_gopal_figurine_05.jpg",
           "original_file": "CPP07972_ig_4x5.jpg",
           "dhash": "3bc661ece4f09cbc",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "b6a791b0a08cbead94b9ab93c4b5a18c80739b8978c1b19ba38c6f765c3b695e51b7a48fb99f7fb2987aa3886ab29d80"
         }
       ]
     },
@@ -2170,19 +2330,22 @@
           "file": "p069_family_jesus_figurine_01.jpg",
           "original_file": "CPP07970_ig_4x5.jpg",
           "dhash": "150a0e123a52646d",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "b3a187b5a58eb4a48cb1a085c2af94b6aea3b1a89bc0ad92cec0aba6a4a19f9c99d0c2acd0c5b5b0b8babcc1c2cec3b2"
         },
         {
           "file": "p069_family_jesus_figurine_02.jpg",
           "original_file": "CPP07969_ig_4x5.jpg",
           "dhash": "090c123b7264ad39",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "b8a68bb8ab98b8ac99b7a48ac9b79eb4aca29f9b96c8b79fd3c5b2b1b3b1b2b6b6cfc4b3ddcdbacfcdc8bbc3c7d4c7b4"
         },
         {
           "file": "p069_family_jesus_figurine_03.jpg",
           "original_file": "CPP07971_ig_4x5.jpg",
           "dhash": "19143252646d393c",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "b9a58ab0a99cafa493b6a489c8b8a1a19d9a9f9a93c8b8a0cdc0afacb3b5b8bbbacec0aedbcab5cbcbc8b3b7b9cebea7"
         }
       ]
     },
@@ -2196,7 +2359,8 @@
           "file": "p070_baby_krishna_figurine_01.jpg",
           "original_file": "CPP07992_ig_4x5.jpg",
           "dhash": "3979781958b83194",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "baa78d948b7c54524cac9c83c8b79fa8a9a67a7c7fbdae9ad3c5b0cab29d9b8574c6bba9d7cab3c7a68da8744dc6b79b"
         }
       ]
     },
@@ -2210,7 +2374,8 @@
           "file": "p071_ram_parivar_set_01.jpg",
           "original_file": "CPP07994_ig_4x5.jpg",
           "dhash": "66999b9b999b939b",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "ab9375af987cab9377ad977ba17455a27a619a7258a78367a3643ca77452a67657b78967b38d69b99979b39372b8956c"
         }
       ]
     },
@@ -2224,7 +2389,8 @@
           "file": "p072_decorative_deer_pair_01.jpg",
           "original_file": "PXL_20240712_132252329_PORTRAIT_ig_4x5.jpg",
           "dhash": "4959d8b3dbcfe614",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "a3afb07d8f9497a5a5ecefdd798389837d677e867faaaca04450586161776f636639404c5358563351714e535d4c5456"
         }
       ]
     },
@@ -2238,13 +2404,15 @@
           "file": "p073_meditating_buddha_statue_01.jpg",
           "original_file": "PXL_20240712_134551641_PORTRAIT_ig_4x5.jpg",
           "dhash": "3379e0c2cae0e8f0",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "e5e5e18a89873c393d8b756ba1a2a03d3e4157545b95858777787637363c524a4f695d6388898b4343492d2e356b6b76"
         },
         {
           "file": "p073_meditating_buddha_statue_02.jpg",
           "original_file": "PXL_20240712_134611327_PORTRAIT_ig_4x5.jpg",
           "dhash": "32301a92cc086224",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "9d85817775766d6a69d4cfcd5d514c847e7c75776b807e78382e2c3f3b3154524566635e5e5754544f4b4a46445a5959"
         }
       ]
     },
@@ -2258,13 +2426,15 @@
           "file": "p074_astronaut_showpiece_01.jpg",
           "original_file": "PXL_20240712_134622298_PORTRAIT_ig_4x5.jpg",
           "dhash": "2686a7a6c666e6ee",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "383439504b44887450756955473f426f5342b67838736359838587a7725ac363276a5253787269896150af3f23605043"
         },
         {
           "file": "p074_astronaut_showpiece_02.jpg",
           "original_file": "PXL_20240712_134652202_PORTRAIT_ig_4x5.jpg",
           "dhash": "282c29307819a998",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "62464a6a5e5f4f5656625d5e77548545324c4f3d399b79599e70988a637f734f42c878369e70ab9a6ca26e5550b75228"
         }
       ]
     },
@@ -2278,7 +2448,8 @@
           "file": "p075_three_owls_showpiece_01.jpg",
           "original_file": "PXL_20240712_135032402_PORTRAIT_ig_4x5.jpg",
           "dhash": "99ca4e49c686339d",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "686b72787b826a696472767e5556584849485254565756554e463c433a39655e575752456a5d5e6d64606d615f6a5b5b"
         }
       ]
     },
@@ -2292,55 +2463,64 @@
           "file": "p076_trishul_shiva_showpiece_01.jpg",
           "original_file": "PXL_20240712_135247136_PORTRAIT_ig_4x5.jpg",
           "dhash": "9d6573a48179d3e2",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "b9c0adc1be9ab1b8a9a89f8f7d8a7e7f8a7a86947a86887b9395829487538d9172929196b49f968e8e7baca5a3b19ac4"
         },
         {
           "file": "p076_trishul_shiva_showpiece_02.jpg",
           "original_file": "PXL_20240712_135301658_PORTRAIT_ig_4x5.jpg",
           "dhash": "329ab93dc3d7e318",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "949584848d7f756055a384726b75616f6f5a53423a7c614b9aa59a8b73729c867f746068877d887e655c7566628e7673"
         },
         {
           "file": "p076_trishul_shiva_showpiece_03.jpg",
           "original_file": "PXL_20240712_135329456_PORTRAIT_ig_4x5.jpg",
           "dhash": "26a7c503230b128c",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "737d7c726f689c806c65605c122345423a32b18a5b77655941435c7d655f9e8344524b4388695daa908294928b9a8473"
         },
         {
           "file": "p076_trishul_shiva_showpiece_04.jpg",
           "original_file": "PXL_20240712_135336061_ig_4x5.jpg",
           "dhash": "d0d8a48686969bcc",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "76776c70685e7e8079d2d9d93a404852443680654a95979830344167594f8a7345434045796457957c79887f777f6367"
         },
         {
           "file": "p076_trishul_shiva_showpiece_05.jpg",
           "original_file": "PXL_20240712_135422258_ig_4x5.jpg",
           "dhash": "7b61f8d944cccc6c",
-          "angle_rank": 5
+          "angle_rank": 5,
+          "color_sig": "beccbc8996868b958a9b9d8daeb8a870655d6a614ca1917a94a0909f8a7975675a7c6e67847b8d9678724a423f7b6f63"
         },
         {
           "file": "p076_trishul_shiva_showpiece_06.jpg",
           "original_file": "PXL_20240712_135429568_ig_4x5.jpg",
           "dhash": "6c6664ccccbc387c",
-          "angle_rank": 6
+          "angle_rank": 6,
+          "color_sig": "c1d1bf807f737f6a4d948471a2b2a380736680716081756b9687a08c726c353030867a70ab92858a7486393141a4927d"
         },
         {
           "file": "p076_trishul_shiva_showpiece_07.jpg",
           "original_file": "PXL_20240712_135515755_ig_4x5.jpg",
           "dhash": "636766c68697439c",
-          "angle_rank": 7
+          "angle_rank": 7,
+          "color_sig": "afc2a95f5d4c7a5e4a52504ca4ae9c6a5d527261502020247a777fad8f7eae99813a33407e6a62a288629a83547d6c62"
         },
         {
           "file": "p076_trishul_shiva_showpiece_08.jpg",
           "original_file": "PXL_20240712_135529738_ig_4x5.jpg",
           "dhash": "c4ccccac2e1e268e",
-          "angle_rank": 8
+          "angle_rank": 8,
+          "color_sig": "86948067513e69574b7f867e8072868a71714b413b504d55896c93b596ba7463763c2a3d816869ad906fa88f7a796662"
         },
         {
           "file": "p076_trishul_shiva_showpiece_09.jpg",
           "original_file": "PXL_20240712_135551748_ig_4x5.jpg",
           "dhash": "c6c6ce9e8e973136",
-          "angle_rank": 9
+          "angle_rank": 9,
+          "color_sig": "8f9f8658493c846c5964676386818a8673676d605227292f9474a5b59a8e998678463f4eab9593c1a76cc6ab54b9a596"
         }
       ]
     },
@@ -2354,13 +2534,15 @@
           "file": "p077_wooden_elephant_procession_01.jpg",
           "original_file": "PXL_20240712_140123825_ig_4x5.jpg",
           "dhash": "36b49e1cc8e0f818",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "93988998a0927171647c60566e665b86877d3f5d654251524233313b2c2a3f3231307e96a1a49a8d8e87384b50376d7b"
         },
         {
           "file": "p077_wooden_elephant_procession_02.jpg",
           "original_file": "PXL_20240712_140134452_ig_4x5.jpg",
           "dhash": "e70797138a66f0f4",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "9da5969da390adb4a09283757a6c628c89778f9689726d67513e3a4e37335844402c606ea8a79772746b3f54555b7c7d"
         }
       ]
     },
@@ -2374,19 +2556,22 @@
           "file": "p078_hands_holding_hearts_01.jpg",
           "original_file": "PXL_20240712_140300103_ig_4x5.jpg",
           "dhash": "cc4c4cd87933d444",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "52524d7461576a5a5362655a6a605d5b4544543e3c67625d556c6c4d454a4f494c5c959e5d5e532545502c4952577a79"
         },
         {
           "file": "p078_hands_holding_hearts_02.jpg",
           "original_file": "PXL_20240712_140420555_ig_4x5.jpg",
           "dhash": "a8a424e6e1f1c9c1",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "595350655a53827a737b80785e6965685c5c806a68766766256f7d1c313d58454c99808f004759223a40694f65896e8b"
         },
         {
           "file": "p078_hands_holding_hearts_03.jpg",
           "original_file": "PXL_20240712_140422597_ig_4x5.jpg",
           "dhash": "eca6b6e6e0f0c8e9",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "494442534c47827c747e81794f55536157557b6563685b5b35747e193643503e42937887064f60143238503c4b876c8a"
         }
       ]
     },
@@ -2400,7 +2585,8 @@
           "file": "p079_stylish_woman_figurine_01.jpg",
           "original_file": "PXL_20240712_140610197_ig_4x5.jpg",
           "dhash": "6c6c6eee860a42e6",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "9a937c796c615e51514e4c525c91934f6d706d5248424c561c65764b838d2db1d112a7ce957f6e4d57580a9fc60e98b9"
         }
       ]
     },
@@ -2414,13 +2600,15 @@
           "file": "p080_decorative_elephant_showpiece_01.jpg",
           "original_file": "PXL_20240712_140704235_ig_4x5.jpg",
           "dhash": "c6e6e48199c9e3b7",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "403f3a3b2c298b6c5d716e66314453204d576f61597d8894666b6f7972628b827b40abcb7c81805f5d5975898c358d9e"
         },
         {
           "file": "p080_decorative_elephant_showpiece_02.jpg",
           "original_file": "PXL_20240712_140707398_ig_4x5.jpg",
           "dhash": "c4c4231b8ae363e6",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "24282a493a35927c71919396483d3a5f4c3d8a7a7769a1b66a6a6c7c6b5a718a8f05a6cb7a7b7d3f626c8694984e8b96"
         }
       ]
     },
@@ -2434,19 +2622,22 @@
           "file": "p081_ganesha_idol_figurine_01.jpg",
           "original_file": "PXL_20240712_140738886_ig_4x5.jpg",
           "dhash": "9b9098090f4555e2",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "3a3432735346645d5d86898214323d4d6873226f866078711b41497b6d6622a3c12967766f565374412f6d736c536d67"
         },
         {
           "file": "p081_ganesha_idol_figurine_02.jpg",
           "original_file": "PXL_20240712_140750891_ig_4x5.jpg",
           "dhash": "0d1b18175c9998e6",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "7c5756a3a6998f99937e6e628d6a56948f77706c65775c4d7d554686594c27313462554a403e4a543b5a445e64237c8c"
         },
         {
           "file": "p081_ganesha_idol_figurine_03.jpg",
           "original_file": "PXL_20240712_140803805_ig_4x5.jpg",
           "dhash": "66221b2625658626",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "6053546256576b655d464143786561a2887b927662483932815c4d9d72557e6b5c1a282f5d464f704c593c929e087a94"
         }
       ]
     },
@@ -2460,7 +2651,8 @@
           "file": "p082_standing_monk_figurine_01.jpg",
           "original_file": "PXL_20240712_140826143_ig_4x5.jpg",
           "dhash": "042c6464cad3d3c3",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "3b3a384d403b5a3e367b7d77405252174e5e17627722677b5f8383006480559daa57868b76898503586e338fa3517173"
         }
       ]
     },
@@ -2474,7 +2666,8 @@
           "file": "p083_eagle_feeding_chicks_01.jpg",
           "original_file": "PXL_20240712_140844449_ig_4x5.jpg",
           "dhash": "cee66c2dcc6da7d1",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "6c6962725e54876b5c48494473645c51464032241c2b30323252564245422458620f37426165605643396e706a3b828e"
         }
       ]
     },
@@ -2488,13 +2681,15 @@
           "file": "p084_buddha_bust_showpiece_01.jpg",
           "original_file": "PXL_20240712_141343896_ig_4x5.jpg",
           "dhash": "cfeef3d363675934",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "a8967f7d7e72867363392d279c8977374a461259622c44467a716b4b534d26858a14484e588381317e832671722d7576"
         },
         {
           "file": "p084_buddha_bust_showpiece_02.jpg",
           "original_file": "PXL_20240712_141346251_ig_4x5.jpg",
           "dhash": "9cdef6d6c64cd16d",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "a09682978e8368554b2a33398a76672846471d4b522a282b746661375d5c21757c0b4b534c85882d74782876792e858c"
         }
       ]
     },
@@ -2508,13 +2703,15 @@
           "file": "p085_trishul_shiva_showpiece_01.jpg",
           "original_file": "PXL_20240712_141453139_ig_4x5.jpg",
           "dhash": "fdece6666666664c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "c7c5a587806c655954404543a09159685a487d6255393d406c60512a2f2f48443c1b1b1d77695714516112728b12272e"
         },
         {
           "file": "p085_trishul_shiva_showpiece_02.jpg",
           "original_file": "PXL_20240712_141522811_ig_4x5.jpg",
           "dhash": "ed46c66d6c666e6b",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "8d7f57796858877269373f448482616e5c4a7c6153272e3383716b4f5d604455550c1e267d6f5c25788c02708f0f4f60"
         }
       ]
     },
@@ -2528,13 +2725,15 @@
           "file": "p086_buddha_bust_showpiece_01.jpg",
           "original_file": "PXL_20240712_141601745_ig_4x5.jpg",
           "dhash": "9a9b9b1bf94fd3f9",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "494b4d888873857667584e4c363a45656e64624e4261493f665e6c615a573d5c5c1b4049a09c8c727164436c6c1b7f93"
         },
         {
           "file": "p086_buddha_bust_showpiece_02.jpg",
           "original_file": "PXL_20240712_141604506_ig_4x5.jpg",
           "dhash": "dedbcbcbc97147db",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "a5a39885826f8d81726459533e4349373e3e6e5647654a40504a5946474e2e474a2a4347797273625a574a71731a6576"
         }
       ]
     },
@@ -2548,13 +2747,15 @@
           "file": "p087_radha_krishna_figurine_01.jpg",
           "original_file": "PXL_20240712_141628933_ig_4x5.jpg",
           "dhash": "6a6c4d4d4c6ce8a4",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "9494807c6c646c5e5a474c4c748076756960614e493a464c32626e6369652a444b165768767d73457d8906709017849e"
         },
         {
           "file": "p087_radha_krishna_figurine_02.jpg",
           "original_file": "PXL_20240712_141632973_ig_4x5.jpg",
           "dhash": "5a4cc9694c594846",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "93917d8871675e535045494a707c757b675c5343403f4e545a605d5d6c6b1c4a58185d6e756f631181a0007ca0288599"
         }
       ]
     },
@@ -2568,13 +2769,15 @@
           "file": "p088_romantic_couple_showpiece_01.jpg",
           "original_file": "PXL_20240712_141702381_ig_4x5.jpg",
           "dhash": "96b6e7c7f5e6c6ce",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "585d58464d4c786a5b4b4a4b9c9e8f595a569574603530306b8f981d30334d362922212291837e08465615697f142023"
         },
         {
           "file": "p088_romantic_couple_showpiece_02.jpg",
           "original_file": "PXL_20240712_141706093_ig_4x5.jpg",
           "dhash": "dcb233333333b1b3",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "595a515658525c554b626261888779807e6d6f584b69564e7d879160727a403129493d37afa09c77645f0d4d5e1b5c6c"
         }
       ]
     },
@@ -2588,13 +2791,15 @@
           "file": "p089_meditating_buddha_statue_01.jpg",
           "original_file": "PXL_20240712_141739859_ig_4x5.jpg",
           "dhash": "9899888c0f1fc686",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "404140452d212e2c2a677164091a20445051445f64455b5600394a7b8d92a7777b2a51543b5c607a656cbd7c7a937974"
         },
         {
           "file": "p089_meditating_buddha_statue_02.jpg",
           "original_file": "PXL_20240712_141752189_ig_4x5.jpg",
           "dhash": "353333272621810d",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "5241375d483e49504b61696028201c3d332a8b8b8aa4837a0426311249559c7a78bd726e17454b545357a16264a98178"
         }
       ]
     },
@@ -2608,19 +2813,22 @@
           "file": "p090_stylish_woman_figurine_01.jpg",
           "original_file": "PXL_20240712_141850591_ig_4x5.jpg",
           "dhash": "e6e3e3e325cc6458",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "7275653a3c398a756a4a44425e5f5a30312ea88b796354505d58517f6c77a2839f967098acaa96ae9092886089a276a5"
         },
         {
           "file": "p090_stylish_woman_figurine_02.jpg",
           "original_file": "PXL_20240712_141857992_ig_4x5.jpg",
           "dhash": "cdcea2c72186645c",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "6566585c534d7867613d3e3a2d4b4b45423cab8c77534c484462627368729c809399769aa39b86a98b8f926f99926793"
         },
         {
           "file": "p090_stylish_woman_figurine_03.jpg",
           "original_file": "PXL_20240712_141904635_ig_4x5.jpg",
           "dhash": "b038985205c3f131",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "5c575173645d63665e9fa58f57544d9b80736f655a8c888389838a98847dc09fadb58dbbc1aba6aa8c8f9b79abb78fbd"
         }
       ]
     },
@@ -2634,25 +2842,29 @@
           "file": "p091_buddha_idol_figurine_01.jpg",
           "original_file": "PXL_20240712_141953249_ig_4x5.jpg",
           "dhash": "706ac9394c6872b2",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "d4d6c085876e796253b38d7b676e6683846d7663568c6c5d967968514a441f273b574d45bca4896158500a1932262f43"
         },
         {
           "file": "p091_buddha_idol_figurine_02.jpg",
           "original_file": "PXL_20240712_142002050_ig_4x5.jpg",
           "dhash": "fac8a92dd87975b1",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "c8c9b5929574907864ab8775686b6584806b7064528c6f5da886756a5a641d293c66594dbba4884e484d0e1c35202d44"
         },
         {
           "file": "p091_buddha_idol_figurine_03.jpg",
           "original_file": "PXL_20240712_142019066_ig_4x5.jpg",
           "dhash": "a32ba6b4934f6f63",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "9b9a797e6f57997462564b3e827e685a5b5c4f45492631456b5c515552562937531b2946928c74564d4c524744252c40"
         },
         {
           "file": "p091_buddha_idol_figurine_04.jpg",
           "original_file": "PXL_20240712_142029271_ig_4x5.jpg",
           "dhash": "d1991929690c9b9b",
-          "angle_rank": 4
+          "angle_rank": 4,
+          "color_sig": "9d977b9191717765549e7b68415c587c837a39414d4340455468637a67594b4c5414254540574f88846d605348333643"
         }
       ]
     },
@@ -2666,19 +2878,163 @@
           "file": "p092_three_owls_showpiece_01.jpg",
           "original_file": "PXL_20240712_142907391_ig_4x5.jpg",
           "dhash": "ef6adcd48c9b8d3c",
-          "angle_rank": 1
+          "angle_rank": 1,
+          "color_sig": "7f8a6f242d401d2c4c141f3a676d44626246595e4b3b444b5f564e6c665b6962596c6a5a797161d1a28067544d705c5c"
         },
         {
           "file": "p092_three_owls_showpiece_02.jpg",
           "original_file": "PXL_20240712_142845373_ig_4x5.jpg",
           "dhash": "19d4443458f9f166",
-          "angle_rank": 2
+          "angle_rank": 2,
+          "color_sig": "81735c73756b635751867d644c463833514d42403d4d4a4a0d828c1b5a5d17202d7b6a6f009ead0f6e7864676f9e88a9"
         },
         {
           "file": "p092_three_owls_showpiece_03.jpg",
           "original_file": "PXL_20240712_142847580_ig_4x5.jpg",
           "dhash": "33318cac64b1e9e3",
-          "angle_rank": 3
+          "angle_rank": 3,
+          "color_sig": "888b776f6a62756b5da49b7c4b4b40434d48413f41625b513577731741492d2c337e6e74008e9915434f5c646b9d8b9a"
+        }
+      ]
+    },
+    "p093": {
+      "product_id": "p093",
+      "label": "handpainted_floral_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p093_handpainted_floral_kettle_01.jpg",
+          "original_file": "CPP01392_ig_4x5.jpg",
+          "dhash": "3c98124be3677333",
+          "color_sig": "575654837e716a56509f8f774a484a5c373a634137703c3c968e7e89544d8b8280834f4cb49a6e907461725c5d604c45",
+          "angle_rank": 1
+        },
+        {
+          "file": "p093_handpainted_floral_kettle_02.jpg",
+          "original_file": "CPP01443_ig_4x5.jpg",
+          "dhash": "9236d40f264e648c",
+          "color_sig": "9e9c8f9a8f7c4c321a4e4333bba685d6c4aa9c90803a2a16a19778c7ad90baa3836a5a263837295f552d5143322e3416",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p094": {
+      "product_id": "p094",
+      "label": "warli_art_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p094_warli_art_kettle_01.jpg",
+          "original_file": "CPP01400_ig_4x5.jpg",
+          "dhash": "868f6574bcd998b9",
+          "color_sig": "505351706a60beb29d7d726da79e88837c6f6c625f71574c83755d6c5b5943373f71444c817051735c552e1c22451826",
+          "angle_rank": 1
+        },
+        {
+          "file": "p094_warli_art_kettle_02.jpg",
+          "original_file": "CPP01461_ig_4x5.jpg",
+          "dhash": "d9b58d979ecd609c",
+          "color_sig": "a894678d71505b432e7b6b4e868270cfc2acc2ad9568563a777963989ca596907d67562122271f181b121d222468640f",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p095": {
+      "product_id": "p095",
+      "label": "green_patterned_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p095_green_patterned_kettle_01.jpg",
+          "original_file": "CPP01437_ig_4x5.jpg",
+          "dhash": "dcb5659b9e8de09e",
+          "color_sig": "7c7d6663633656381f776c538f8766989d6ea6896a6b5c417c7a65abacb59d96846b59271a1f1820271520292b3a3c1c",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p096": {
+      "product_id": "p096",
+      "label": "pink_floral_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p096_pink_floral_kettle_01.jpg",
+          "original_file": "CPP01450_ig_4x5.jpg",
+          "dhash": "6979e9939ecd609c",
+          "color_sig": "bea48b7b6045543b2383745895937ab1a890ba9e80736349716e5399a0aa95907d67562020241e161a121c222467630f",
+          "angle_rank": 1
+        },
+        {
+          "file": "p096_pink_floral_kettle_02.jpg",
+          "original_file": "CPP01465_ig_4x5.jpg",
+          "dhash": "ddd5cd9b9ecd609c",
+          "color_sig": "b270668f6e4f58412a8171568d7c6cc4b49cc3ae957d6c52757a628f96a09c978367561f21261f171a111c212264610b",
+          "angle_rank": 2
+        }
+      ]
+    },
+    "p097": {
+      "product_id": "p097",
+      "label": "yellow_floral_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p097_yellow_floral_kettle_01.jpg",
+          "original_file": "CPP01453_ig_4x5.jpg",
+          "dhash": "fdf5cd979ecd609c",
+          "color_sig": "bfb1598b724b5e442f7e6d4f92885cc3b091ccb8a073614669685289909b908c7b63551f21251f151811181f2061610a",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p098": {
+      "product_id": "p098",
+      "label": "blue_patterned_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p098_blue_patterned_kettle_01.jpg",
+          "original_file": "CPP01467_ig_4x5.jpg",
+          "dhash": "9434ad0b16ccec9c",
+          "color_sig": "9f9f9492836f482e17595342c2ab83dbcfb8988a7957472e686b72a49a85b7a4866b5c24101e2b5045304a3b28575a04",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p099": {
+      "product_id": "p099",
+      "label": "orange_geometric_kettle",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p099_orange_geometric_kettle_01.jpg",
+          "original_file": "CPP01477_ig_4x5.jpg",
+          "dhash": "e97949178ec9609c",
+          "color_sig": "ae6b417f53315d46308673549e7750c6ad8fc1ad927261466768518a929e8b857060501922261f14170e1b212069670e",
+          "angle_rank": 1
+        }
+      ]
+    },
+    "p100": {
+      "product_id": "p100",
+      "label": "pair_of_kettles",
+      "status": "indexed",
+      "created_date": "2026-12-22",
+      "images": [
+        {
+          "file": "p100_pair_of_kettles_01.jpg",
+          "original_file": "CPP01480_ig_4x5.jpg",
+          "dhash": "1739382ae9f1f0e2",
+          "color_sig": "472e06482f06432c06422b053522073a2406382405332408854b073f2406301d0660420d804c084529053b2104603c12",
+          "angle_rank": 1
         }
       ]
     }
