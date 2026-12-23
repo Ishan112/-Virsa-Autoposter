@@ -1721,7 +1721,7 @@
     "p053": {
       "product_id": "p053",
       "label": "shiva_idol_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1766,7 +1766,9 @@
           "angle_rank": 6,
           "color_sig": "b4a288b6a690b4a792b4a185c5b39cc9c5bfafb0b0b9ac9bd2c5b2d5d7d7b5babec6bbabd9d1c5cfd3d4c9cdcfc1b5a3"
         }
-      ]
+      ],
+      "posted_date": "2026-12-23",
+      "media_id": "18125629816991487"
     },
     "p054": {
       "product_id": "p054",

@@ -1599,6 +1599,77 @@
       "media_id": "18357491044267907",
       "post_type": "carousel",
       "carousel_index": 4
+    },
+    {
+      "product_id": "p053",
+      "product_label": "shiva_idol_figurine",
+      "file": "p053_shiva_idol_figurine_01.jpg",
+      "original_file": "CPP07892_ig_4x5.jpg",
+      "dhash": "9d4d4c962b4fce8e",
+      "color_sig": "13191d6e473a3b28230912191112171710111912150f101609080c272a31292c33090a0f080507888b91899098030610",
+      "date": "2026-12-23",
+      "media_id": "18125629816991487",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p053",
+      "product_label": "shiva_idol_figurine",
+      "file": "p053_shiva_idol_figurine_02.jpg",
+      "original_file": "CPP07893_ig_4x5.jpg",
+      "dhash": "9899ccb64bcf8d8e",
+      "color_sig": "1b1a1a6e45372319170c12170f0e11120b0b110c0d0d0d1106040632343928282c050405080302999ca07f8488000000",
+      "date": "2026-12-23",
+      "media_id": "18125629816991487",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p053",
+      "product_label": "shiva_idol_figurine",
+      "file": "p053_shiva_idol_figurine_03.jpg",
+      "original_file": "CPP07938_ig_4x5.jpg",
+      "dhash": "8b324c4f1f9e0f2b",
+      "color_sig": "1111130e0e110c0d0f0d0d0f09080a535355504f520b0b0d131417afafb19694981f1b1d4d3f44aca8aba3a1a354434b",
+      "date": "2026-12-23",
+      "media_id": "18125629816991487",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p053",
+      "product_label": "shiva_idol_figurine",
+      "file": "p053_shiva_idol_figurine_04.jpg",
+      "original_file": "CPP07939_ig_4x5.jpg",
+      "dhash": "950a4d8f9e0e2e2e",
+      "color_sig": "1212141010120d0d0f0d0d0f0303046161635b5a5d0f0e0f131317bcbcbe9c9fa3381e19755c60cac8cc94878f4a2a31",
+      "date": "2026-12-23",
+      "media_id": "18125629816991487",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p053",
+      "product_label": "shiva_idol_figurine",
+      "file": "p053_shiva_idol_figurine_05.jpg",
+      "original_file": "CPP07978_ig_4x5.jpg",
+      "dhash": "12250d899cac1c2e",
+      "color_sig": "b7a78eb9a992b9ac96b7a68dc5b6a0ccc6bbb4babdc1b5a4d2c3aed0d3d1b7c3cac6bdafd7c9b6d6d7d4bfc4c6bbb1a0",
+      "date": "2026-12-23",
+      "media_id": "18125629816991487",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p053",
+      "product_label": "shiva_idol_figurine",
+      "file": "p053_shiva_idol_figurine_06.jpg",
+      "original_file": "CPP07984_ig_4x5.jpg",
+      "dhash": "2d4b1b1a98197636",
+      "color_sig": "b4a288b6a690b4a792b4a185c5b39cc9c5bfafb0b0b9ac9bd2c5b2d5d7d7b5babec6bbabd9d1c5cfd3d4c9cdcfc1b5a3",
+      "date": "2026-12-23",
+      "media_id": "18125629816991487",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }
