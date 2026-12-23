@@ -1838,7 +1838,7 @@
     "p056": {
       "product_id": "p056",
       "label": "durga_mata_idol",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1890,7 +1890,9 @@
           "angle_rank": 7,
           "color_sig": "b6a48ba18d6f8a7757b3a287b5a58e6e5f42453920a28e77b7a38a594a32594c37b3a28db59e84584230573725baa68e"
         }
-      ]
+      ],
+      "posted_date": "2026-12-23",
+      "media_id": "17918823603285500"
     },
     "p057": {
       "product_id": "p057",

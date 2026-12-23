@@ -1670,6 +1670,88 @@
       "date": "2026-12-23",
       "media_id": "18125629816991487",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p056",
+      "product_label": "durga_mata_idol",
+      "file": "p056_durga_mata_idol_01.jpg",
+      "original_file": "CPP07899_ig_4x5.jpg",
+      "dhash": "b99a98cc460e0b4f",
+      "color_sig": "30292a7b524617182014202915151d4d362f40362f0d1520070b1541352f6c52410d141e080e1740322c6e4d3f23272e",
+      "date": "2026-12-23",
+      "media_id": "17918823603285500",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p056",
+      "product_label": "durga_mata_idol",
+      "file": "p056_durga_mata_idol_02.jpg",
+      "original_file": "CPP07900_ig_4x5.jpg",
+      "dhash": "dd9d4ce6870f4b43",
+      "color_sig": "1721297350473f2e300d1a24131921402d2b4d3d340c151f0b0d18302a2a705745151820070d17352d2a704e402a2c32",
+      "date": "2026-12-23",
+      "media_id": "17918823603285500",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p056",
+      "product_label": "durga_mata_idol",
+      "file": "p056_durga_mata_idol_03.jpg",
+      "original_file": "CPP07901_ig_4x5.jpg",
+      "dhash": "9c9c4ce687cf4b43",
+      "color_sig": "151b1e71493b31201e0a13170f111631211c4e3d2b0b0c1006060b2b231c74543c1714110506092b20186f483235281f",
+      "date": "2026-12-23",
+      "media_id": "17918823603285500",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p056",
+      "product_label": "durga_mata_idol",
+      "file": "p056_durga_mata_idol_04.jpg",
+      "original_file": "CPP07920_ig_4x5.jpg",
+      "dhash": "707a70b8a8e468e9",
+      "color_sig": "a4a38f716d53544829877e649a9781675e43362a1a8a7c608b7e614c361a4325198a7a5baeab974f3d254829167c6846",
+      "date": "2026-12-23",
+      "media_id": "17918823603285500",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p056",
+      "product_label": "durga_mata_idol",
+      "file": "p056_durga_mata_idol_05.jpg",
+      "original_file": "CPP07921_ig_4x5.jpg",
+      "dhash": "797970d8d9d078e8",
+      "color_sig": "a7a894746d514f4429938a709d9b867a6f523c2e1e877b6291876c5f47264f2e1e938265b7b5a36e5f464f301b816a46",
+      "date": "2026-12-23",
+      "media_id": "17918823603285500",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p056",
+      "product_label": "durga_mata_idol",
+      "file": "p056_durga_mata_idol_06.jpg",
+      "original_file": "CPP07982_ig_4x5.jpg",
+      "dhash": "195978f1f9f870d8",
+      "color_sig": "b4a087a69072766142ae9c81bda98e80684f69533dbead93b09c804f2f205c4433bfaf94c8b59c78553f5e452fa79478",
+      "date": "2026-12-23",
+      "media_id": "17918823603285500",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p056",
+      "product_label": "durga_mata_idol",
+      "file": "p056_durga_mata_idol_07.jpg",
+      "original_file": "CPP07990_ig_4x5.jpg",
+      "dhash": "1378e8e8f0f4f0ec",
+      "color_sig": "b6a48ba18d6f8a7757b3a287b5a58e6e5f42453920a28e77b7a38a594a32594c37b3a28db59e84584230573725baa68e",
+      "date": "2026-12-23",
+      "media_id": "17918823603285500",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }
