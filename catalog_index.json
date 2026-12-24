@@ -1897,7 +1897,7 @@
     "p057": {
       "product_id": "p057",
       "label": "ganesha_idol_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1935,7 +1935,9 @@
           "angle_rank": 5,
           "color_sig": "b3a188b19f86ae9c82b1a086bfae97a99575948061c1b099cec0ac9173594f3b24a9a08dd2c1a98d5c50765546c6bca4"
         }
-      ]
+      ],
+      "posted_date": "2026-12-24",
+      "media_id": "18187870138425383"
     },
     "p058": {
       "product_id": "p058",

@@ -1752,6 +1752,66 @@
       "date": "2026-12-23",
       "media_id": "17918823603285500",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p057",
+      "product_label": "ganesha_idol_figurine",
+      "file": "p057_ganesha_idol_figurine_01.jpg",
+      "original_file": "CPP07902_ig_4x5.jpg",
+      "dhash": "cecccc590c0f4f4e",
+      "color_sig": "0c12165031275d3a2f060a0e1210141a12131d14140c0a0e04040a3c312553402e07070c08090a2f1f1a472a1f070a0c",
+      "date": "2026-12-24",
+      "media_id": "18187870138425383",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p057",
+      "product_label": "ganesha_idol_figurine",
+      "file": "p057_ganesha_idol_figurine_02.jpg",
+      "original_file": "CPP07916_ig_4x5.jpg",
+      "dhash": "15393838b4705978",
+      "color_sig": "a4a593a8a899a3a18da6a89ab2b2a3908e76665d34a2a291b7b7a58976614f261476765ec3c2b39c8f797f634caaa994",
+      "date": "2026-12-24",
+      "media_id": "18187870138425383",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p057",
+      "product_label": "ganesha_idol_figurine",
+      "file": "p057_ganesha_idol_figurine_03.jpg",
+      "original_file": "CPP07917_ig_4x5.jpg",
+      "dhash": "055b597874707978",
+      "color_sig": "a2a28fa5a4939f9d89a1a495adad9c88846c6158319f9d8ab4b3a1867b655d2f1e746e54c3c1b2a396817d5f49a3a18c",
+      "date": "2026-12-24",
+      "media_id": "18187870138425383",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p057",
+      "product_label": "ganesha_idol_figurine",
+      "file": "p057_ganesha_idol_figurine_04.jpg",
+      "original_file": "CPP07977_ig_4x5.jpg",
+      "dhash": "0f5919181c1c1d4e",
+      "color_sig": "bfaf98c4bbacb7b6aebeaf98cec1afcccfcea7b1b8c7bdaed6cdbecfd7dcb6bec2c9beaedad1c5d8d8d6bec1c0bcb19e",
+      "date": "2026-12-24",
+      "media_id": "18187870138425383",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p057",
+      "product_label": "ganesha_idol_figurine",
+      "file": "p057_ganesha_idol_figurine_05.jpg",
+      "original_file": "CPP07989_ig_4x5.jpg",
+      "dhash": "0c1279696978f0b3",
+      "color_sig": "b3a188b19f86ae9c82b1a086bfae97a99575948061c1b099cec0ac9173594f3b24a9a08dd2c1a98d5c50765546c6bca4",
+      "date": "2026-12-24",
+      "media_id": "18187870138425383",
+      "post_type": "carousel",
+      "carousel_index": 4
     }
   ]
 }
