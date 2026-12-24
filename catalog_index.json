@@ -1942,7 +1942,7 @@
     "p058": {
       "product_id": "p058",
       "label": "hanuman_idol_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1994,7 +1994,9 @@
           "angle_rank": 7,
           "color_sig": "b39e86b1987d8f7559b19d84bfaf99c7a17fa57f5ebbac95cdc0acc3a17aac875ec9bba7d5c7b4ccb591c1a77acfbea8"
         }
-      ]
+      ],
+      "posted_date": "2026-12-24",
+      "media_id": "18359221927265522"
     },
     "p059": {
       "product_id": "p059",

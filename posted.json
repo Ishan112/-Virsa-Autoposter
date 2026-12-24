@@ -1812,6 +1812,88 @@
       "media_id": "18187870138425383",
       "post_type": "carousel",
       "carousel_index": 4
+    },
+    {
+      "product_id": "p058",
+      "product_label": "hanuman_idol_figurine",
+      "file": "p058_hanuman_idol_figurine_01.jpg",
+      "original_file": "CPP07903_ig_4x5.jpg",
+      "dhash": "9c4d4da527464e6e",
+      "color_sig": "131920724c41583c360b131d16161e231c1f3027260d111c0c0d162b2928605443060f1d0b0f172623254e4237091424",
+      "date": "2026-12-24",
+      "media_id": "18359221927265522",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p058",
+      "product_label": "hanuman_idol_figurine",
+      "file": "p058_hanuman_idol_figurine_02.jpg",
+      "original_file": "CPP07918_ig_4x5.jpg",
+      "dhash": "3333617171653571",
+      "color_sig": "aaaa9972735a847c5fa7a89ab0b19f584e355e5039acac9db2b09e8c7b5a7263408f907bc5c2b5958f748a7d5aa6a894",
+      "date": "2026-12-24",
+      "media_id": "18359221927265522",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p058",
+      "product_label": "hanuman_idol_figurine",
+      "file": "p058_hanuman_idol_figurine_03.jpg",
+      "original_file": "CPP07919_ig_4x5.jpg",
+      "dhash": "33336171312535b0",
+      "color_sig": "acac9b6f7055867e61a6a799b2b4a2665a3f625037a9aa9bb5b4a3988a6e82704d91927dc7c5b79c977c8d7d57a7a894",
+      "date": "2026-12-24",
+      "media_id": "18359221927265522",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p058",
+      "product_label": "hanuman_idol_figurine",
+      "file": "p058_hanuman_idol_figurine_04.jpg",
+      "original_file": "CPP07934_ig_4x5.jpg",
+      "dhash": "a55a9d9d9c9c5c5d",
+      "color_sig": "10111423201c1615150f0f120c0f1386664b42332703080d06080c8d6846553f2a1b110f231824715847604e40482429",
+      "date": "2026-12-24",
+      "media_id": "18359221927265522",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p058",
+      "product_label": "hanuman_idol_figurine",
+      "file": "p058_hanuman_idol_figurine_05.jpg",
+      "original_file": "CPP07935_ig_4x5.jpg",
+      "dhash": "364a5a9d9c991c9c",
+      "color_sig": "1313161818181414151111130d0e13705844342c25070a0f0d0e0fad85603b2f24130d0d1f161d977d5c42362e502823",
+      "date": "2026-12-24",
+      "media_id": "18359221927265522",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p058",
+      "product_label": "hanuman_idol_figurine",
+      "file": "p058_hanuman_idol_figurine_06.jpg",
+      "original_file": "CPP07983_ig_4x5.jpg",
+      "dhash": "191939b9b17979b1",
+      "color_sig": "b09c84aa977b8f7a5baf9c84c2b199a6957a796649bdac93d0c2aea88c70715e46ccbfaad7c8b4b9a7888c7855cec1ad",
+      "date": "2026-12-24",
+      "media_id": "18359221927265522",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p058",
+      "product_label": "hanuman_idol_figurine",
+      "file": "p058_hanuman_idol_figurine_07.jpg",
+      "original_file": "CPP07995_ig_4x5.jpg",
+      "dhash": "5919191831292d3d",
+      "color_sig": "b39e86b1987d8f7559b19d84bfaf99c7a17fa57f5ebbac95cdc0acc3a17aac875ec9bba7d5c7b4ccb591c1a77acfbea8",
+      "date": "2026-12-24",
+      "media_id": "18359221927265522",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }
