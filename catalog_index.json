@@ -2001,7 +2001,7 @@
     "p059": {
       "product_id": "p059",
       "label": "lakshmi_ganesha_pair",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -2039,7 +2039,9 @@
           "angle_rank": 5,
           "color_sig": "b8a78ebaa88fb8a78db8a78ec2bfb9bcb7adc9beaeb2b6b5ccceccacb0afc9c6bdb5bec3918e8c7c787484807b848383"
         }
-      ]
+      ],
+      "posted_date": "2026-12-25",
+      "media_id": "17933951565440780"
     },
     "p060": {
       "product_id": "p060",

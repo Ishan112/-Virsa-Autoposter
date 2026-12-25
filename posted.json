@@ -1894,6 +1894,66 @@
       "date": "2026-12-24",
       "media_id": "18359221927265522",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p059",
+      "product_label": "lakshmi_ganesha_pair",
+      "file": "p059_lakshmi_ganesha_pair_01.jpg",
+      "original_file": "CPP07904_ig_4x5.jpg",
+      "dhash": "9a9a14c936373737",
+      "color_sig": "1e1819643f311f1a1c11171d0c090d0d090c08060b0d0e154e50555a6067676e75151b228a83839da0a5abadb13d3d45",
+      "date": "2026-12-25",
+      "media_id": "17933951565440780",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p059",
+      "product_label": "lakshmi_ganesha_pair",
+      "file": "p059_lakshmi_ganesha_pair_02.jpg",
+      "original_file": "CPP07905_ig_4x5.jpg",
+      "dhash": "99d8cf4d9313131b",
+      "color_sig": "1613156540312a1f1d0f1318100d0f0a05060a06080606092827285d6268676d733d4145463d3bb0b0b29e9fa2736d6c",
+      "date": "2026-12-25",
+      "media_id": "17933951565440780",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p059",
+      "product_label": "lakshmi_ganesha_pair",
+      "file": "p059_lakshmi_ganesha_pair_03.jpg",
+      "original_file": "CPP07946_ig_4x5.jpg",
+      "dhash": "3bcc333333735331",
+      "color_sig": "1211141211140d0d100d0d0f5355576465675c5d5f595b5e9c9699afaeb3a3a2a6a4a3a78765638a6f79866a7487777b",
+      "date": "2026-12-25",
+      "media_id": "17933951565440780",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p059",
+      "product_label": "lakshmi_ganesha_pair",
+      "file": "p059_lakshmi_ganesha_pair_04.jpg",
+      "original_file": "CPP07947_ig_4x5.jpg",
+      "dhash": "39de297173537171",
+      "color_sig": "1212141515171212140c0b0e6e6f715050523434367a7a7db6aeb19591978b898ecbc8cc8963607b5d69866774907f84",
+      "date": "2026-12-25",
+      "media_id": "17933951565440780",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p059",
+      "product_label": "lakshmi_ganesha_pair",
+      "file": "p059_lakshmi_ganesha_pair_05.jpg",
+      "original_file": "CPP07976_ig_4x5.jpg",
+      "dhash": "06256b42cfc3c16b",
+      "color_sig": "b8a78ebaa88fb8a78db8a78ec2bfb9bcb7adc9beaeb2b6b5ccceccacb0afc9c6bdb5bec3918e8c7c787484807b848383",
+      "date": "2026-12-25",
+      "media_id": "17933951565440780",
+      "post_type": "carousel",
+      "carousel_index": 4
     }
   ]
 }
