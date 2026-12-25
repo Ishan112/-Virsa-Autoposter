@@ -1954,6 +1954,77 @@
       "media_id": "17933951565440780",
       "post_type": "carousel",
       "carousel_index": 4
+    },
+    {
+      "product_id": "p060",
+      "product_label": "swaminarayan_idol_figurine",
+      "file": "p060_swaminarayan_idol_figurine_01.jpg",
+      "original_file": "CPP07906_ig_4x5.jpg",
+      "dhash": "9dcdcc674b4d8d1e",
+      "color_sig": "111114673f303b2620080d121310131710111610120d0b1004040a4f40252b241a02030a0c090e8e6b40503c2b010207",
+      "date": "2026-12-25",
+      "media_id": "18137015542937895",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p060",
+      "product_label": "swaminarayan_idol_figurine",
+      "file": "p060_swaminarayan_idol_figurine_02.jpg",
+      "original_file": "CPP07926_ig_4x5.jpg",
+      "dhash": "000022989e871339",
+      "color_sig": "12161a101619171c201a1f220f141825282d181b1d13191d121111816555907469332b2342302e78523684585276524b",
+      "date": "2026-12-25",
+      "media_id": "18137015542937895",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p060",
+      "product_label": "swaminarayan_idol_figurine",
+      "file": "p060_swaminarayan_idol_figurine_03.jpg",
+      "original_file": "CPP07927_ig_4x5.jpg",
+      "dhash": "000023998e061999",
+      "color_sig": "0e11130d101314171b171a1d0b0f1221232716171a1215181512108f6f5b80675b1c1d1d3b2b299169489061557e5a56",
+      "date": "2026-12-25",
+      "media_id": "18137015542937895",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p060",
+      "product_label": "swaminarayan_idol_figurine",
+      "file": "p060_swaminarayan_idol_figurine_04.jpg",
+      "original_file": "CPP07940_ig_4x5.jpg",
+      "dhash": "ce5a8c8c4ed65e16",
+      "color_sig": "1414161010130c0e111010120e0f12201c1631271a090b0d0e0b10513f2a6246211c1216582a2565423a673d3057303e",
+      "date": "2026-12-25",
+      "media_id": "18137015542937895",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p060",
+      "product_label": "swaminarayan_idol_figurine",
+      "file": "p060_swaminarayan_idol_figurine_05.jpg",
+      "original_file": "CPP07941_ig_4x5.jpg",
+      "dhash": "0c300d4c4e1e9e0c",
+      "color_sig": "1212140f0f120c0d100f0f1105060929221832261707090c0b0a126a5234644620191117512225744d3c703a2b502636",
+      "date": "2026-12-25",
+      "media_id": "18137015542937895",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p060",
+      "product_label": "swaminarayan_idol_figurine",
+      "file": "p060_swaminarayan_idol_figurine_06.jpg",
+      "original_file": "CPP07991_ig_4x5.jpg",
+      "dhash": "595839b0b47c7c7e",
+      "color_sig": "bdad98bba98b796033b1a087cec0abaf97746d5024c1af95d6c7afb9975d744c10aa936cd2bfa4c9a878a9824ea5885d",
+      "date": "2026-12-25",
+      "media_id": "18137015542937895",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }

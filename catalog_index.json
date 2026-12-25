@@ -2046,7 +2046,7 @@
     "p060": {
       "product_id": "p060",
       "label": "swaminarayan_idol_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -2091,7 +2091,9 @@
           "angle_rank": 6,
           "color_sig": "bdad98bba98b796033b1a087cec0abaf97746d5024c1af95d6c7afb9975d744c10aa936cd2bfa4c9a878a9824ea5885d"
         }
-      ]
+      ],
+      "posted_date": "2026-12-25",
+      "media_id": "18137015542937895"
     },
     "p061": {
       "product_id": "p061",
