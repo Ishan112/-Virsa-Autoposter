@@ -438,7 +438,7 @@
     "p019": {
       "product_id": "p019",
       "label": "pink_pattern_tea_kettle",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -455,7 +455,9 @@
           "angle_rank": 2,
           "color_sig": "8d715d8061415d45307f6c4c838070d5c7b2c7b1966d5b406c6a5585899487816a5d4f1821262014170e1a201f68670e"
         }
-      ]
+      ],
+      "posted_date": "2026-12-26",
+      "media_id": "18399846970231525"
     },
     "p020": {
       "product_id": "p020",

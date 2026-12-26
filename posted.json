@@ -2025,6 +2025,30 @@
       "date": "2026-12-25",
       "media_id": "18137015542937895",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p019",
+      "product_label": "pink_pattern_tea_kettle",
+      "file": "p019_pink_pattern_tea_kettle_01.jpg",
+      "original_file": "CPP01471_ig_4x5.jpg",
+      "dhash": "b434ad0b16cdc898",
+      "color_sig": "aba5958d7e6a442b16625b4ab9a37ccdbb9c81715d54452d77604ca3927ca89570695820171d1c51452e3a33265c5e05",
+      "date": "2026-12-26",
+      "media_id": "18399846970231525",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p019",
+      "product_label": "pink_pattern_tea_kettle",
+      "file": "p019_pink_pattern_tea_kettle_02.jpg",
+      "original_file": "CPP01473_ig_4x5.jpg",
+      "dhash": "b9b98b978fc9609c",
+      "color_sig": "8d715d8061415d45307f6c4c838070d5c7b2c7b1966d5b406c6a5585899487816a5d4f1821262014170e1a201f68670e",
+      "date": "2026-12-26",
+      "media_id": "18399846970231525",
+      "post_type": "carousel",
+      "carousel_index": 1
     }
   ]
 }
