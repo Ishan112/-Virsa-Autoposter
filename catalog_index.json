@@ -2158,7 +2158,7 @@
     "p063": {
       "product_id": "p063",
       "label": "ram_idol_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -2196,7 +2196,9 @@
           "angle_rank": 5,
           "color_sig": "b09b80b8ac9ab1aea7af9e84bfad92c8c3bab1b4b4bcac95d0c2aecbcbc8aaadaec7bcabdacbb6cdcac5b5b1aad2c4ae"
         }
-      ]
+      ],
+      "posted_date": "2026-12-26",
+      "media_id": "18110628386197149"
     },
     "p064": {
       "product_id": "p064",
