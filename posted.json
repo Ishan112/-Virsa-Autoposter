@@ -2109,6 +2109,54 @@
       "media_id": "18110628386197149",
       "post_type": "carousel",
       "carousel_index": 4
+    },
+    {
+      "product_id": "p055",
+      "product_label": "buddha_idol_figurine",
+      "file": "p055_buddha_idol_figurine_01.jpg",
+      "original_file": "CPP07896_ig_4x5.jpg",
+      "dhash": "4d0c1e4ccecd4f8f",
+      "color_sig": "0f171e58413b4031310a131c10141a6241385f3e370e1520100e1645454b4644490a0c1802030b837f84928a8e0c101f",
+      "date": "2026-12-27",
+      "media_id": "18129169153932609",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p055",
+      "product_label": "buddha_idol_figurine",
+      "file": "p055_buddha_idol_figurine_02.jpg",
+      "original_file": "CPP07952_ig_4x5.jpg",
+      "dhash": "e8cdcd8e9f9b272e",
+      "color_sig": "29282b2727283a3a3b08080a0603046e6d6e9594950203042c2a2fbcc0bed5d9d748464a6b4b5ba179869d818a83485e",
+      "date": "2026-12-27",
+      "media_id": "18129169153932609",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p055",
+      "product_label": "buddha_idol_figurine",
+      "file": "p055_buddha_idol_figurine_03.jpg",
+      "original_file": "CPP07953_ig_4x5.jpg",
+      "dhash": "a626264f8f0f1e7a",
+      "color_sig": "0b0a0c2020226160610a080b000000565658c5c4c4171b1c525057dbe0ded8d3d44d34428f707dbd9fa87655626a223d",
+      "date": "2026-12-27",
+      "media_id": "18129169153932609",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p055",
+      "product_label": "buddha_idol_figurine",
+      "file": "p055_buddha_idol_figurine_04.jpg",
+      "original_file": "CPP07979_ig_4x5.jpg",
+      "dhash": "2529084dac246c09",
+      "color_sig": "c0b19bc1b39fbab0a2bfaf98cbbba4d0c8bcb6babbc7baa6dbccb7d0d2d0bfc5c7c9bba5b7ac9eb4afa7aca59aac9e89",
+      "date": "2026-12-27",
+      "media_id": "18129169153932609",
+      "post_type": "carousel",
+      "carousel_index": 3
     }
   ]
 }
