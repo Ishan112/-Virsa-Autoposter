@@ -2157,6 +2157,42 @@
       "media_id": "18129169153932609",
       "post_type": "carousel",
       "carousel_index": 3
+    },
+    {
+      "product_id": "p015",
+      "product_label": "blue_fish_tea_kettle",
+      "file": "p015_blue_fish_tea_kettle_01.jpg",
+      "original_file": "CPP01455_ig_4x5.jpg",
+      "dhash": "c969eb9b064dc898",
+      "color_sig": "8a836d553b224c32187e6f4eb796679782679782656f5c3f947548a99176ac96726757221d1f204f3d223126195e5e06",
+      "date": "2026-12-27",
+      "media_id": "17993426498877950",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p015",
+      "product_label": "blue_fish_tea_kettle",
+      "file": "p015_blue_fish_tea_kettle_02.jpg",
+      "original_file": "CPP01456_ig_4x5.jpg",
+      "dhash": "7d95cd178ecd609c",
+      "color_sig": "8d81717c62455b412a857456767367bbb19ec5af9577664b706c4e8a909999978a6857232025201518101a1f2166620e",
+      "date": "2026-12-27",
+      "media_id": "17993426498877950",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p015",
+      "product_label": "blue_fish_tea_kettle",
+      "file": "p015_blue_fish_tea_kettle_03.jpg",
+      "original_file": "CPP01457_ig_4x5.jpg",
+      "dhash": "7dbd89178ecd609c",
+      "color_sig": "9085717a5d3f5b422b877556767368beb29dc5b0967464496f6b4c898f9896948767572220252015180f191e2066620e",
+      "date": "2026-12-27",
+      "media_id": "17993426498877950",
+      "post_type": "carousel",
+      "carousel_index": 2
     }
   ]
 }

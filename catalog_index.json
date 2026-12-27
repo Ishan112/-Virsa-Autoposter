@@ -357,7 +357,7 @@
     "p015": {
       "product_id": "p015",
       "label": "blue_fish_tea_kettle",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -381,7 +381,9 @@
           "angle_rank": 3,
           "color_sig": "9085717a5d3f5b422b877556767368beb29dc5b0967464496f6b4c898f9896948767572220252015180f191e2066620e"
         }
-      ]
+      ],
+      "posted_date": "2026-12-27",
+      "media_id": "17993426498877950"
     },
     "p016": {
       "product_id": "p016",
