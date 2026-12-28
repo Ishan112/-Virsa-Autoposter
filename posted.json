@@ -2193,6 +2193,66 @@
       "media_id": "17993426498877950",
       "post_type": "carousel",
       "carousel_index": 2
+    },
+    {
+      "product_id": "p068",
+      "product_label": "bal_gopal_figurine",
+      "file": "p068_bal_gopal_figurine_01.jpg",
+      "original_file": "CPP07954_ig_4x5.jpg",
+      "dhash": "344c9e9e9e9e968c",
+      "color_sig": "1413161b1c1e19191a1010121414168686894f4a4c0a0a0d060609a095907b73700f0e0f2f25319d6c547f5d4f3b2435",
+      "date": "2026-12-28",
+      "media_id": "18083365787436505",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p068",
+      "product_label": "bal_gopal_figurine",
+      "file": "p068_bal_gopal_figurine_02.jpg",
+      "original_file": "CPP07955_ig_4x5.jpg",
+      "dhash": "344c9696cecbceca",
+      "color_sig": "141417171719131314111113221f21474a4e49494c09080a0c0b0f71676483787518151642293770524c784f3f472b3b",
+      "date": "2026-12-28",
+      "media_id": "18083365787436505",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p068",
+      "product_label": "bal_gopal_figurine",
+      "file": "p068_bal_gopal_figurine_03.jpg",
+      "original_file": "CPP07961_ig_4x5.jpg",
+      "dhash": "c5db999a97953b8c",
+      "color_sig": "3e3d40312c2f191517121114201d1e877b73463e3a0f0e10383033b49365b59c7d524d48794b5cae6d54924748693e4b",
+      "date": "2026-12-28",
+      "media_id": "18083365787436505",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p068",
+      "product_label": "bal_gopal_figurine",
+      "file": "p068_bal_gopal_figurine_04.jpg",
+      "original_file": "CPP07960_ig_4x5.jpg",
+      "dhash": "661b183e36273a79",
+      "color_sig": "1a1b1f2c26291514161314162827298478721a1a1d1b161841382ba6855f7c7361553d33835e5fa65d3570383a764251",
+      "date": "2026-12-28",
+      "media_id": "18083365787436505",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p068",
+      "product_label": "bal_gopal_figurine",
+      "file": "p068_bal_gopal_figurine_05.jpg",
+      "original_file": "CPP07972_ig_4x5.jpg",
+      "dhash": "3bc661ece4f09cbc",
+      "color_sig": "b6a791b0a08cbead94b9ab93c4b5a18c80739b8978c1b19ba38c6f765c3b695e51b7a48fb99f7fb2987aa3886ab29d80",
+      "date": "2026-12-28",
+      "media_id": "18083365787436505",
+      "post_type": "carousel",
+      "carousel_index": 4
     }
   ]
 }

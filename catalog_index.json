@@ -2302,7 +2302,7 @@
     "p068": {
       "product_id": "p068",
       "label": "bal_gopal_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -2340,7 +2340,9 @@
           "angle_rank": 5,
           "color_sig": "b6a791b0a08cbead94b9ab93c4b5a18c80739b8978c1b19ba38c6f765c3b695e51b7a48fb99f7fb2987aa3886ab29d80"
         }
-      ]
+      ],
+      "posted_date": "2026-12-28",
+      "media_id": "18083365787436505"
     },
     "p069": {
       "product_id": "p069",
