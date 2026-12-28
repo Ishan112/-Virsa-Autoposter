@@ -2480,7 +2480,7 @@
     "p076": {
       "product_id": "p076",
       "label": "trishul_shiva_showpiece",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-15",
       "images": [
         {
@@ -2546,7 +2546,9 @@
           "angle_rank": 9,
           "color_sig": "8f9f8658493c846c5964676386818a8673676d605227292f9474a5b59a8e998678463f4eab9593c1a76cc6ab54b9a596"
         }
-      ]
+      ],
+      "posted_date": "2026-12-28",
+      "media_id": "17931222723530383"
     },
     "p077": {
       "product_id": "p077",

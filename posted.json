@@ -2253,6 +2253,110 @@
       "media_id": "18083365787436505",
       "post_type": "carousel",
       "carousel_index": 4
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_01.jpg",
+      "original_file": "PXL_20240712_135247136_PORTRAIT_ig_4x5.jpg",
+      "dhash": "9d6573a48179d3e2",
+      "color_sig": "b9c0adc1be9ab1b8a9a89f8f7d8a7e7f8a7a86947a86887b9395829487538d9172929196b49f968e8e7baca5a3b19ac4",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_02.jpg",
+      "original_file": "PXL_20240712_135301658_PORTRAIT_ig_4x5.jpg",
+      "dhash": "329ab93dc3d7e318",
+      "color_sig": "949584848d7f756055a384726b75616f6f5a53423a7c614b9aa59a8b73729c867f746068877d887e655c7566628e7673",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_03.jpg",
+      "original_file": "PXL_20240712_135329456_PORTRAIT_ig_4x5.jpg",
+      "dhash": "26a7c503230b128c",
+      "color_sig": "737d7c726f689c806c65605c122345423a32b18a5b77655941435c7d655f9e8344524b4388695daa908294928b9a8473",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_04.jpg",
+      "original_file": "PXL_20240712_135336061_ig_4x5.jpg",
+      "dhash": "d0d8a48686969bcc",
+      "color_sig": "76776c70685e7e8079d2d9d93a404852443680654a95979830344167594f8a7345434045796457957c79887f777f6367",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "carousel",
+      "carousel_index": 3
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_05.jpg",
+      "original_file": "PXL_20240712_135422258_ig_4x5.jpg",
+      "dhash": "7b61f8d944cccc6c",
+      "color_sig": "beccbc8996868b958a9b9d8daeb8a870655d6a614ca1917a94a0909f8a7975675a7c6e67847b8d9678724a423f7b6f63",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "carousel",
+      "carousel_index": 4
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_06.jpg",
+      "original_file": "PXL_20240712_135429568_ig_4x5.jpg",
+      "dhash": "6c6664ccccbc387c",
+      "color_sig": "c1d1bf807f737f6a4d948471a2b2a380736680716081756b9687a08c726c353030867a70ab92858a7486393141a4927d",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_07.jpg",
+      "original_file": "PXL_20240712_135515755_ig_4x5.jpg",
+      "dhash": "636766c68697439c",
+      "color_sig": "afc2a95f5d4c7a5e4a52504ca4ae9c6a5d527261502020247a777fad8f7eae99813a33407e6a62a288629a83547d6c62",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_08.jpg",
+      "original_file": "PXL_20240712_135529738_ig_4x5.jpg",
+      "dhash": "c4ccccac2e1e268e",
+      "color_sig": "86948067513e69574b7f867e8072868a71714b413b504d55896c93b596ba7463763c2a3d816869ad906fa88f7a796662",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p076",
+      "product_label": "trishul_shiva_showpiece",
+      "file": "p076_trishul_shiva_showpiece_09.jpg",
+      "original_file": "PXL_20240712_135551748_ig_4x5.jpg",
+      "dhash": "c6c6ce9e8e973136",
+      "color_sig": "8f9f8658493c846c5964676386818a8673676d605227292f9474a5b59a8e998678463f4eab9593c1a76cc6ab54b9a596",
+      "date": "2026-12-28",
+      "media_id": "17931222723530383",
+      "post_type": "skipped_extra_angle"
     }
   ]
 }
