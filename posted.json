@@ -2357,6 +2357,54 @@
       "date": "2026-12-28",
       "media_id": "17931222723530383",
       "post_type": "skipped_extra_angle"
+    },
+    {
+      "product_id": "p004",
+      "product_label": "warli_art_wall_painting",
+      "file": "p004_warli_art_wall_painting_01.jpg",
+      "original_file": "CPP01404_ig_4x5.jpg",
+      "dhash": "e360d813379be4f4",
+      "color_sig": "7c736b483833836d61b7a183583d305b483465443a684c3e5935265148455944474d3431836d5238151333100f4d4040",
+      "date": "2026-12-29",
+      "media_id": "18115141859349510",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p004",
+      "product_label": "warli_art_wall_painting",
+      "file": "p004_warli_art_wall_painting_02.jpg",
+      "original_file": "CPP01405_ig_4x5.jpg",
+      "dhash": "636092133791e4f4",
+      "color_sig": "746a6346362f836e62b39d80573b2c5f4d3b6f5350674d405e3c2e4e444159464a4f3a36866f53361110330e0f4c4243",
+      "date": "2026-12-29",
+      "media_id": "18115141859349510",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p004",
+      "product_label": "warli_art_wall_painting",
+      "file": "p004_warli_art_wall_painting_03.jpg",
+      "original_file": "CPP01406_ig_4x5.jpg",
+      "dhash": "6b65d813379be4ec",
+      "color_sig": "796f674b3e38796358b7a285563c2f614c39694a406e54485e3d2e5449455b474a533c3a8d795b3d1b182d0d0c4c4342",
+      "date": "2026-12-29",
+      "media_id": "18115141859349510",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p004",
+      "product_label": "warli_art_wall_painting",
+      "file": "p004_warli_art_wall_painting_04.jpg",
+      "original_file": "CPP01407_ig_4x5.jpg",
+      "dhash": "636990134733c1cc",
+      "color_sig": "72665e463530897466b9a07f593d2f5c49396847436e584958352a4c48465d43484536346e58413310102d1210585455",
+      "date": "2026-12-29",
+      "media_id": "18115141859349510",
+      "post_type": "carousel",
+      "carousel_index": 3
     }
   ]
 }
