@@ -580,7 +580,7 @@
     "p023": {
       "product_id": "p023",
       "label": "white_wine_glass_decor",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -611,7 +611,9 @@
           "angle_rank": 4,
           "color_sig": "414f575560678f7e7c5d657c7e7c84786f6fb082735849563b52912b5aa86580b8523c3a1b4193173c8a2764cc284d9a"
         }
-      ]
+      ],
+      "posted_date": "2026-12-29",
+      "media_id": "17977394157206392"
     },
     "p024": {
       "product_id": "p024",
