@@ -2501,6 +2501,54 @@
       "media_id": "18061629863585661",
       "post_type": "carousel",
       "carousel_index": 3
+    },
+    {
+      "product_id": "p031",
+      "product_label": "skull_coffee_mug",
+      "file": "p031_skull_coffee_mug_01.jpg",
+      "original_file": "CPP07801_ig_4x5.jpg",
+      "dhash": "1d9dcc8e8e9e92b0",
+      "color_sig": "332723a274605d453d141e245f473f926f5c8d74664f4849635554a1877aac9b8b59575c9879685f4b43433835735e55",
+      "date": "2026-12-30",
+      "media_id": "18121260215115293",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p031",
+      "product_label": "skull_coffee_mug",
+      "file": "p031_skull_coffee_mug_02.jpg",
+      "original_file": "CPP07802_ig_4x5.jpg",
+      "dhash": "1c4dcececfdeb1f0",
+      "color_sig": "342a29986e5c765649161b1e6e58517d6152b1937d4c4547856f689a857bb7a28d515156b78f795244402e2b2e745e54",
+      "date": "2026-12-30",
+      "media_id": "18121260215115293",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p031",
+      "product_label": "skull_coffee_mug",
+      "file": "p031_skull_coffee_mug_03.jpg",
+      "original_file": "CPP07803_ig_4x5.jpg",
+      "dhash": "1939999c0d4cc8b9",
+      "color_sig": "3d2d27ab7e6c38302e677477422d25a1765c604e447878782f262b918377aa947fae8e8023232b1d232d2e2b2d8e6e5d",
+      "date": "2026-12-30",
+      "media_id": "18121260215115293",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p031",
+      "product_label": "skull_coffee_mug",
+      "file": "p031_skull_coffee_mug_04.jpg",
+      "original_file": "CPP07804_ig_4x5.jpg",
+      "dhash": "30381c9a9888a999",
+      "color_sig": "44332c9a73632521226c777a362724b791778d76687f807f3b2c2b80756b968070bc9b8a3b3335151d2e2f2c339d7865",
+      "date": "2026-12-30",
+      "media_id": "18121260215115293",
+      "post_type": "carousel",
+      "carousel_index": 3
     }
   ]
 }

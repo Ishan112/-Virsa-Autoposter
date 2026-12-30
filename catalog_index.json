@@ -880,7 +880,7 @@
     "p031": {
       "product_id": "p031",
       "label": "skull_coffee_mug",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -911,7 +911,9 @@
           "angle_rank": 4,
           "color_sig": "44332c9a73632521226c777a362724b791778d76687f807f3b2c2b80756b968070bc9b8a3b3335151d2e2f2c339d7865"
         }
-      ]
+      ],
+      "posted_date": "2026-12-30",
+      "media_id": "18121260215115293"
     },
     "p032": {
       "product_id": "p032",
