@@ -722,7 +722,7 @@
     "p026": {
       "product_id": "p026",
       "label": "little_krishna_statue",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -753,7 +753,9 @@
           "angle_rank": 4,
           "color_sig": "23354038373a5544402b2f31635c56a78a709f6e5b422c24544f63434e704a4f7521243d121e3f0c3080092d7b13398a"
         }
-      ]
+      ],
+      "posted_date": "2026-12-30",
+      "media_id": "18061629863585661"
     },
     "p027": {
       "product_id": "p027",
