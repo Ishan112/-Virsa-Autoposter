@@ -2549,6 +2549,54 @@
       "media_id": "18121260215115293",
       "post_type": "carousel",
       "carousel_index": 3
+    },
+    {
+      "product_id": "p037",
+      "product_label": "painted_cow_showpiece",
+      "file": "p037_painted_cow_showpiece_01.jpg",
+      "original_file": "CPP07828_ig_4x5.jpg",
+      "dhash": "4d0d46444ccccc6c",
+      "color_sig": "01050e6142336845331119225253535b564568664c3e4a4d85776c4f6b6b567f7d474a4d704f45554e4960615645393e",
+      "date": "2026-12-31",
+      "media_id": "18091264742651046",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p037",
+      "product_label": "painted_cow_showpiece",
+      "file": "p037_painted_cow_showpiece_02.jpg",
+      "original_file": "CPP07829_ig_4x5.jpg",
+      "dhash": "199dd44c4d4e6c3c",
+      "color_sig": "040104784c35573c293f46483b414062594169634647525081736573857a537873333332603b2b78634c30392d170c0d",
+      "date": "2026-12-31",
+      "media_id": "18091264742651046",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p037",
+      "product_label": "painted_cow_showpiece",
+      "file": "p037_painted_cow_showpiece_03.jpg",
+      "original_file": "CPP07830_ig_4x5.jpg",
+      "dhash": "131b8f44494c4c4c",
+      "color_sig": "0f0f115e3f314e47421a22262a262277542f786549333f457a786b6e8b80496e6d666561724c3e7a775f2e3a3248312e",
+      "date": "2026-12-31",
+      "media_id": "18091264742651046",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p037",
+      "product_label": "painted_cow_showpiece",
+      "file": "p037_painted_cow_showpiece_04.jpg",
+      "original_file": "CPP07831_ig_4x5.jpg",
+      "dhash": "b3978bd99e1e6c3c",
+      "color_sig": "171a1e4b3821665d4a242e353344456e7f7065786c344d524b43408e9c89646f6a444145765b4f85715b252a2e5e5252",
+      "date": "2026-12-31",
+      "media_id": "18091264742651046",
+      "post_type": "carousel",
+      "carousel_index": 3
     }
   ]
 }

@@ -1100,7 +1100,7 @@
     "p037": {
       "product_id": "p037",
       "label": "painted_cow_showpiece",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1131,7 +1131,9 @@
           "angle_rank": 4,
           "color_sig": "171a1e4b3821665d4a242e353344456e7f7065786c344d524b43408e9c89646f6a444145765b4f85715b252a2e5e5252"
         }
-      ]
+      ],
+      "posted_date": "2026-12-31",
+      "media_id": "18091264742651046"
     },
     "p038": {
       "product_id": "p038",
