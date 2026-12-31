@@ -1302,7 +1302,7 @@
     "p043": {
       "product_id": "p043",
       "label": "brass_telescope_model",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -1333,7 +1333,9 @@
           "angle_rank": 4,
           "color_sig": "18202a4e575b212c370d1a24513d39575253494f4d263034875e48685a567d7061534540544a475b514c665854574844"
         }
-      ]
+      ],
+      "posted_date": "2026-12-31",
+      "media_id": "18234547858334805"
     },
     "p044": {
       "product_id": "p044",

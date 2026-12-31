@@ -2597,6 +2597,54 @@
       "media_id": "18091264742651046",
       "post_type": "carousel",
       "carousel_index": 3
+    },
+    {
+      "product_id": "p043",
+      "product_label": "brass_telescope_model",
+      "file": "p043_brass_telescope_model_01.jpg",
+      "original_file": "CPP07849_ig_4x5.jpg",
+      "dhash": "9bdd96862726b434",
+      "color_sig": "131d23474d5033303213181d13181b584e447e5845140f0e44352c8a6b4b85654c51403a3e2f2771534551403992786d",
+      "date": "2026-12-31",
+      "media_id": "18234547858334805",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p043",
+      "product_label": "brass_telescope_model",
+      "file": "p043_brass_telescope_model_02.jpg",
+      "original_file": "CPP07850_ig_4x5.jpg",
+      "dhash": "1293753152528d66",
+      "color_sig": "161d24131e2650565731323538332d2f2d25464a4c7e5d4d614e40765c444247496c584e1b151043342a745c4e35373d",
+      "date": "2026-12-31",
+      "media_id": "18234547858334805",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p043",
+      "product_label": "brass_telescope_model",
+      "file": "p043_brass_telescope_model_03.jpg",
+      "original_file": "CPP07851_ig_4x5.jpg",
+      "dhash": "99da393326253733",
+      "color_sig": "1f2328464c4e101a220f1920543c3352413c43433b36383576523d6b544d78665856443b5146464f45426f5b52443733",
+      "date": "2026-12-31",
+      "media_id": "18234547858334805",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p043",
+      "product_label": "brass_telescope_model",
+      "file": "p043_brass_telescope_model_04.jpg",
+      "original_file": "CPP07852_ig_4x5.jpg",
+      "dhash": "18da492b676733b3",
+      "color_sig": "18202a4e575b212c370d1a24513d39575253494f4d263034875e48685a567d7061534540544a475b514c665854574844",
+      "date": "2026-12-31",
+      "media_id": "18234547858334805",
+      "post_type": "carousel",
+      "carousel_index": 3
     }
   ]
 }
