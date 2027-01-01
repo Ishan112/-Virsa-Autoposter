@@ -2138,7 +2138,7 @@
     "p062": {
       "product_id": "p062",
       "label": "ganesha_bust_showpiece",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -2169,7 +2169,9 @@
           "angle_rank": 4,
           "color_sig": "b7a48ac4b89fb9af93b4a489d0c2a8cec9ab9d9772a79870daceb5d2caab847a52aa9b75e2d7c1dcd4b59c926ba59a77"
         }
-      ]
+      ],
+      "posted_date": "2027-01-01",
+      "media_id": "17943080859407384"
     },
     "p063": {
       "product_id": "p063",
