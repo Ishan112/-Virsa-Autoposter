@@ -2693,6 +2693,54 @@
       "media_id": "17943080859407384",
       "post_type": "carousel",
       "carousel_index": 3
+    },
+    {
+      "product_id": "p091",
+      "product_label": "buddha_idol_figurine",
+      "file": "p091_buddha_idol_figurine_01.jpg",
+      "original_file": "PXL_20240712_141953249_ig_4x5.jpg",
+      "dhash": "706ac9394c6872b2",
+      "color_sig": "d4d6c085876e796253b38d7b676e6683846d7663568c6c5d967968514a441f273b574d45bca4896158500a1932262f43",
+      "date": "2027-01-01",
+      "media_id": "17871871686675281",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p091",
+      "product_label": "buddha_idol_figurine",
+      "file": "p091_buddha_idol_figurine_02.jpg",
+      "original_file": "PXL_20240712_142002050_ig_4x5.jpg",
+      "dhash": "fac8a92dd87975b1",
+      "color_sig": "c8c9b5929574907864ab8775686b6584806b7064528c6f5da886756a5a641d293c66594dbba4884e484d0e1c35202d44",
+      "date": "2027-01-01",
+      "media_id": "17871871686675281",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p091",
+      "product_label": "buddha_idol_figurine",
+      "file": "p091_buddha_idol_figurine_03.jpg",
+      "original_file": "PXL_20240712_142019066_ig_4x5.jpg",
+      "dhash": "a32ba6b4934f6f63",
+      "color_sig": "9b9a797e6f57997462564b3e827e685a5b5c4f45492631456b5c515552562937531b2946928c74564d4c524744252c40",
+      "date": "2027-01-01",
+      "media_id": "17871871686675281",
+      "post_type": "carousel",
+      "carousel_index": 2
+    },
+    {
+      "product_id": "p091",
+      "product_label": "buddha_idol_figurine",
+      "file": "p091_buddha_idol_figurine_04.jpg",
+      "original_file": "PXL_20240712_142029271_ig_4x5.jpg",
+      "dhash": "d1991929690c9b9b",
+      "color_sig": "9d977b9191717765549e7b68415c587c837a39414d4340455468637a67594b4c5414254540574f88846d605348333643",
+      "date": "2027-01-01",
+      "media_id": "17871871686675281",
+      "post_type": "carousel",
+      "carousel_index": 3
     }
   ]
 }

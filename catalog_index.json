@@ -2875,7 +2875,7 @@
     "p091": {
       "product_id": "p091",
       "label": "buddha_idol_figurine",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-15",
       "images": [
         {
@@ -2906,7 +2906,9 @@
           "angle_rank": 4,
           "color_sig": "9d977b9191717765549e7b68415c587c837a39414d4340455468637a67594b4c5414254540574f88846d605348333643"
         }
-      ]
+      ],
+      "posted_date": "2027-01-01",
+      "media_id": "17871871686675281"
     },
     "p092": {
       "product_id": "p092",
