@@ -89,7 +89,7 @@
     "p005": {
       "product_id": "p005",
       "label": "warli_art_wall_painting",
-      "status": "indexed",
+      "status": "posted",
       "created_date": "2026-12-14",
       "images": [
         {
@@ -113,7 +113,9 @@
           "angle_rank": 3,
           "color_sig": "8f867a5d514e7e6d65bca5846759398771288b77427160445447209d801f977d294e442a837058381b1c260e134d413e"
         }
-      ]
+      ],
+      "posted_date": "2027-01-02",
+      "media_id": "18119007335148579"
     },
     "p006": {
       "product_id": "p006",

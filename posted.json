@@ -2741,6 +2741,42 @@
       "media_id": "17871871686675281",
       "post_type": "carousel",
       "carousel_index": 3
+    },
+    {
+      "product_id": "p005",
+      "product_label": "warli_art_wall_painting",
+      "file": "p005_warli_art_wall_painting_01.jpg",
+      "original_file": "CPP01408_ig_4x5.jpg",
+      "dhash": "236102360f2bece4",
+      "color_sig": "847b70504441827168b79e7c6456318d74258a74356c5d4253471f96791c8a702041392786735b36151c250813544b4d",
+      "date": "2027-01-02",
+      "media_id": "18119007335148579",
+      "post_type": "carousel",
+      "carousel_index": 0
+    },
+    {
+      "product_id": "p005",
+      "product_label": "warli_art_wall_painting",
+      "file": "p005_warli_art_wall_painting_02.jpg",
+      "original_file": "CPP01409_ig_4x5.jpg",
+      "dhash": "63e4122e0f2bec64",
+      "color_sig": "80766a4c423a7b6c63ae9574645629a08529968039685b3f5a4d258a6f1d816a23453c2a85715c2f0c1a2206155d5250",
+      "date": "2027-01-02",
+      "media_id": "18119007335148579",
+      "post_type": "carousel",
+      "carousel_index": 1
+    },
+    {
+      "product_id": "p005",
+      "product_label": "warli_art_wall_painting",
+      "file": "p005_warli_art_wall_painting_03.jpg",
+      "original_file": "CPP01410_ig_4x5.jpg",
+      "dhash": "2361a62a2f2be06c",
+      "color_sig": "8f867a5d514e7e6d65bca5846759398771288b77427160445447209d801f977d294e442a837058381b1c260e134d413e",
+      "date": "2027-01-02",
+      "media_id": "18119007335148579",
+      "post_type": "carousel",
+      "carousel_index": 2
     }
   ]
 }
